@@ -5,6 +5,8 @@ using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using JoostIT.Tracking.VFRadarSharpLib;
+using Newtonsoft.Json.Linq;
+using Newtonsoft.Json;
 
 namespace JoostIT.VFRadarSharpLib.Connection
 {
@@ -56,10 +58,58 @@ namespace JoostIT.VFRadarSharpLib.Connection
         {
             List<AircraftTrack> tracks = new List<AircraftTrack>();
 
-            // ToDo: Implement
+            try
+            {
+                JArray jsonArray = JArray.Parse(jsonString);
+                foreach (JToken trackToken in jsonArray)
+                {
+                    AircraftTrack track = ParseSingleTrackObject(trackToken);
+                    if (track != null)
+                    {
+                        tracks.Add(track);
+                    }
+                }
+            }
+            catch (JsonReaderException ex)
+            {
+                // ToDo: Process exception here
+                tracks.Clear();
+            }
 
             return tracks;
         }
+
+
+        private AircraftTrack ParseSingleTrackObject(JToken trackToken)
+        {
+            AircraftTrack track = new AircraftTrack();
+
+            JToken trackIdToken = trackToken[JsonKeys.TrackId];
+            if (trackIdToken != null)
+            {
+                track.TrackId = trackIdToken.Value<int>();
+            }
+            else
+            {
+                return null;
+            }
+
+            JToken regToken = trackToken[JsonKeys.Registration];
+            if (regToken != null)
+            {
+                track.Registration = regToken.Value<String>();
+            }
+
+            JToken stateToken = trackToken[JsonKeys.AirborneState];
+            if (stateToken != null)
+            {
+                String stateString = stateToken.Value<string>();
+                track.State = (AirborneStates)Enum.Parse(typeof(AirborneStates), stateString);
+            }
+
+            return track;
+        }
+
 
     }
 }

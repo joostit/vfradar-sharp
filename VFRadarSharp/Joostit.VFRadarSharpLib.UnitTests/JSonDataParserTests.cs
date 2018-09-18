@@ -52,7 +52,7 @@ namespace Joostit.VFRadarSharpLib.UnitTests
             List<AircraftTrack> tracks = context.JSonParser.DoSingleRead();
 
             ValidateExactlyOneTrackInList(tracks);
-            Assert.AreNotEqual<String>(stimulus.ExpectedResult.Registration, tracks[0].Registration, "Invalid registration when there's an invalid key in the Json object");
+            Assert.AreEqual<String>(stimulus.ExpectedResult.Registration, tracks[0].Registration, "Invalid registration when there's an invalid key in the Json object");
         }
 
 

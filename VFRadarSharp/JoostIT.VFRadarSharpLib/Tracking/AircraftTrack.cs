@@ -20,7 +20,7 @@ namespace JoostIT.Tracking.VFRadarSharpLib
             }
         }
 
-        public AirborneStates State { get; set; }
+        public AirborneStates State { get; set; } = AirborneStates.Unknown;
 
     }
 }
