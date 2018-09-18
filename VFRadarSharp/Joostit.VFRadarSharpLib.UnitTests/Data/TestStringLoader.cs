@@ -9,7 +9,7 @@ namespace Joostit.VFRadarSharpLib.UnitTests.Data
     public class TestStringLoader
     {
 
-        public static string Load(ParserTestData testData)
+        public static string Load(TestStimulus testData)
         {
             return System.IO.File.ReadAllText(testData.InputFile);
         }

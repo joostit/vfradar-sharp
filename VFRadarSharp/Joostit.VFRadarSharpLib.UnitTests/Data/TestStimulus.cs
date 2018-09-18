@@ -8,7 +8,7 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 namespace Joostit.VFRadarSharpLib.UnitTests.Data
 {
-    public class ParserTestData
+    public class TestStimulus
     {
         public String InputFile { get; set; }
         public List<AircraftTrack> ExpectedResults { get; set; }
@@ -27,25 +27,25 @@ namespace Joostit.VFRadarSharpLib.UnitTests.Data
             }
         }
 
-        public ParserTestData()
+        public TestStimulus()
         {
             this.InputFile = null;
             this.ExpectedResults = new List<AircraftTrack>();
         }
 
-        public ParserTestData(String file)
+        public TestStimulus(String file)
         {
             this.InputFile = file;
             this.ExpectedResults = new List<AircraftTrack>();
         }
 
-        public ParserTestData(String file, List<AircraftTrack> result)
+        public TestStimulus(String file, List<AircraftTrack> result)
         {
             this.InputFile = file;
             this.ExpectedResults = result;
         }
 
-        public ParserTestData(String file, AircraftTrack singleTrack)
+        public TestStimulus(String file, AircraftTrack singleTrack)
         {
             this.InputFile = file;
             this.ExpectedResults = new List<AircraftTrack>();

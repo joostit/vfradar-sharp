@@ -45,8 +45,8 @@
     <Reference Include="System.Core" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Data\JsonTestData.cs" />
-    <Compile Include="Data\ParserTestData.cs" />
+    <Compile Include="Data\JsonStimuli.cs" />
+    <Compile Include="Data\TestStimulus.cs" />
     <Compile Include="Data\TestStringLoader.cs" />
     <Compile Include="JSonDataParserTests.cs" />
     <Compile Include="JsonUnitTestContext.cs" />
@@ -82,6 +82,9 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Include="Data\NoJsonArray.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\MultipleTracks.json">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <None Include="packages.config" />

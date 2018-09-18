@@ -13,199 +13,247 @@ namespace Joostit.VFRadarSharpLib.UnitTests
     [TestClass]
     public class JSonDataParserTests
     {
+
         [TestMethod]
-        [DeploymentItem(JsonTestData.EmptyJsonArrayFile, "Data")]
-        public void TestEmptyJsonArrayResultsInZeroTracks()
+        [DeploymentItem(JsonStimuli.EmptyJsonArrayFile, "Data")]
+        public void EmptyJsonArrayResultsInZeroTracks()
         {
-            JsonUnitTestContext context = InitializeMockedJsonConnection();
-            context.ReaderMock.StringToRead = TestStringLoader.Load(JsonTestData.EmptyJsonArrayFile);
+            TestStimulus stimulus = JsonStimuli.EmptyJsonArray;
+            JsonUnitTestContext context = ArrangeMockedJsonConnection(stimulus);
 
             List<AircraftTrack> tracks = context.JSonParser.DoSingleRead();
 
             Assert.AreEqual<int>(1, context.ReaderMock.ReadCount, "Expected exactly one read operation to the pollConnector");
-            Assert.AreEqual<int>(0, tracks.Count, "There should be no track objects read from the empty JSON array");
+            Assert.AreEqual<int>(stimulus.ExpectedResults.Count, tracks.Count, "There should be no track objects read from the empty JSON array");
         }
 
+
         [TestMethod]
-        [DeploymentItem(JsonTestData.SingleTrackAirborneStateFile, "Data")]
-        public void TestSingleTrackCreatesSingleTrackInList()
+        [DeploymentItem(JsonStimuli.SingleTrackAirborneStateFile, "Data")]
+        public void SingleTrackCreatesSingleTrackInList()
         {
-            JsonUnitTestContext context = InitializeMockedJsonConnection();
-            context.ReaderMock.StringToRead = TestStringLoader.Load(JsonTestData.SingleTrackAirborneState);
+            TestStimulus stimulus = JsonStimuli.SingleTrackAirborneState;
+            JsonUnitTestContext context = ArrangeMockedJsonConnection(stimulus);
 
             List<AircraftTrack> tracks = context.JSonParser.DoSingleRead();
 
-            Assert.AreEqual<int>(1, context.ReaderMock.ReadCount, "Expected exactly one read operation to the pollConnector");
-            ValidateSingleTrackInList(tracks);
+            Assert.AreEqual<int>(stimulus.ExpectedResults.Count, context.ReaderMock.ReadCount, "Expected exactly one read operation to the pollConnector");
+            ValidateExactlyOneTrackInList(tracks);
         }
 
+
         [TestMethod]
-        [DeploymentItem(JsonTestData.SingleTrackUnknownJSonKeyFile, "Data")]
-        public void TestSingleTrackWithUnknownJsonKeyCreatesSingleValidTrackInList()
+        [DeploymentItem(JsonStimuli.SingleTrackUnknownJSonKeyFile, "Data")]
+        public void SingleTrackWithUnknownJsonKeyCreatesSingleValidTrackInList()
         {
-            JsonUnitTestContext context = InitializeMockedJsonConnection();
-            context.ReaderMock.StringToRead = TestStringLoader.Load(JsonTestData.SingleTrackUnknownJSonKey);
+            TestStimulus stimulus = JsonStimuli.SingleTrackUnknownJSonKey;
+            JsonUnitTestContext context = ArrangeMockedJsonConnection(stimulus);
 
             List<AircraftTrack> tracks = context.JSonParser.DoSingleRead();
 
-            ValidateSingleTrackInList(tracks);
-            Assert.AreNotEqual<String>(JsonTestData.SingleTrackUnknownJSonKey.ExpectedResult.Registration, tracks[0].Registration, "Invalid registration when there's an invalid key in the Json object");
+            ValidateExactlyOneTrackInList(tracks);
+            Assert.AreNotEqual<String>(stimulus.ExpectedResult.Registration, tracks[0].Registration, "Invalid registration when there's an invalid key in the Json object");
         }
 
+
         [TestMethod]
-        [DeploymentItem(JsonTestData.SingleTrackAirborneStateFile, "Data")]
-        public void TestSingleTrackRegistration()
+        [DeploymentItem(JsonStimuli.SingleTrackAirborneStateFile, "Data")]
+        public void SingleTrackRegistration()
         {
-            JsonUnitTestContext context = InitializeMockedJsonConnection();
-            context.ReaderMock.StringToRead = TestStringLoader.Load(JsonTestData.SingleTrackAirborneState);
+            TestStimulus stimulus = JsonStimuli.SingleTrackAirborneState;
+            JsonUnitTestContext context = ArrangeMockedJsonConnection(stimulus);
 
             List<AircraftTrack> tracks = context.JSonParser.DoSingleRead();
 
-            ValidateSingleTrackInList(tracks);
+            ValidateExactlyOneTrackInList(tracks);
 
-            Assert.AreEqual<bool>(JsonTestData.SingleTrackAirborneState.ExpectedResult.HasRegistration, tracks[0].HasRegistration, "The AircraftTrack read from JSON should have a registration");
-            Assert.AreEqual<String>(JsonTestData.SingleTrackAirborneState.ExpectedResult.Registration, tracks[0].Registration, "The AircraftTrack registration does not match that in the JSON Array");
+            Assert.AreEqual<bool>(stimulus.ExpectedResult.HasRegistration, tracks[0].HasRegistration, "The AircraftTrack read from JSON should have a registration");
+            Assert.AreEqual<String>(stimulus.ExpectedResult.Registration, tracks[0].Registration, "The AircraftTrack registration does not match that in the JSON Array");
         }
 
+
         [TestMethod]
-        [DeploymentItem(JsonTestData.SingleTrackNoRegFile, "Data")]
-        public void TestSingleTrackNoRegistration()
+        [DeploymentItem(JsonStimuli.SingleTrackNoRegFile, "Data")]
+        public void SingleTrackNoRegistration()
         {
-            JsonUnitTestContext context = InitializeMockedJsonConnection();
-            context.ReaderMock.StringToRead = TestStringLoader.Load(JsonTestData.SingleTrackNoReg);
+            TestStimulus stimulus = JsonStimuli.SingleTrackNoReg;
+            JsonUnitTestContext context = ArrangeMockedJsonConnection(stimulus);
 
             List<AircraftTrack> tracks = context.JSonParser.DoSingleRead();
 
-            ValidateSingleTrackInList(tracks);
+            ValidateExactlyOneTrackInList(tracks);
 
-            Assert.AreEqual<bool>(JsonTestData.SingleTrackNoReg.ExpectedResult.HasRegistration, tracks[0].HasRegistration, "The AircraftTrack read from JSON should not have a registration");
+            Assert.AreEqual<bool>(stimulus.ExpectedResult.HasRegistration, tracks[0].HasRegistration, "The AircraftTrack read from JSON should not have a registration");
         }
 
+
         [TestMethod]
-        [DeploymentItem(JsonTestData.SingleTrackAirborneStateFile, "Data")]
-        public void TestSingleTrackTrackId()
+        [DeploymentItem(JsonStimuli.SingleTrackAirborneStateFile, "Data")]
+        public void SingleTrackTrackId()
         {
-            JsonUnitTestContext context = InitializeMockedJsonConnection();
-            context.ReaderMock.StringToRead = TestStringLoader.Load(JsonTestData.SingleTrackAirborneState);
+            TestStimulus stimulus = JsonStimuli.SingleTrackAirborneState;
+            JsonUnitTestContext context = ArrangeMockedJsonConnection(stimulus);
 
             List<AircraftTrack> tracks = context.JSonParser.DoSingleRead();
 
-            ValidateSingleTrackInList(tracks);
-            Assert.AreEqual<int>(JsonTestData.SingleTrackAirborneState.ExpectedResult.TrackId, tracks[0].TrackId, "The AircraftTrack TrackID does not match that in the JSON Array");
+            ValidateExactlyOneTrackInList(tracks);
+            Assert.AreEqual<int>(stimulus.ExpectedResult.TrackId, tracks[0].TrackId, "The AircraftTrack TrackID does not match that in the JSON Array");
         }
 
+
         [TestMethod]
-        [DeploymentItem(JsonTestData.SingleTrackAirborneStateFile, "Data")]
-        public void TestSingleTrackAirborneState()
+        [DeploymentItem(JsonStimuli.SingleTrackAirborneStateFile, "Data")]
+        public void SingleTrackAirborneState()
         {
-            JsonUnitTestContext context = InitializeMockedJsonConnection();
-            context.ReaderMock.StringToRead = TestStringLoader.Load(JsonTestData.SingleTrackAirborneState);
+            TestStimulus stimulus = JsonStimuli.SingleTrackAirborneState;
+            JsonUnitTestContext context = ArrangeMockedJsonConnection(stimulus);
 
             List<AircraftTrack> tracks = context.JSonParser.DoSingleRead();
 
-            ValidateSingleTrackInList(tracks);
-            Assert.AreEqual<AirborneStates>(JsonTestData.SingleTrackAirborneState.ExpectedResult.State, tracks[0].State, "The AircraftTrack State in the AircraftTrack object does not match that in the JSON Array");
+            ValidateExactlyOneTrackInList(tracks);
+            Assert.AreEqual<AirborneStates>(stimulus.ExpectedResult.State, tracks[0].State, "The AircraftTrack State in the AircraftTrack object does not match that in the JSON Array");
         }
 
+
         [TestMethod]
-        [DeploymentItem(JsonTestData.SingleTrackGroundStateFile, "Data")]
-        public void TestSingleTrackGroundState()
+        [DeploymentItem(JsonStimuli.SingleTrackGroundStateFile, "Data")]
+        public void SingleTrackGroundState()
         {
-            JsonUnitTestContext context = InitializeMockedJsonConnection();
-            context.ReaderMock.StringToRead = TestStringLoader.Load(JsonTestData.SingleTrackGroundState);
+            TestStimulus stimulus = JsonStimuli.SingleTrackGroundState;
+            JsonUnitTestContext context = ArrangeMockedJsonConnection(stimulus);
 
             List<AircraftTrack> tracks = context.JSonParser.DoSingleRead();
 
-            ValidateSingleTrackInList(tracks);
-            Assert.AreEqual<AirborneStates>(JsonTestData.SingleTrackGroundState.ExpectedResult.State, tracks[0].State, "The AircraftTrack State in the AircraftTrack object does not match that in the JSON Array");
+            ValidateExactlyOneTrackInList(tracks);
+            Assert.AreEqual<AirborneStates>(stimulus.ExpectedResult.State, tracks[0].State, "The AircraftTrack State in the AircraftTrack object does not match that in the JSON Array");
         }
 
+
         [TestMethod]
-        [DeploymentItem(JsonTestData.SingleTrackUnknownStateFile, "Data")]
-        public void TestSingleTrackUnknownState()
+        [DeploymentItem(JsonStimuli.SingleTrackUnknownStateFile, "Data")]
+        public void SingleTrackUnknownState()
         {
-            JsonUnitTestContext context = InitializeMockedJsonConnection();
-            context.ReaderMock.StringToRead = TestStringLoader.Load(JsonTestData.SingleTrackUnknownState);
+            TestStimulus stimulus = JsonStimuli.SingleTrackUnknownState;
+            JsonUnitTestContext context = ArrangeMockedJsonConnection(stimulus);
 
             List<AircraftTrack> tracks = context.JSonParser.DoSingleRead();
 
-            ValidateSingleTrackInList(tracks);
-            Assert.AreEqual<AirborneStates>(JsonTestData.SingleTrackUnknownState.ExpectedResult.State, tracks[0].State, "The AircraftTrack State in the AircraftTrack object does not match that in the JSON Array");
+            ValidateExactlyOneTrackInList(tracks);
+            Assert.AreEqual<AirborneStates>(stimulus.ExpectedResult.State, tracks[0].State, "The AircraftTrack State in the AircraftTrack object does not match that in the JSON Array");
         }
 
+
         [TestMethod]
-        [DeploymentItem(JsonTestData.SingleTrackNoStateFile, "Data")]
-        public void TestSingleTrackNoState()
+        [DeploymentItem(JsonStimuli.SingleTrackNoStateFile, "Data")]
+        public void SingleTrackNoState()
         {
-            JsonUnitTestContext context = InitializeMockedJsonConnection();
-            context.ReaderMock.StringToRead = TestStringLoader.Load(JsonTestData.SingleTrackNoState);
+            TestStimulus stimulus = JsonStimuli.SingleTrackNoState;
+            JsonUnitTestContext context = ArrangeMockedJsonConnection(stimulus);
 
             List<AircraftTrack> tracks = context.JSonParser.DoSingleRead();
 
-            ValidateSingleTrackInList(tracks);
-            Assert.AreEqual<AirborneStates>(JsonTestData.SingleTrackNoState.ExpectedResult.State, tracks[0].State, "The AircraftTrack State in the AircraftTrack object does not match that in the JSON Array");
+            ValidateExactlyOneTrackInList(tracks);
+            Assert.AreEqual<AirborneStates>(stimulus.ExpectedResult.State, tracks[0].State, "The AircraftTrack State in the AircraftTrack object does not match that in the JSON Array");
         }
-        
-        [TestMethod]
-        [DeploymentItem(JsonTestData.InvalidJsonMarkupFile, "Data")]
-        public void TestInvalidJsonMarkupResultsInEmptyListWithoutException()
-        {
-            JsonUnitTestContext context = InitializeMockedJsonConnection();
-            context.ReaderMock.StringToRead = TestStringLoader.Load(JsonTestData.InvalidJsonMarkup);
 
-            try
+
+        [TestMethod]
+        [DeploymentItem(JsonStimuli.MultipleTracksFile, "Data")]
+        public void ThreeJsonObjectsCreateThreeTracks()
+        {
+            TestStimulus stimulus = JsonStimuli.MultipleTracks;
+            JsonUnitTestContext context = ArrangeMockedJsonConnection(stimulus);
+
+            List<AircraftTrack> tracks = context.JSonParser.DoSingleRead();
+
+            Assert.AreEqual<int>(stimulus.ExpectedResults.Count, tracks.Count, "Invalid number of returned tracks");
+
+            for(int index = 0; index < tracks.Count; index++)
+            {
+                AssertCompleteTrackObject(stimulus.ExpectedResults[index], tracks[index], "Asserting track object with index " + index.ToString() + ": ");
+            }
+        }
+
+
+        [TestMethod]
+        [DeploymentItem(JsonStimuli.InvalidJsonMarkupFile, "Data")]
+        public void InvalidJsonMarkupResultsInEmptyListWithoutException()
+        {
+            TestStimulus stimulus = JsonStimuli.InvalidJsonMarkup;
+            JsonUnitTestContext context = ArrangeMockedJsonConnection(stimulus);
+
+            AssertNoThrow(() =>
             {
                 List<AircraftTrack> tracks = context.JSonParser.DoSingleRead();
-                Assert.AreEqual<int>(JsonTestData.SingleTrackNoState.ExpectedResults.Count, tracks.Count, "Expected zero AircraftTrack objects after reading invalid JSON markup");
-            }
-            catch (Exception ex)
-            {
-                Assert.Fail("Didn't expect an Exception when trying to read invalid JSON Markup. Instead got: " + ex.ToString());
-            }
-
+                Assert.AreEqual<int>(stimulus.ExpectedResults.Count, tracks.Count, "Expected zero AircraftTrack objects after reading invalid JSON markup");
+            }, "Didn't expect an Exception when trying to read invalid JSON Markup.");
         }
 
-        [TestMethod]
-        [DeploymentItem(JsonTestData.NoJsonArrayFile, "Data")]
-        public void TestNoJsonArrayFileResultsInEmptyList()
-        {
-            JsonUnitTestContext context = InitializeMockedJsonConnection();
-            context.ReaderMock.StringToRead = TestStringLoader.Load(JsonTestData.NoJsonArray);
 
-            try
+        [TestMethod]
+        [DeploymentItem(JsonStimuli.NoJsonArrayFile, "Data")]
+        public void NoJsonArrayFileResultsInEmptyList()
+        {
+            TestStimulus stimulus = JsonStimuli.NoJsonArray;
+            JsonUnitTestContext context = ArrangeMockedJsonConnection(stimulus);
+
+            AssertNoThrow(() =>
             {
                 List<AircraftTrack> tracks = context.JSonParser.DoSingleRead();
-                Assert.AreEqual<int>(JsonTestData.SingleTrackNoState.ExpectedResults.Count, tracks.Count, "Expected zero AircraftTrack objects after reading invalid JSON markup");
-            }
-            catch (Exception ex)
-            {
-                Assert.Fail("Didn't expect an Exception when reading data which isn't a JSON array, but an object instead. Instead got: " + ex.ToString());
-            }
+                Assert.AreEqual<int>(stimulus.ExpectedResults.Count, tracks.Count, "Expected zero AircraftTrack objects after reading invalid JSON markup");
+            }, "Didn't expect an Exception when reading data which isn't a JSON array, but an object instead.");
 
         }
 
+
         [TestMethod]
-        [DeploymentItem(JsonTestData.SingleTrackNoTrackIdFile, "Data")]
-        public void TestSingleTrackNoTrackId()
+        [DeploymentItem(JsonStimuli.SingleTrackNoTrackIdFile, "Data")]
+        public void SingleTrackNoTrackId()
         {
-            JsonUnitTestContext context = InitializeMockedJsonConnection();
-            context.ReaderMock.StringToRead = TestStringLoader.Load(JsonTestData.SingleTrackNoTrackId);
+            TestStimulus stimulus = JsonStimuli.SingleTrackNoTrackId;
+            JsonUnitTestContext context = ArrangeMockedJsonConnection(stimulus);
 
             List<AircraftTrack> tracks = context.JSonParser.DoSingleRead();
 
-            Assert.AreEqual<int>(JsonTestData.SingleTrackNoTrackId.ExpectedResults.Count, tracks.Count, "There should not be a AircraftTrack object in the results, because it doesn't have a TrackID");
+            Assert.AreEqual<int>(stimulus.ExpectedResults.Count, tracks.Count, "There should not be a AircraftTrack object in the results, because it doesn't have a TrackID");
         }
 
 
-        private void ValidateSingleTrackInList(List<AircraftTrack> tracks)
+        private void AssertCompleteTrackObject(AircraftTrack expected, AircraftTrack actual, String messagePrefix)
+        {
+            Assert.AreEqual<bool>(expected.HasRegistration, actual.HasRegistration, messagePrefix + " \n" + "Mismatch in the HasRegistration property");
+            if (expected.HasRegistration)
+            {
+                Assert.AreEqual<String>(expected.Registration, actual.Registration, messagePrefix + " \n" + "Mismatch in the Registration property");
+            }
+            Assert.AreEqual<AirborneStates>(expected.State, actual.State, messagePrefix + " \n" + "Mismatch in the State property");
+        }
+
+
+        private void ValidateExactlyOneTrackInList(List<AircraftTrack> tracks)
         {
             Assert.AreEqual<int>(1, tracks.Count, "There should be exactly one resulting AircraftTrack object returned after reading from the JSON array");
         }
 
 
-        private JsonUnitTestContext InitializeMockedJsonConnection()
+        private JsonUnitTestContext ArrangeMockedJsonConnection(TestStimulus stimulus)
         {
-            return new JsonUnitTestContext();
+            JsonUnitTestContext context = new JsonUnitTestContext();
+            context.ReaderMock.StringToRead = TestStringLoader.Load(stimulus);
+            return context;
+        }
+
+
+        private void AssertNoThrow(Action action, string message)
+        {
+            try
+            {
+                action();
+            }
+            catch (Exception exc)
+            {
+                Assert.Fail(message + " \nException: " + exc.ToString());
+            }
         }
 
 
