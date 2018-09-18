@@ -1,0 +1,21 @@
+﻿[
+  {
+    "trackId": 46242,
+    "icao24": "3BB567",
+    "type": "GLIDER",
+    "lat": "52.630017",
+    "lon": "7.283917",
+    "speed": "162",
+    "track": "182",
+    "turnRate": "0",
+    "alt": "3031",
+    "vRate": "-236.20",
+    "squawk": "",
+    "hAgl": "2929",
+    "state": "Airborne",
+    "ognStation": "EHTW",
+    "ognAge": "2",
+    "adsbStation": "",
+    "adsbAge": ""
+  }
+]

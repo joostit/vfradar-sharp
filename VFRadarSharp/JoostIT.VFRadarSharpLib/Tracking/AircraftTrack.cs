@@ -8,9 +8,17 @@ namespace JoostIT.Tracking.VFRadarSharpLib
 {
     public class AircraftTrack
     {
-        public int TrackID { get; set; }
+        public int TrackId { get; set; }
 
         public String Registration { get; set; }
+
+        public Boolean HasRegistration
+        {
+            get
+            {
+                return !String.IsNullOrWhiteSpace(Registration);
+            }
+        }
 
         public AirborneStates State { get; set; }
 
