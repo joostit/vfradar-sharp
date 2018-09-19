@@ -48,14 +48,14 @@ namespace JoostIT.VFRadarSharpLib
         {
             get
             {
-                AircraftTrack track;
-                tracks.TryGetValue(trackId, out track);
+                tracks.TryGetValue(trackId, out AircraftTrack track);
                 return track;
             }
         }
 
         public event TrackEventHandler TrackAdded;
         public event TrackEventHandler TrackRemoved;
+        public event TrackEventHandler TrackUpdated;
         public event UpdateStateEventHandler UpdateSuccessChanged;
 
         public TrackManager(ITrackUpdateProvider updateProvider)
@@ -84,9 +84,11 @@ namespace JoostIT.VFRadarSharpLib
         {
             foreach(var updatedTrack in updatedTracks)
             {
-                if (tracks.ContainsKey(updatedTrack.TrackId))
+                tracks.TryGetValue(updatedTrack.TrackId, out AircraftTrack existingTrack);
+
+                if (existingTrack != null)
                 {
-                    UpdateExistingTrack(updatedTrack);
+                    UpdateExistingTrack(existingTrack, updatedTrack);
                 }
                 else
                 {
@@ -110,9 +112,13 @@ namespace JoostIT.VFRadarSharpLib
         }
 
 
-        private void UpdateExistingTrack(AircraftTrack updatedTrack)
+        private void UpdateExistingTrack(AircraftTrack existingTrack, AircraftTrack updatedTrack)
         {
-            throw new NotImplementedException();
+            Boolean trackUpdated = existingTrack.Update(updatedTrack);
+            if (trackUpdated)
+            {
+                RaiseTrackUpdated(existingTrack);
+            }
         }
 
         private void RemoveOldTracks(List<AircraftTrack> updatedTracks)
@@ -159,6 +165,11 @@ namespace JoostIT.VFRadarSharpLib
         private void RaiseTrackRemoved(AircraftTrack track)
         {
             TrackRemoved?.Invoke(this, new TrackEventArgs(track));
+        }
+
+        private void RaiseTrackUpdated(AircraftTrack track)
+        {
+            TrackUpdated?.Invoke(this, new TrackEventArgs(track));
         }
 
         private void RaiseUpdateSuccessChanged()

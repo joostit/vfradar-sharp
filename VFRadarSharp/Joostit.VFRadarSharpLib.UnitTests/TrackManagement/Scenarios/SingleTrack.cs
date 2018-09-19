@@ -11,9 +11,9 @@ namespace Joostit.VFRadarSharpLib.UnitTests.TrackManagement.Scenarios
     public class SingleTrack : TrackUpdateScenario
     {
 
-        public const int TrackId = 123;
-        public const string Registration = "PH-ABC";
-        public const AirborneStates State = AirborneStates.Airborne;
+        private const int TrackId = 123;
+        private const string Registration = "PH-ABC";
+        private const AirborneStates State = AirborneStates.Airborne;
 
         protected override void FillScenario()
         {

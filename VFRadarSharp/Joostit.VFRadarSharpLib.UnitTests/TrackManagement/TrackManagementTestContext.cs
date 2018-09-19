@@ -14,6 +14,14 @@ namespace Joostit.VFRadarSharpLib.UnitTests.TrackManagement
         public TrackManager Manager { get; set; }
         public TrackUpdateProviderMock UpdateProviderMock { get; set; }
 
+        public TrackUpdateStimulus LastStimulus
+        {
+            get
+            {
+                return Scenario.GetLastStimulus();
+            }
+        }
+
         public string LastStimulusDescription { get; private set; }
         public void DoNextStimulus()
         {

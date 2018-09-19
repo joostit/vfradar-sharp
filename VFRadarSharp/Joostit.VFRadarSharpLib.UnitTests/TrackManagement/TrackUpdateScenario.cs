@@ -9,7 +9,7 @@ namespace Joostit.VFRadarSharpLib.UnitTests.TrackManagement
 {
     public abstract class TrackUpdateScenario
     {
-        public int NextStimulusIndex { get; private set; } = 0;
+        public int LastStimulusIndex { get; private set; } = -1;
 
         private List<TrackUpdateStimulus> stimuli = new List<TrackUpdateStimulus>();
 
@@ -20,11 +20,15 @@ namespace Joostit.VFRadarSharpLib.UnitTests.TrackManagement
 
         public TrackUpdateStimulus Next()
         {
-            TrackUpdateStimulus stimulus = stimuli[NextStimulusIndex];
-            NextStimulusIndex++;
+            LastStimulusIndex++;
+            TrackUpdateStimulus stimulus = stimuli[LastStimulusIndex];
             return stimulus;
         }
 
+        public TrackUpdateStimulus GetLastStimulus()
+        {
+            return stimuli[LastStimulusIndex];
+        }
 
         protected void AddStep(TrackUpdateStimulus stimulus)
         {

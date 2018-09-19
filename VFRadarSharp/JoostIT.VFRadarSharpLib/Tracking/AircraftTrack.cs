@@ -22,5 +22,30 @@ namespace JoostIT.VFRadarSharpLib.Tracking
 
         public AirborneStates State { get; set; } = AirborneStates.Unknown;
 
+
+        internal bool Update(AircraftTrack update)
+        {
+            bool changed = false;
+            if(TrackId != update.TrackId)
+            {
+                TrackId = update.TrackId;
+                changed = true;
+            }
+
+            if (Registration != update.Registration)
+            {
+                Registration = update.Registration;
+                changed = true;
+            }
+
+            if (State != update.State)
+            {
+                State = update.State;
+                changed = true;
+            }
+
+
+            return changed;
+        }
     }
 }

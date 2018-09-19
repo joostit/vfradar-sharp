@@ -1,6 +1,7 @@
 ﻿using Joostit.VFRadarSharpLib.UnitTests.Mocks;
 using Joostit.VFRadarSharpLib.UnitTests.TrackManagement;
 using Joostit.VFRadarSharpLib.UnitTests.TrackManagement.Scenarios;
+using Joostit.VFRadarSharpLib.UnitTests.Utils;
 using JoostIT.VFRadarSharpLib;
 using JoostIT.VFRadarSharpLib.Tracking;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
@@ -32,7 +33,7 @@ namespace Joostit.VFRadarSharpLib.UnitTests.Tests
 
 
         [TestMethod]
-        public void SuccessfullNoTracksUpdateSetsSuccessfull()
+        public void SuccessfullEmptyUpdateSetsSuccessfull()
         {
             TrackManagementTestContext context = Arrange(new SuccessfulNoTracks());
 
@@ -41,7 +42,7 @@ namespace Joostit.VFRadarSharpLib.UnitTests.Tests
         }
 
         [TestMethod]
-        public void UnsuccessfullNoTracksUpdateKeepsNotSuccessfullAfterStartup()
+        public void UnsuccessfullEmptyUpdateStaysNotSuccessfullAfterStartup()
         {
             TrackManagementTestContext context = Arrange(new UnsuccessfulNoTracks());
 
@@ -50,7 +51,7 @@ namespace Joostit.VFRadarSharpLib.UnitTests.Tests
         }
 
         [TestMethod]
-        public void SingleTrackUpdateIsAddedAfterStartup()
+        public void SingleTrackUpdateIsAddedToTracksAfterStartup()
         {
             TrackManagementTestContext context = Arrange(new SingleTrack());
 
@@ -59,12 +60,131 @@ namespace Joostit.VFRadarSharpLib.UnitTests.Tests
             Assert.AreEqual<bool>(true, context.Manager.UpdateSuccess, "Expected the UpdateSuccess to be true after adding a single track");
             Assert.AreEqual<int>(1, context.Manager.Count, "Expected to have one track in the Tracks List after adding a single track update");
 
-            AircraftTrack newlyAdded = context.Manager[SingleTrack.TrackId];
-            Assert.IsNotNull(newlyAdded, "Expected to get the newly added track by it s trackID");
+            AircraftTrack newlyAdded = context.Manager[context.LastStimulus.SingleTrack.TrackId];
+            Assert.IsNotNull(newlyAdded, "Expected to get the newly added track by its trackID");
 
-            Assert.AreEqual<int>(SingleTrack.TrackId, newlyAdded.TrackId, "The TrackID in the Tracked aircraft does not match that in the update");
-            Assert.AreEqual<string>(SingleTrack.Registration, newlyAdded.Registration, "The Registration in the Tracked aircraft does not match that in the update");
-            Assert.AreEqual<AirborneStates>(SingleTrack.State, newlyAdded.State, "The State in the Tracked aircraft does not match that in the update");
+            Assert.AreEqual<int>(context.LastStimulus.SingleTrack.TrackId, newlyAdded.TrackId, "The TrackID in the Tracked aircraft does not match that in the update");
+            Assert.AreEqual<string>(context.LastStimulus.SingleTrack.Registration, newlyAdded.Registration, "The Registration in the Tracked aircraft does not match that in the update");
+            Assert.AreEqual<AirborneStates>(context.LastStimulus.SingleTrack.State, newlyAdded.State, "The State in the Tracked aircraft does not match that in the update");
+        }
+
+        [TestMethod]
+        public void SingleTrackUpdatedTwiceShouldRemainUnchanged()
+        {
+            TrackManagementTestContext context = Arrange(new SingleTrackTwice());
+
+            EventAssert<TrackEventArgs> NewTrackEvent = new EventAssert<TrackEventArgs>();
+
+            // Only expect the Add event to be called once
+            NewTrackEvent.Attach(context.Manager, nameof(context.Manager.TrackAdded), 1);
+            NewTrackEvent.Attach(context.Manager, nameof(context.Manager.TrackUpdated), 0);
+            NewTrackEvent.Attach(context.Manager, nameof(context.Manager.TrackRemoved), 0);
+
+            // Adding of the first Track is tested by another unit test, so it's omitted here
+            context.DoNextStimulus();
+            
+            // Here the second update is given.
+            context.DoNextStimulus();
+
+            Assert.AreEqual<bool>(true, context.Manager.UpdateSuccess, "Expected the UpdateSuccess to be true after adding a single track");
+            Assert.AreEqual<int>(1, context.Manager.Count, "Expected to have one track in the Tracks List after adding a single track update");
+
+            AircraftTrack newlyAdded = context.Manager[context.LastStimulus.SingleTrack.TrackId];
+            Assert.IsNotNull(newlyAdded, "Expected to get the newly added track by its trackID");
+
+            Assert.AreEqual<int>(context.LastStimulus.SingleTrack.TrackId, newlyAdded.TrackId, "The TrackID in the Tracked aircraft does not match that in the update");
+            Assert.AreEqual<string>(context.LastStimulus.SingleTrack.Registration, newlyAdded.Registration, "The Registration in the Tracked aircraft does not match that in the update");
+            Assert.AreEqual<AirborneStates>(context.LastStimulus.SingleTrack.State, newlyAdded.State, "The State in the Tracked aircraft does not match that in the update");
+
+            NewTrackEvent.AssertRaiseCount("Unextected event count after giving the same update twice");
+        }
+
+        [TestMethod]
+        public void SingleTrackUpdatedStateShoudUpdateState()
+        {
+            TrackManagementTestContext context = Arrange(new SingleTrack_WithStateUpdate());
+
+            EventAssert<TrackEventArgs> NewTrackEvent = new EventAssert<TrackEventArgs>();
+            NewTrackEvent.Attach(context.Manager, nameof(context.Manager.TrackRemoved), 0);
+            NewTrackEvent.Attach(context.Manager, nameof(context.Manager.TrackAdded), 1, (s, e, n) =>
+            {
+                Assert.IsNotNull(e.Track, "Expected to get the newly added track by its trackID");
+                Assert.AreEqual<AirborneStates>(context.LastStimulus.SingleTrack.State, e.Track.State, "Unexpected track state after adding");
+            });
+
+            NewTrackEvent.Attach(context.Manager, nameof(context.Manager.TrackUpdated), 1, (s, e, n) =>
+            {
+                Assert.IsNotNull(e.Track, "Expected to get the newly added track by its trackID");
+                Assert.AreEqual<AirborneStates>(context.LastStimulus.SingleTrack.State, e.Track.State, "Unexpected track state after changing");
+            });
+
+            // Adding of the first Track is tested by another unit test, so it's omitted here
+            context.DoNextStimulus();
+            
+            // Update the state
+            context.DoNextStimulus();
+
+            AircraftTrack newlyAdded = context.Manager[context.LastStimulus.SingleTrack.TrackId];
+            Assert.IsNotNull(newlyAdded, "Expected to get the updated track by it s trackID");
+            Assert.AreEqual<AirborneStates>(context.LastStimulus.SingleTrack.State, newlyAdded.State, "The State in the Tracked aircraft does not match that in the update");
+
+            NewTrackEvent.AssertRaiseCount("Unextected event count after giving the same update twice");
+        }
+
+
+        [TestMethod]
+        public void SingleTrackUpdatedRegistrationShoudUpdateRegistration()
+        {
+            TrackManagementTestContext context = Arrange(new SingleTrack_WithRegistrationUpdate());
+
+            EventAssert<TrackEventArgs> NewTrackEvent = new EventAssert<TrackEventArgs>();
+            NewTrackEvent.Attach(context.Manager, nameof(context.Manager.TrackRemoved), 0);
+            NewTrackEvent.Attach(context.Manager, nameof(context.Manager.TrackAdded), 1, (s, e, n) =>
+            {
+                Assert.IsNotNull(e.Track, "Expected to get the newly added track by its trackID");
+                Assert.AreEqual<String>(context.LastStimulus.SingleTrack.Registration, e.Track.Registration, "Unexpected track registration after adding");
+            });
+
+            NewTrackEvent.Attach(context.Manager, nameof(context.Manager.TrackUpdated), 1, (s, e, n) =>
+            {
+                Assert.IsNotNull(e.Track, "Expected to get the newly added track by its trackID");
+                Assert.AreEqual<string>(context.LastStimulus.SingleTrack.Registration, e.Track.Registration, "Unexpected track registration after changing");
+            });
+
+            // Adding of the first Track is tested by another unit test, so it's omitted here
+            context.DoNextStimulus();
+
+            // Update the registration
+            context.DoNextStimulus();
+
+            Assert.AreEqual<bool>(true, context.Manager.UpdateSuccess, "Expected the UpdateSuccess to be true after updating a single track");
+            AircraftTrack newlyAdded = context.Manager[context.LastStimulus.SingleTrack.TrackId];
+            Assert.IsNotNull(newlyAdded, "Expected to get the track by it s trackID");
+
+            Assert.AreEqual<string>(context.LastStimulus.SingleTrack.Registration, newlyAdded.Registration, "The Registration in the Tracked aircraft does not match that in the update");
+            NewTrackEvent.AssertRaiseCount("Unextected event count after giving the same update twice");
+        }
+
+
+        [TestMethod]
+        public void SingleNewTrackUpdateRaisedTrackAddedEvent()
+        {
+            TrackManagementTestContext context = Arrange(new SingleTrack());
+
+            EventAssert<TrackEventArgs> NewTrackEvent = new EventAssert<TrackEventArgs>();
+            NewTrackEvent.Attach(context.Manager, nameof(context.Manager.TrackAdded), 1, (s, e, n) =>
+            {
+                Assert.IsNotNull(e.Track, "Expected to get the newly added track by its trackID");
+
+                Assert.AreEqual<int>(context.LastStimulus.SingleTrack.TrackId, e.Track.TrackId, "The TrackID in the Tracked aircraft does not match that in the update");
+                Assert.AreEqual<string>(context.LastStimulus.SingleTrack.Registration, e.Track.Registration, "The Registration in the Tracked aircraft does not match that in the update");
+                Assert.AreEqual<AirborneStates>(context.LastStimulus.SingleTrack.State, e.Track.State, "The State in the Tracked aircraft does not match that in the update");
+            });
+            NewTrackEvent.Attach(context.Manager, nameof(context.Manager.TrackUpdated), 0);
+            NewTrackEvent.Attach(context.Manager, nameof(context.Manager.TrackRemoved), 0);
+
+            context.DoNextStimulus();
+            NewTrackEvent.AssertRaiseCount("Expected the event to be called exactly one time after adding a new track");
         }
 
         [TestMethod]
@@ -77,12 +197,12 @@ namespace Joostit.VFRadarSharpLib.UnitTests.Tests
             Assert.AreEqual<bool>(true, context.Manager.UpdateSuccess, "Expected the UpdateSuccess to be true after adding a single track");
             Assert.AreEqual<int>(1, context.Manager.Count, "Expected to have one track in the Tracks List after adding a single track update");
 
-            AircraftTrack newlyAdded = context.Manager[SingleTrack.TrackId];
-            Assert.IsNotNull(newlyAdded, "Expected to get the newly added track by it s trackID");
+            AircraftTrack newlyAdded = context.Manager[context.LastStimulus.SingleTrack.TrackId];
+            Assert.IsNotNull(newlyAdded, "Expected to get the newly added track by its trackID");
 
-            Assert.AreEqual<int>(SingleTrack.TrackId, newlyAdded.TrackId, "The TrackID in the Tracked aircraft does not match that in the update");
-            Assert.AreEqual<string>(SingleTrack.Registration, newlyAdded.Registration, "The Registration in the Tracked aircraft does not match that in the update");
-            Assert.AreEqual<AirborneStates>(SingleTrack.State, newlyAdded.State, "The State in the Tracked aircraft does not match that in the update");
+            Assert.AreEqual<int>(context.LastStimulus.SingleTrack.TrackId, newlyAdded.TrackId, "The TrackID in the Tracked aircraft does not match that in the update");
+            Assert.AreEqual<string>(context.LastStimulus.SingleTrack.Registration, newlyAdded.Registration, "The Registration in the Tracked aircraft does not match that in the update");
+            Assert.AreEqual<AirborneStates>(context.LastStimulus.SingleTrack.State, newlyAdded.State, "The State in the Tracked aircraft does not match that in the update");
         }
 
 

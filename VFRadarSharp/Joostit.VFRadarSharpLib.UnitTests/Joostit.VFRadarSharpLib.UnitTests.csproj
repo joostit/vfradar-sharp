@@ -49,6 +49,9 @@
     <Compile Include="Mocks\TrackUpdateStimulus.cs" />
     <Compile Include="Tests\TrackManagerTests.cs" />
     <Compile Include="TrackManagement\Scenarios\EmptyScenario.cs" />
+    <Compile Include="TrackManagement\Scenarios\SingleTrack_WithRegistrationUpdate.cs" />
+    <Compile Include="TrackManagement\Scenarios\SingleTrack_WithStateUpdate.cs" />
+    <Compile Include="TrackManagement\Scenarios\SingleTrackTwice.cs" />
     <Compile Include="TrackManagement\Scenarios\UnsuccessfulNoTracks.cs" />
     <Compile Include="TrackManagement\Scenarios\SuccessfulNoTracks.cs" />
     <Compile Include="TrackManagement\Scenarios\SingleTrack.cs" />
