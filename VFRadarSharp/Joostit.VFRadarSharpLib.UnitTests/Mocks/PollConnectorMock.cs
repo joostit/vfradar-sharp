@@ -12,19 +12,25 @@ namespace Joostit.VFRadarSharpLib.UnitTests.Mocks
     public class PollConnectorMock : IStringDataProvider
     {
 
-        public string NextStringToRead { get; set; }
+        public string StringToRead { get; set; }
+        public bool SuccessState { get; set; }
 
-        public int ReadCount { get; private set; } = 0;
+        public event StringDataUpdateEventHandler NewData;
 
-        public string Read()
+        public void DoMockedPoll()
         {
-            ReadCount++;
-            return NextStringToRead;
+            RaiseNewData();
         }
 
         public void LoadStimulus(JsonStimulus stimulus)
         {
-            NextStringToRead = TestStringLoader.Load(stimulus);
+            StringToRead = TestStringLoader.Load(stimulus);
+            SuccessState = stimulus.SuccessStateStimulus;
+        }
+
+        private void RaiseNewData()
+        {
+            NewData?.Invoke(this, new StringDataUpdateEventArgs(StringToRead, SuccessState));
         }
     }
 }

@@ -11,45 +11,36 @@ namespace Joostit.VFRadarSharpLib.UnitTests.JsonParsing
     public class JsonStimulus
     {
         public String InputFile { get; private set; }
-        public List<AircraftTrack> ExpectedResults { get; set; }
+        public List<AircraftTrack> ExpectedTracks { get; set; }
+        public bool SuccessStateStimulus { get; set; }
 
-        public AircraftTrack ExpectedResult
+        public AircraftTrack ExpectedTrack
         {
             get
             {
-                Assert.AreEqual<int>(1, ExpectedResults.Count, "Expected to have exactly one track in the list");
-                return ExpectedResults[0];
+                Assert.AreEqual<int>(1, ExpectedTracks.Count, "Expected to have exactly one track in the list");
+                return ExpectedTracks[0];
             }
             set
             {
-                this.ExpectedResults = new List<AircraftTrack>();
-                ExpectedResults.Add(value);
+                this.ExpectedTracks = new List<AircraftTrack>();
+                ExpectedTracks.Add(value);
             }
-        }
-
-        public JsonStimulus()
-        {
-            this.InputFile = null;
-            this.ExpectedResults = new List<AircraftTrack>();
         }
 
         public JsonStimulus(String file)
         {
             this.InputFile = file;
-            this.ExpectedResults = new List<AircraftTrack>();
+            SuccessStateStimulus = true;
+            this.ExpectedTracks = new List<AircraftTrack>();
         }
 
-        public JsonStimulus(String file, List<AircraftTrack> result)
+        public JsonStimulus(String file, bool successStimulus)
         {
             this.InputFile = file;
-            this.ExpectedResults = result;
+            this.SuccessStateStimulus = successStimulus;
+            this.ExpectedTracks = new List<AircraftTrack>();
         }
 
-        public JsonStimulus(String file, AircraftTrack singleTrack)
-        {
-            this.InputFile = file;
-            this.ExpectedResults = new List<AircraftTrack>();
-            ExpectedResults.Add(singleTrack);
-        }
     }
 }

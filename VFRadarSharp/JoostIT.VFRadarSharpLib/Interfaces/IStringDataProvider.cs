@@ -9,7 +9,7 @@ namespace JoostIT.VFRadarSharpLib.Interfaces
     public interface IStringDataProvider
     {
 
-        String Read();
+        event StringDataUpdateEventHandler NewData;
 
     }
 }

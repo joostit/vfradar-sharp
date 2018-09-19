@@ -26,10 +26,10 @@ namespace Joostit.VFRadarSharpLib.UnitTests.Tests
             newUpdateEventAssert.Attach(context.JSonParser, nameof(context.JSonParser.NewUpdate), 1, (s, e, n) =>
             {
                 Assert.AreEqual<bool>(true, e.IsSuccesfull, "The NewUpdate event should indicate a succesfull update");
-                Assert.AreEqual<int>(stimulus.ExpectedResults.Count, e.Tracks.Count, "Expected to have one track in the NewUpdate event");
+                Assert.AreEqual<int>(stimulus.ExpectedTracks.Count, e.Tracks.Count, "Expected to have one track in the NewUpdate event");
             });
 
-            List<AircraftTrack> tracks = context.JSonParser.Read();
+            context.ReaderMock.DoMockedPoll();
 
             newUpdateEventAssert.AssertRaiseCount("Expected the NewUpdate event to be raised exactly one time");
         }
@@ -49,7 +49,7 @@ namespace Joostit.VFRadarSharpLib.UnitTests.Tests
                 Assert.IsNull(e.Tracks, "The Tracks list is expected to be null after a failed read operation");
             });
 
-            List<AircraftTrack> tracks = context.JSonParser.Read();
+            context.ReaderMock.DoMockedPoll();
 
             newUpdateAsserter.AssertRaiseCount("Expected the NewUpdate event to be raised exactly one time");
         }
@@ -62,9 +62,16 @@ namespace Joostit.VFRadarSharpLib.UnitTests.Tests
             JsonStimulus stimulus = JsonStimuli.EmptyJsonArray;
             JsonUnitTestContext context = ArrangeMockedJsonConnection(stimulus);
 
-            List<AircraftTrack> tracks = context.JSonParser.Read();
+            EventAssert<TrackUpdateEventArgs> newUpdateEventAssert = new EventAssert<TrackUpdateEventArgs>();
+            newUpdateEventAssert.Attach(context.JSonParser, nameof(context.JSonParser.NewUpdate), 1, (s, e, n) =>
+            {
+                Assert.AreEqual<bool>(true, e.IsSuccesfull, "Expected an empty JsonArray the create a succesfull update result");
+                Assert.AreEqual<int>(stimulus.ExpectedTracks.Count, e.Tracks.Count, "There should be no track objects read from the empty JSON array");
+            });
 
-            Assert.AreEqual<int>(stimulus.ExpectedResults.Count, tracks.Count, "There should be no track objects read from the empty JSON array");
+            context.ReaderMock.DoMockedPoll();
+
+            newUpdateEventAssert.AssertRaiseCount("Expected the NewUpdate event to be raised exactly one time");
         }
 
 
@@ -75,10 +82,16 @@ namespace Joostit.VFRadarSharpLib.UnitTests.Tests
             JsonStimulus stimulus = JsonStimuli.SingleTrackAirborneState;
             JsonUnitTestContext context = ArrangeMockedJsonConnection(stimulus);
 
-            List<AircraftTrack> tracks = context.JSonParser.Read();
+            EventAssert<TrackUpdateEventArgs> newUpdateEventAssert = new EventAssert<TrackUpdateEventArgs>();
+            newUpdateEventAssert.Attach(context.JSonParser, nameof(context.JSonParser.NewUpdate), 1, (s, e, n) =>
+            {
+                Assert.AreEqual<int>(stimulus.ExpectedTracks.Count, e.Tracks.Count, "There exactly one track object red from the Json array");
+            });
 
-            Assert.AreEqual<int>(1, context.ReaderMock.ReadCount, "Expected exactly one read operation to the pollConnector");
-            ValidateExactlyOneTrackInList(tracks);
+            context.ReaderMock.DoMockedPoll();
+
+            newUpdateEventAssert.AssertRaiseCount("Expected the NewUpdate event to be raised exactly one time");
+
         }
 
 
@@ -89,10 +102,17 @@ namespace Joostit.VFRadarSharpLib.UnitTests.Tests
             JsonStimulus stimulus = JsonStimuli.SingleTrackUnknownJSonKey;
             JsonUnitTestContext context = ArrangeMockedJsonConnection(stimulus);
 
-            List<AircraftTrack> tracks = context.JSonParser.Read();
+            EventAssert<TrackUpdateEventArgs> newUpdateEventAssert = new EventAssert<TrackUpdateEventArgs>();
+            newUpdateEventAssert.Attach(context.JSonParser, nameof(context.JSonParser.NewUpdate), 1, (s, e, n) =>
+            {
+                Assert.AreEqual<int>(stimulus.ExpectedTracks.Count, e.Tracks.Count, "There exactly one track object red from the Json array");
+                Assert.AreEqual<String>(stimulus.ExpectedTrack.Registration, e.Tracks[0].Registration, "Invalid registration when there's an invalid key in the Json object");
 
-            ValidateExactlyOneTrackInList(tracks);
-            Assert.AreEqual<String>(stimulus.ExpectedResult.Registration, tracks[0].Registration, "Invalid registration when there's an invalid key in the Json object");
+            });
+
+            context.ReaderMock.DoMockedPoll();
+
+            newUpdateEventAssert.AssertRaiseCount("Expected the NewUpdate event to be raised exactly one time");
         }
 
 
@@ -103,12 +123,18 @@ namespace Joostit.VFRadarSharpLib.UnitTests.Tests
             JsonStimulus stimulus = JsonStimuli.SingleTrackAirborneState;
             JsonUnitTestContext context = ArrangeMockedJsonConnection(stimulus);
 
-            List<AircraftTrack> tracks = context.JSonParser.Read();
+            EventAssert<TrackUpdateEventArgs> newUpdateEventAssert = new EventAssert<TrackUpdateEventArgs>();
+            newUpdateEventAssert.Attach(context.JSonParser, nameof(context.JSonParser.NewUpdate), 1, (s, e, n) =>
+            {
+                Assert.AreEqual<int>(stimulus.ExpectedTracks.Count, e.Tracks.Count, "There exactly one track object red from the Json array");
+                Assert.AreEqual<bool>(stimulus.ExpectedTrack.HasRegistration, e.Tracks[0].HasRegistration, "The AircraftTrack read from JSON should have a registration");
+                Assert.AreEqual<String>(stimulus.ExpectedTrack.Registration, e.Tracks[0].Registration, "The AircraftTrack registration does not match that in the JSON Array");
 
-            ValidateExactlyOneTrackInList(tracks);
+            });
 
-            Assert.AreEqual<bool>(stimulus.ExpectedResult.HasRegistration, tracks[0].HasRegistration, "The AircraftTrack read from JSON should have a registration");
-            Assert.AreEqual<String>(stimulus.ExpectedResult.Registration, tracks[0].Registration, "The AircraftTrack registration does not match that in the JSON Array");
+            context.ReaderMock.DoMockedPoll();
+
+            newUpdateEventAssert.AssertRaiseCount("Expected the NewUpdate event to be raised exactly one time");
         }
 
 
@@ -119,11 +145,15 @@ namespace Joostit.VFRadarSharpLib.UnitTests.Tests
             JsonStimulus stimulus = JsonStimuli.SingleTrackNoReg;
             JsonUnitTestContext context = ArrangeMockedJsonConnection(stimulus);
 
-            List<AircraftTrack> tracks = context.JSonParser.Read();
+            EventAssert<TrackUpdateEventArgs> newUpdateEventAssert = new EventAssert<TrackUpdateEventArgs>();
+            newUpdateEventAssert.Attach(context.JSonParser, nameof(context.JSonParser.NewUpdate), 1, (s, e, n) =>
+            {
+                Assert.AreEqual<bool>(stimulus.ExpectedTrack.HasRegistration, e.Tracks[0].HasRegistration, "The AircraftTrack read from JSON should not have a registration");
+            });
 
-            ValidateExactlyOneTrackInList(tracks);
+            context.ReaderMock.DoMockedPoll();
 
-            Assert.AreEqual<bool>(stimulus.ExpectedResult.HasRegistration, tracks[0].HasRegistration, "The AircraftTrack read from JSON should not have a registration");
+            newUpdateEventAssert.AssertRaiseCount("Expected the NewUpdate event to be raised exactly one time");
         }
 
 
@@ -134,10 +164,15 @@ namespace Joostit.VFRadarSharpLib.UnitTests.Tests
             JsonStimulus stimulus = JsonStimuli.SingleTrackAirborneState;
             JsonUnitTestContext context = ArrangeMockedJsonConnection(stimulus);
 
-            List<AircraftTrack> tracks = context.JSonParser.Read();
+            EventAssert<TrackUpdateEventArgs> newUpdateEventAssert = new EventAssert<TrackUpdateEventArgs>();
+            newUpdateEventAssert.Attach(context.JSonParser, nameof(context.JSonParser.NewUpdate), 1, (s, e, n) =>
+            {
+                Assert.AreEqual<int>(stimulus.ExpectedTrack.TrackId, e.Tracks[0].TrackId, "The AircraftTrack TrackID does not match that in the JSON Array");
+            });
 
-            ValidateExactlyOneTrackInList(tracks);
-            Assert.AreEqual<int>(stimulus.ExpectedResult.TrackId, tracks[0].TrackId, "The AircraftTrack TrackID does not match that in the JSON Array");
+            context.ReaderMock.DoMockedPoll();
+
+            newUpdateEventAssert.AssertRaiseCount("Expected the NewUpdate event to be raised exactly one time");
         }
 
 
@@ -148,10 +183,15 @@ namespace Joostit.VFRadarSharpLib.UnitTests.Tests
             JsonStimulus stimulus = JsonStimuli.SingleTrackAirborneState;
             JsonUnitTestContext context = ArrangeMockedJsonConnection(stimulus);
 
-            List<AircraftTrack> tracks = context.JSonParser.Read();
+            EventAssert<TrackUpdateEventArgs> newUpdateEventAssert = new EventAssert<TrackUpdateEventArgs>();
+            newUpdateEventAssert.Attach(context.JSonParser, nameof(context.JSonParser.NewUpdate), 1, (s, e, n) =>
+            {
+                Assert.AreEqual<AirborneStates>(stimulus.ExpectedTrack.State, e.Tracks[0].State, "The AircraftTrack State in the AircraftTrack object does not match that in the JSON Array");
+            });
 
-            ValidateExactlyOneTrackInList(tracks);
-            Assert.AreEqual<AirborneStates>(stimulus.ExpectedResult.State, tracks[0].State, "The AircraftTrack State in the AircraftTrack object does not match that in the JSON Array");
+            context.ReaderMock.DoMockedPoll();
+
+            newUpdateEventAssert.AssertRaiseCount("Expected the NewUpdate event to be raised exactly one time");
         }
 
 
@@ -162,10 +202,15 @@ namespace Joostit.VFRadarSharpLib.UnitTests.Tests
             JsonStimulus stimulus = JsonStimuli.SingleTrackGroundState;
             JsonUnitTestContext context = ArrangeMockedJsonConnection(stimulus);
 
-            List<AircraftTrack> tracks = context.JSonParser.Read();
+            EventAssert<TrackUpdateEventArgs> newUpdateEventAssert = new EventAssert<TrackUpdateEventArgs>();
+            newUpdateEventAssert.Attach(context.JSonParser, nameof(context.JSonParser.NewUpdate), 1, (s, e, n) =>
+            {
+                Assert.AreEqual<AirborneStates>(stimulus.ExpectedTrack.State, e.Tracks[0].State, "The AircraftTrack State in the AircraftTrack object does not match that in the JSON Array");
+            });
 
-            ValidateExactlyOneTrackInList(tracks);
-            Assert.AreEqual<AirborneStates>(stimulus.ExpectedResult.State, tracks[0].State, "The AircraftTrack State in the AircraftTrack object does not match that in the JSON Array");
+            context.ReaderMock.DoMockedPoll();
+
+            newUpdateEventAssert.AssertRaiseCount("Expected the NewUpdate event to be raised exactly one time");
         }
 
 
@@ -176,10 +221,15 @@ namespace Joostit.VFRadarSharpLib.UnitTests.Tests
             JsonStimulus stimulus = JsonStimuli.SingleTrackUnknownState;
             JsonUnitTestContext context = ArrangeMockedJsonConnection(stimulus);
 
-            List<AircraftTrack> tracks = context.JSonParser.Read();
+            EventAssert<TrackUpdateEventArgs> newUpdateEventAssert = new EventAssert<TrackUpdateEventArgs>();
+            newUpdateEventAssert.Attach(context.JSonParser, nameof(context.JSonParser.NewUpdate), 1, (s, e, n) =>
+            {
+                Assert.AreEqual<AirborneStates>(stimulus.ExpectedTrack.State, e.Tracks[0].State, "The AircraftTrack State in the AircraftTrack object does not match that in the JSON Array");
+            });
 
-            ValidateExactlyOneTrackInList(tracks);
-            Assert.AreEqual<AirborneStates>(stimulus.ExpectedResult.State, tracks[0].State, "The AircraftTrack State in the AircraftTrack object does not match that in the JSON Array");
+            context.ReaderMock.DoMockedPoll();
+
+            newUpdateEventAssert.AssertRaiseCount("Expected the NewUpdate event to be raised exactly one time");
         }
 
 
@@ -190,10 +240,15 @@ namespace Joostit.VFRadarSharpLib.UnitTests.Tests
             JsonStimulus stimulus = JsonStimuli.SingleTrackInvalidState;
             JsonUnitTestContext context = ArrangeMockedJsonConnection(stimulus);
 
-            List<AircraftTrack> tracks = context.JSonParser.Read();
+            EventAssert<TrackUpdateEventArgs> newUpdateEventAssert = new EventAssert<TrackUpdateEventArgs>();
+            newUpdateEventAssert.Attach(context.JSonParser, nameof(context.JSonParser.NewUpdate), 1, (s, e, n) =>
+            {
+                Assert.AreEqual<AirborneStates>(stimulus.ExpectedTrack.State, e.Tracks[0].State, "The AircraftTrack State in the AircraftTrack object should be unknown if there's an invalid value in the Json");
+            });
 
-            ValidateExactlyOneTrackInList(tracks);
-            Assert.AreEqual<AirborneStates>(stimulus.ExpectedResult.State, tracks[0].State, "The AircraftTrack State in the AircraftTrack object should be unknown if there's an invalid value in the Json");
+            context.ReaderMock.DoMockedPoll();
+
+            newUpdateEventAssert.AssertRaiseCount("Expected the NewUpdate event to be raised exactly one time");
         }
 
 
@@ -204,10 +259,15 @@ namespace Joostit.VFRadarSharpLib.UnitTests.Tests
             JsonStimulus stimulus = JsonStimuli.SingleTrackNoState;
             JsonUnitTestContext context = ArrangeMockedJsonConnection(stimulus);
 
-            List<AircraftTrack> tracks = context.JSonParser.Read();
+            EventAssert<TrackUpdateEventArgs> newUpdateEventAssert = new EventAssert<TrackUpdateEventArgs>();
+            newUpdateEventAssert.Attach(context.JSonParser, nameof(context.JSonParser.NewUpdate), 1, (s, e, n) =>
+            {
+                Assert.AreEqual<AirborneStates>(stimulus.ExpectedTrack.State, e.Tracks[0].State, "The AircraftTrack State in the AircraftTrack object should be Unknown when no State is mentioned in Json");
+            });
 
-            ValidateExactlyOneTrackInList(tracks);
-            Assert.AreEqual<AirborneStates>(stimulus.ExpectedResult.State, tracks[0].State, "The AircraftTrack State in the AircraftTrack object should be Unknown when no State is mentioned in Json");
+            context.ReaderMock.DoMockedPoll();
+
+            newUpdateEventAssert.AssertRaiseCount("Expected the NewUpdate event to be raised exactly one time");
         }
 
 
@@ -218,14 +278,20 @@ namespace Joostit.VFRadarSharpLib.UnitTests.Tests
             JsonStimulus stimulus = JsonStimuli.MultipleTracks;
             JsonUnitTestContext context = ArrangeMockedJsonConnection(stimulus);
 
-            List<AircraftTrack> tracks = context.JSonParser.Read();
-
-            Assert.AreEqual<int>(stimulus.ExpectedResults.Count, tracks.Count, "Invalid number of returned tracks");
-
-            for(int index = 0; index < tracks.Count; index++)
+            EventAssert<TrackUpdateEventArgs> newUpdateEventAssert = new EventAssert<TrackUpdateEventArgs>();
+            newUpdateEventAssert.Attach(context.JSonParser, nameof(context.JSonParser.NewUpdate), 1, (s, e, n) =>
             {
-                AssertCompleteTrackObject(stimulus.ExpectedResults[index], tracks[index], "Asserting track object with index " + index.ToString() + ": ");
-            }
+                Assert.AreEqual<int>(stimulus.ExpectedTracks.Count, e.Tracks.Count, "Invalid number of returned tracks");
+
+                for (int index = 0; index < e.Tracks.Count; index++)
+                {
+                    AssertCompleteTrackObject(stimulus.ExpectedTracks[index], e.Tracks[index], "Asserting track object with index " + index.ToString() + ": ");
+                }
+            });
+
+            context.ReaderMock.DoMockedPoll();
+
+            newUpdateEventAssert.AssertRaiseCount("Expected the NewUpdate event to be raised exactly one time");
         }
 
 
@@ -236,27 +302,107 @@ namespace Joostit.VFRadarSharpLib.UnitTests.Tests
             JsonStimulus stimulus = JsonStimuli.InvalidJsonMarkup;
             JsonUnitTestContext context = ArrangeMockedJsonConnection(stimulus);
 
+            EventAssert<TrackUpdateEventArgs> newUpdateEventAssert = new EventAssert<TrackUpdateEventArgs>();
+            newUpdateEventAssert.Attach(context.JSonParser, nameof(context.JSonParser.NewUpdate), 1, (s, e, n) =>
+            {
+                Assert.IsNull(e.Tracks, "Expected the Read method to return null after reading invalid JSON markup");
+                Assert.AreEqual<bool>(false, e.IsSuccesfull, "Expected the Success state to be false");
+            });
+
             AssertUtils.AssertNoThrow("Didn't expect an Exception when trying to read invalid JSON Markup.", () =>
             {
-                List<AircraftTrack> tracks = context.JSonParser.Read();
-                Assert.IsNull(tracks, "Expected the Read method to return null after reading invalid JSON markup");
+                context.ReaderMock.DoMockedPoll();
             });
+
+            newUpdateEventAssert.AssertRaiseCount("Expected the NewUpdate event to be raised exactly one time");
         }
 
 
         [TestMethod]
         [DeploymentItem(JsonStimuli.NoJsonArrayFile, JsonStimuli.DataFolder)]
-        public void NoJsonArrayFileResultsInEmptyList()
+        public void NoJsonArrayFileResultsInUnsuccessfulUpdate()
         {
             JsonStimulus stimulus = JsonStimuli.NoJsonArray;
             JsonUnitTestContext context = ArrangeMockedJsonConnection(stimulus);
 
-            AssertUtils.AssertNoThrow("Didn't expect an Exception when reading data which isn't a JSON array, but an object instead.", () =>
+            EventAssert<TrackUpdateEventArgs> newUpdateEventAssert = new EventAssert<TrackUpdateEventArgs>();
+            newUpdateEventAssert.Attach(context.JSonParser, nameof(context.JSonParser.NewUpdate), 1, (s, e, n) =>
             {
-                List<AircraftTrack> tracks = context.JSonParser.Read();
-                Assert.IsNull(tracks, "Expected the Read method to return null after reading invalid JSON markup");
+                Assert.AreEqual<bool>(false, e.IsSuccesfull, "Expected the Success state to be false");
+                Assert.IsNull(e.Tracks, "Expected the Read method to return null after reading invalid JSON markup");
             });
 
+            AssertUtils.AssertNoThrow("Didn't expect an Exception when reading data which isn't a JSON array, but an object instead.", () =>
+            {
+                context.ReaderMock.DoMockedPoll();
+            });
+
+            newUpdateEventAssert.AssertRaiseCount("Expected the NewUpdate event to be raised exactly one time");
+        }
+
+
+        [TestMethod]
+        public void SurviveDataNullWithReadSuccessIndicated()
+        {
+            JsonStimulus stimulus = JsonStimuli.DataNullWithReadSuccess;
+            JsonUnitTestContext context = ArrangeMockedJsonConnection(stimulus);
+
+            EventAssert<TrackUpdateEventArgs> newUpdateEventAssert = new EventAssert<TrackUpdateEventArgs>();
+            newUpdateEventAssert.Attach(context.JSonParser, nameof(context.JSonParser.NewUpdate), 1, (s, e, n) =>
+            {
+                Assert.AreEqual<bool>(false, e.IsSuccesfull, "Expected the Success state to be false");
+                Assert.IsNull(e.Tracks, "Expected the Read method to return null when the input data is null");
+            });
+
+            AssertUtils.AssertNoThrow("Didn't expect an Exception when trying to read null data, although a dataRead success was indicated", () =>
+            {
+                context.ReaderMock.DoMockedPoll();
+            });
+
+            newUpdateEventAssert.AssertRaiseCount("Expected the NewUpdate event to be raised exactly one time");
+        }
+
+        [TestMethod]
+        public void SurviveDataNullWithReadFailureIndicated()
+        {
+            JsonStimulus stimulus = JsonStimuli.DataNullWithReadFailure;
+            JsonUnitTestContext context = ArrangeMockedJsonConnection(stimulus);
+
+            EventAssert<TrackUpdateEventArgs> newUpdateEventAssert = new EventAssert<TrackUpdateEventArgs>();
+            newUpdateEventAssert.Attach(context.JSonParser, nameof(context.JSonParser.NewUpdate), 1, (s, e, n) =>
+            {
+                Assert.AreEqual<bool>(false, e.IsSuccesfull, "Expected the Success state to be false");
+                Assert.IsNull(e.Tracks, "Expected the Read method to return null when the input read event was not successfull");
+            });
+
+            AssertUtils.AssertNoThrow("Didn't expect an Exception when trying to read unsuccessfully marked data", () =>
+            {
+                context.ReaderMock.DoMockedPoll();
+            });
+
+            newUpdateEventAssert.AssertRaiseCount("Expected the NewUpdate event to be raised exactly one time");
+        }
+
+        [TestMethod]
+        [DeploymentItem(JsonStimuli.SingleTrackAirborneStateFile, JsonStimuli.DataFolder)]
+        public void SurviveValidDataWithReadFailureIndicated()
+        {
+            JsonStimulus stimulus = JsonStimuli.DataWithReadFailure;
+            JsonUnitTestContext context = ArrangeMockedJsonConnection(stimulus);
+
+            EventAssert<TrackUpdateEventArgs> newUpdateEventAssert = new EventAssert<TrackUpdateEventArgs>();
+            newUpdateEventAssert.Attach(context.JSonParser, nameof(context.JSonParser.NewUpdate), 1, (s, e, n) =>
+            {
+                Assert.AreEqual<bool>(false, e.IsSuccesfull, "Expected the Success state to be false");
+                Assert.IsNull(e.Tracks, "Expected the Read method to return null, even when there was valid data.");
+            });
+
+            AssertUtils.AssertNoThrow("Didn't expect an Exception when trying to read read data with an IsSuccess=false indication", () =>
+            {
+                context.ReaderMock.DoMockedPoll();
+            });
+
+            newUpdateEventAssert.AssertRaiseCount("Expected the NewUpdate event to be raised exactly one time");
         }
 
 
@@ -267,11 +413,16 @@ namespace Joostit.VFRadarSharpLib.UnitTests.Tests
             JsonStimulus stimulus = JsonStimuli.SingleTrackNoTrackId;
             JsonUnitTestContext context = ArrangeMockedJsonConnection(stimulus);
 
-            List<AircraftTrack> tracks = context.JSonParser.Read();
+            EventAssert<TrackUpdateEventArgs> newUpdateEventAssert = new EventAssert<TrackUpdateEventArgs>();
+            newUpdateEventAssert.Attach(context.JSonParser, nameof(context.JSonParser.NewUpdate), 1, (s, e, n) =>
+            {
+                Assert.AreEqual<int>(stimulus.ExpectedTracks.Count, e.Tracks.Count, "There should not be a AircraftTrack object in the results, because it doesn't have a TrackID");
+            });
 
-            Assert.AreEqual<int>(stimulus.ExpectedResults.Count, tracks.Count, "There should not be a AircraftTrack object in the results, because it doesn't have a TrackID");
+            context.ReaderMock.DoMockedPoll();
+
+            newUpdateEventAssert.AssertRaiseCount("Expected the NewUpdate event to be raised exactly one time");
         }
-
 
         private void AssertCompleteTrackObject(AircraftTrack expected, AircraftTrack actual, String messagePrefix)
         {

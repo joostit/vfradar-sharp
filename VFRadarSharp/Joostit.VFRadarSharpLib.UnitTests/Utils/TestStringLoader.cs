@@ -12,7 +12,14 @@ namespace Joostit.VFRadarSharpLib.UnitTests.Utils
 
         public static string Load(JsonStimulus testData)
         {
-            return System.IO.File.ReadAllText(testData.InputFile);
+            if (testData.InputFile != null)
+            {
+                return System.IO.File.ReadAllText(testData.InputFile);
+            }
+            else
+            {
+                return null;
+            }
         }
 
         public static string Load(String fileName)

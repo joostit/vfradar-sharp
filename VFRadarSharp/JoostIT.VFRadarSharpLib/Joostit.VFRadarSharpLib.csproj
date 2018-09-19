@@ -45,13 +45,13 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Interfaces\ITrackUpdateProvider.cs" />
+    <Compile Include="Interfaces\StringDataUpdateEventArgs.cs" />
     <Compile Include="JsonParsing\JsonKeys.cs" />
     <Compile Include="Interfaces\TrackUpdateEventArgs.cs" />
     <Compile Include="Tracking\AirborneStates.cs" />
     <Compile Include="Tracking\AircraftTrack.cs" />
     <Compile Include="Interfaces\IStringDataProvider.cs" />
     <Compile Include="JsonParsing\JsonParser.cs" />
-    <Compile Include="Interfaces\IDataParser.cs" />
     <Compile Include="HttpConnector\HttpPollConnector.cs" />
     <Compile Include="ErrorEventArgs.cs" />
     <Compile Include="ITrackList.cs" />

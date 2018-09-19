@@ -11,36 +11,30 @@ using JoostIT.VFRadarSharpLib.Interfaces;
 
 namespace JoostIT.VFRadarSharpLib.JsonParsing
 {
-    public class JsonParser : IDataParser, ITrackUpdateProvider
+    public class JsonParser : ITrackUpdateProvider
     {
-
-        private readonly IStringDataProvider reader;
 
         public event TrackUpdateEventHandler NewUpdate;
 
-        public JsonParser(IStringDataProvider reader)
+        public JsonParser(IStringDataProvider dataProvider)
         {
-            this.reader = reader;
+            dataProvider.NewData += DataProvider_NewData;
         }
 
-        public List<AircraftTrack> Read(bool raiseNewUpdateEvent = true)
+        private void DataProvider_NewData(object sender, StringDataUpdateEventArgs args)
         {
-            String jsonString = GetJsonStringFromReader();
-            List<AircraftTrack> tracks = ParseJsonToTrackList(jsonString);
-
-            if (raiseNewUpdateEvent)
+            String jsonString = args.Data;
+            if (args.IsSuccessful && args.Data != null)
             {
+                List<AircraftTrack> tracks = ParseJsonToTrackList(jsonString);
                 RaiseNewUpdateEvent(tracks);
             }
-
-            return tracks;
+            else
+            {
+                RaiseUnsuccessfulNewUpdateEvent();
+            }
         }
-
-
-        private string GetJsonStringFromReader()
-        {
-            return reader.Read();
-        }
+        
 
         private List<AircraftTrack> ParseJsonToTrackList(String jsonString)
         {
@@ -100,10 +94,14 @@ namespace JoostIT.VFRadarSharpLib.JsonParsing
             return track;
         }
 
-
-        private void RaiseNewUpdateEvent(List<AircraftTrack> newTracks)
+        private void RaiseNewUpdateEvent(List<AircraftTrack> tracks)
         {
-            NewUpdate?.Invoke(this, new TrackUpdateEventArgs(newTracks));
+            NewUpdate?.Invoke(this, new TrackUpdateEventArgs(tracks));
+        }
+
+        private void RaiseUnsuccessfulNewUpdateEvent()
+        {
+            NewUpdate?.Invoke(this, new TrackUpdateEventArgs(null));
         }
 
     }
