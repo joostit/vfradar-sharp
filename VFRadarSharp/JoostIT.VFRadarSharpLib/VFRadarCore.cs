@@ -11,24 +11,67 @@ namespace JoostIT.VFRadarSharpLib
 {
     public class VFRadarCore : IVFRadarCore
     {
+        public const int INVALID_INTERVAL = -1;
+
         private Timer updateTimer;
         private TrackManager trackManager;
         private JsonParser jsonParser;
         private HttpPollConnector httpReader;
-        private bool isReading = false;
+        private volatile bool isReading = false;
+        private volatile bool hasStarted = false;
 
         public event ErrorEventHandler ErrorOccured;
 
+        private int? _updateIntervalMs;
         public int UpdateIntervalMs
         {
-            get;
-            private set;
+            get
+            {
+                if(_updateIntervalMs == null)
+                {
+                    return INVALID_INTERVAL;
+                }
+                else
+                {
+                    return _updateIntervalMs.Value;
+                }
+            }
+            set
+            {
+                if (!hasStarted)
+                {
+                    _updateIntervalMs = value;
+                }
+                else
+                {
+                    throw new InvalidOperationException("The update interval cannot be changed while running");
+                }
+            }
         }
-        
+
+        private string _url;
         public string Url
         {
-            get;
-            private set;
+            get
+            {
+                return _url;
+            }
+            set
+            {
+                if (!hasStarted)
+                {
+                    _url = value;
+                    if (httpReader != null)
+                    {
+                        httpReader.Url = value;
+                    }
+                }
+                else
+                {
+                    throw new InvalidOperationException("The URL cannot be changed while running");
+                }
+            }
+
         }
 
 
@@ -41,20 +84,11 @@ namespace JoostIT.VFRadarSharpLib
         }
 
 
-        public VFRadarCore(String url, int updateIntervalMs)
+        public VFRadarCore()
         {
-            this.Url = url;
-            this.UpdateIntervalMs = updateIntervalMs;
             Initialize();
         }
-
-
-        private void Initialize()
-        {
-            httpReader = new HttpPollConnector(Url);
-            jsonParser = new JsonParser(httpReader);
-            trackManager = new TrackManager(jsonParser);
-        }
+        
 
         private void UpdateTimerTicker(Object _)
         {
@@ -79,14 +113,52 @@ namespace JoostIT.VFRadarSharpLib
 
         public void Stop()
         {
-            updateTimer.Change(Timeout.Infinite, Timeout.Infinite);
-            updateTimer.Dispose();
+            if (hasStarted)
+            {
+                updateTimer.Change(Timeout.Infinite, Timeout.Infinite);
+                updateTimer.Dispose();
+
+                httpReader = null;
+                jsonParser = null;
+                trackManager = null;
+
+                hasStarted = false;
+            }
         }
 
         public void Start()
         {
+            if (hasStarted)
+            {
+                throw new InvalidOperationException("The VFRadarCore system cannot be started twice");
+            }
+
+            if (!ParametersValid())
+            {
+                throw new InvalidOperationException("Invalid values for the UpdateInterval or URL properties");
+            }
+            
+            hasStarted = true;
             updateTimer = new Timer(UpdateTimerTicker, null, UpdateIntervalMs, UpdateIntervalMs);
+           
         }
+
+        private bool ParametersValid()
+        {
+            return ((UpdateIntervalMs != INVALID_INTERVAL)
+                && (Url != null));
+        }
+
+        private void Initialize()
+        {
+            httpReader = new HttpPollConnector()
+            {
+                Url = this.Url,
+            };
+            jsonParser = new JsonParser(httpReader);
+            trackManager = new TrackManager(jsonParser);
+        }
+
 
 
         private void RaiseErrorOccured(Exception exc)

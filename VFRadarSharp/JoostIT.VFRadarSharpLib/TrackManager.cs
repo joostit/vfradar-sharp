@@ -163,7 +163,6 @@ namespace JoostIT.VFRadarSharpLib
         {
             lock (dictionaryLock)
             {
-
                 tracksById.Remove(toRemove.TrackId);
 
                 if(toRemove.HasRegistration && tracksByReg.ContainsKey(toRemove.Registration))

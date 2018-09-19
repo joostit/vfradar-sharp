@@ -11,50 +11,35 @@ namespace JoostIT.VFRadarSharpSystemTester
     {
         static void Main(string[] args)
         {
-
             if (args.Length != 1)
             {
                 throw new ArgumentException("Expecting the VFRadar-Core URL as parameter");
             }
 
-            String url = args[0];
+            String urlArgument = args[0];
 
-            VFRadarCore vfRadar = new VFRadarCore(url, 1000);
-            vfRadar.Tracks.TrackAdded += Tracks_TrackAdded;
-            vfRadar.Tracks.TrackRemoved += Tracks_TrackRemoved;
-            vfRadar.Tracks.TrackUpdated += Tracks_TrackUpdated;
-            vfRadar.Tracks.UpdateSuccessChanged += Tracks_UpdateSuccessChanged;
-            vfRadar.ErrorOccured += VfRadar_ErrorOccured;
+            // initialize VFRadarCore connector
+            VFRadarCore vfRadar = new VFRadarCore()
+            {
+                UpdateIntervalMs = 1000,
+                Url = urlArgument
+            };
 
+            // Hook up events
+            vfRadar.Tracks.TrackAdded += (s, e) => Console.WriteLine("Track Added  : " + e.Track.ToFriendlyString());
+            vfRadar.Tracks.TrackRemoved += (s, e) => Console.WriteLine("Track removed: " + e.Track.ToFriendlyString());
+            vfRadar.Tracks.TrackUpdated += (s, e) => Console.WriteLine("Track updated: " + e.Track.ToFriendlyString());
+            vfRadar.Tracks.UpdateSuccessChanged += (s, e) => Console.WriteLine("*** Connection State Changed: " + e.IsSuccess.ToString());
+            vfRadar.ErrorOccured += (s, e) => Console.WriteLine("*** ERROR OCCURED: " + e.Exception.ToString());
+
+            // Start listening for updates
             vfRadar.Start();
 
+            // Wait for key press
             Console.ReadKey();
 
+            vfRadar.Stop();
         }
-
-        private static void VfRadar_ErrorOccured(object sender, ErrorEventArgs args)
-        {
-            Console.WriteLine("*** ERROR OCCURED: " + args.Exception.ToString());
-        }
-
-        private static void Tracks_UpdateSuccessChanged(object sender, VFRadarSharpLib.Tracking.UpdateStateEventArgs args)
-        {
-            Console.WriteLine("*** UpdateSuccess State Changed: " + args.IsSuccess.ToString());
-        }
-
-        private static void Tracks_TrackUpdated(object sender, VFRadarSharpLib.Tracking.TrackEventArgs args)
-        {
-            Console.WriteLine("Track updated: " + args.Track.ToFriendlyString());
-        }
-
-        private static void Tracks_TrackRemoved(object sender, VFRadarSharpLib.Tracking.TrackEventArgs args)
-        {
-            Console.WriteLine("Track removed: " + args.Track.ToFriendlyString());
-        }
-
-        private static void Tracks_TrackAdded(object sender, VFRadarSharpLib.Tracking.TrackEventArgs args)
-        {
-            Console.WriteLine("Track Added  : " + args.Track.ToFriendlyString());
-        }
+        
     }
 }

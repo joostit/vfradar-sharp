@@ -13,12 +13,11 @@ namespace JoostIT.VFRadarSharpLib.HttpConnector
 
         private Object downloadLock = new Object();
         private readonly WebClient webClient = new WebClient();
-        private readonly String url;
+        public String Url { get; set; }
         private volatile bool isDownloading = false;
 
-        public HttpPollConnector(String url)
+        public HttpPollConnector()
         {
-            this.url = url;
         }
 
         public event StringDataUpdateEventHandler NewData;
@@ -36,7 +35,7 @@ namespace JoostIT.VFRadarSharpLib.HttpConnector
                     {
                         try
                         {
-                            readData = webClient.DownloadString(url);
+                            readData = webClient.DownloadString(Url);
                         }
                         catch (WebException) { }
                     }
@@ -48,12 +47,6 @@ namespace JoostIT.VFRadarSharpLib.HttpConnector
                     isDownloading = false;
                 }
             }
-        }
-
-        public string Read()
-        {
-            string readData = webClient.DownloadString(url);
-            return readData;
         }
 
 
