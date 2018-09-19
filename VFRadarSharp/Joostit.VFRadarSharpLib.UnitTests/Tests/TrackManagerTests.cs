@@ -108,13 +108,13 @@ namespace Joostit.VFRadarSharpLib.UnitTests.Tests
             NewTrackEvent.Attach(context.Manager, nameof(context.Manager.TrackRemoved), 0);
             NewTrackEvent.Attach(context.Manager, nameof(context.Manager.TrackAdded), 1, (s, e, n) =>
             {
-                Assert.IsNotNull(e.Track, "Expected to get the newly added track by its trackID");
+                Assert.IsNotNull(e.Track, "Expected to get the added track from the event args");
                 Assert.AreEqual<AirborneStates>(context.LastStimulus.SingleTrack.State, e.Track.State, "Unexpected track state after adding");
             });
 
             NewTrackEvent.Attach(context.Manager, nameof(context.Manager.TrackUpdated), 1, (s, e, n) =>
             {
-                Assert.IsNotNull(e.Track, "Expected to get the newly added track by its trackID");
+                Assert.IsNotNull(e.Track, "Expected to get the updated track from the event args");
                 Assert.AreEqual<AirborneStates>(context.LastStimulus.SingleTrack.State, e.Track.State, "Unexpected track state after changing");
             });
 
@@ -129,6 +129,34 @@ namespace Joostit.VFRadarSharpLib.UnitTests.Tests
             Assert.AreEqual<AirborneStates>(context.LastStimulus.SingleTrack.State, newlyAdded.State, "The State in the Tracked aircraft does not match that in the update");
 
             NewTrackEvent.AssertRaiseCount("Unextected event count after giving the same update twice");
+        }
+
+
+        [TestMethod]
+        public void TestSingleTrackAddedAndRemoved()
+        {
+            TrackManagementTestContext context = Arrange(new SingleTrackAddedAndRemoved());
+
+            EventAssert<TrackEventArgs> NewTrackEvent = new EventAssert<TrackEventArgs>();
+
+            NewTrackEvent.Attach(context.Manager, nameof(context.Manager.TrackAdded), 1);
+            NewTrackEvent.Attach(context.Manager, nameof(context.Manager.TrackUpdated), 0);
+
+            NewTrackEvent.Attach(context.Manager, nameof(context.Manager.TrackRemoved), 1, (s, e, n) =>
+            { 
+                Assert.IsNotNull(e.Track, "Expected to get the added track from the event args");
+                Assert.AreEqual<int>(SingleTrackAddedAndRemoved.RemovedTrackId, e.Track.TrackId, "Unexpected trackId in the removed Track object");
+            });
+
+            // Adding of the first Track is tested by another unit test, so it's omitted here
+            context.DoNextStimulus();
+
+            // Remove the track
+            context.DoNextStimulus();
+
+            Assert.AreEqual<int>(0, context.Manager.Count, "Expected zero Tracks ");
+
+            NewTrackEvent.AssertRaiseCount("Unexpected event count after adding a track, and then removing it");
         }
 
 
