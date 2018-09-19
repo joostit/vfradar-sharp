@@ -36,7 +36,7 @@ namespace JoostIT.VFRadarSharpLib
                     return _updateSuccess.Value;
                 }
             }
-            set
+            private set
             {
                 if (_updateSuccess != value)
                 {
@@ -96,7 +96,8 @@ namespace JoostIT.VFRadarSharpLib
 
         private void UpdateProvider_NewUpdate(object sender, TrackUpdateEventArgs args)
         {
-            if (args.IsSuccesfull)
+            UpdateSuccess = args.IsSuccesfull;
+            if (UpdateSuccess)
             {
                 RemoveOldTracks(args.Tracks);
                 AddOrUpdateTracks(args.Tracks);
@@ -105,8 +106,6 @@ namespace JoostIT.VFRadarSharpLib
             {
                 RemoveOldTracks(new List<AircraftTrack>());
             }
-
-            UpdateSuccess = args.IsSuccesfull;
         }
 
 
@@ -271,6 +270,18 @@ namespace JoostIT.VFRadarSharpLib
         private void RaiseUpdateSuccessChanged()
         {
             UpdateSuccessChanged?.Invoke(this, new UpdateStateEventArgs(UpdateSuccess));
+        }
+
+        /// <summary>
+        /// returns a copy of the internal list with tracks
+        /// </summary>
+        /// <returns></returns>
+        public List<AircraftTrack> GetCollectionCopy()
+        {
+            lock (dictionaryLock)
+            {
+                return new List<AircraftTrack>(tracksById.Values);
+            }
         }
     }
 }

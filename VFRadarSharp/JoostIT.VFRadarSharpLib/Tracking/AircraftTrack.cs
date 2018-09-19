@@ -47,5 +47,28 @@ namespace JoostIT.VFRadarSharpLib.Tracking
 
             return changed;
         }
+
+        public string ToFriendlyString()
+        {
+            StringBuilder sb = new StringBuilder();
+
+            sb.Append("#" + TrackId + " ");
+            if (HasRegistration)
+            {
+                sb.Append(Registration + "  ");
+            }
+            else
+            {
+                sb.Append("       ");
+            }
+
+            sb.Append(State.ToString());
+            return sb.ToString();
+        }
+
+        public override string ToString()
+        {
+            return this.GetType().Name + "_#" + TrackId;
+        }
     }
 }

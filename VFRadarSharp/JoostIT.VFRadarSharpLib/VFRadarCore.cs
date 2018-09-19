@@ -15,6 +15,9 @@ namespace JoostIT.VFRadarSharpLib
         private TrackManager trackManager;
         private JsonParser jsonParser;
         private HttpPollConnector httpReader;
+        private bool isReading = false;
+
+        public event ErrorEventHandler ErrorOccured;
 
         public int UpdateIntervalMs
         {
@@ -55,7 +58,22 @@ namespace JoostIT.VFRadarSharpLib
 
         private void UpdateTimerTicker(Object _)
         {
-
+            if (!isReading)
+            {
+                isReading = true;
+                try
+                {
+                    httpReader.Poll();
+                }
+                catch (Exception exc)
+                {
+                    RaiseErrorOccured(exc);
+                }
+                finally
+                {
+                    isReading = false;
+                }
+            }
         }
 
 
@@ -70,6 +88,11 @@ namespace JoostIT.VFRadarSharpLib
             updateTimer = new Timer(UpdateTimerTicker, null, UpdateIntervalMs, UpdateIntervalMs);
         }
 
+
+        private void RaiseErrorOccured(Exception exc)
+        {
+            ErrorOccured?.Invoke(this, new ErrorEventArgs(exc));
+        }
 
     }
 }
