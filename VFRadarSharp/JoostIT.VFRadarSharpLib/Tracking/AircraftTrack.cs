@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace JoostIT.Tracking.VFRadarSharpLib
+namespace JoostIT.VFRadarSharpLib.Tracking
 {
     public class AircraftTrack
     {

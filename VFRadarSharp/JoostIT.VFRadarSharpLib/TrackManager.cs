@@ -1,5 +1,5 @@
-﻿using JoostIT.Tracking.VFRadarSharpLib;
-using JoostIT.VFRadarSharpLib.Connection;
+﻿using JoostIT.VFRadarSharpLib.Connection;
+using JoostIT.VFRadarSharpLib.Tracking;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -10,16 +10,143 @@ namespace JoostIT.VFRadarSharpLib
 {
     public class TrackManager : ITrackList
     {
-        private readonly List<AircraftTrack> tracks = new List<AircraftTrack>();
+        private readonly Dictionary<int, AircraftTrack> tracks = new Dictionary<int, AircraftTrack>();
+        private Boolean? _updateSuccess = null;
+
+        public Boolean UpdateSuccess
+        {
+            get
+            {
+                if (_updateSuccess != null)
+                {
+                    return false;
+                }
+                else
+                {
+                    return _updateSuccess.Value;
+                }
+            }
+            set
+            {
+                if(_updateSuccess != value)
+                {
+                    _updateSuccess = value;
+                    RaiseUpdateSuccessChanged();
+                }
+            }
+        }
+
+
+        public event TrackEventHandler TrackAdded;
+        public event TrackEventHandler TrackRemoved;
+        public event UpdateStateEventHandler UpdateSuccessChanged;
 
         public TrackManager(ITrackUpdateProvider updateProvider)
         {
             updateProvider.NewUpdate += UpdateProvider_NewUpdate;
         }
 
+
         private void UpdateProvider_NewUpdate(object sender, TrackUpdateEventArgs args)
         {
-            
+            if (args.IsSuccesfull)
+            {
+                RemoveOldTracks(args.Tracks);
+                AddOrUpdateTracks(args.Tracks);
+            }
+            else
+            {
+                RemoveOldTracks(new List<AircraftTrack>());
+            }
+
+            UpdateSuccess = args.IsSuccesfull;
+        }
+
+
+        private void AddOrUpdateTracks(List<AircraftTrack> updatedTracks)
+        {
+            foreach(var updatedTrack in updatedTracks)
+            {
+                if (tracks.ContainsKey(updatedTrack.TrackId))
+                {
+                    UpdateExistingTrack(updatedTrack);
+                }
+                else
+                {
+                    AddNewTrack(updatedTrack);
+                }
+            }
+        }
+
+
+        private void AddNewTrack(AircraftTrack updatedTrack)
+        {
+            AircraftTrack newTrack = new AircraftTrack()
+            {
+                TrackId = updatedTrack.TrackId,
+                State = updatedTrack.State,
+                Registration = updatedTrack.Registration,
+            };
+            tracks.Add(newTrack.TrackId, newTrack);
+
+            RaiseTrackAdded(newTrack);
+        }
+
+
+        private void UpdateExistingTrack(AircraftTrack updatedTrack)
+        {
+            throw new NotImplementedException();
+        }
+
+        private void RemoveOldTracks(List<AircraftTrack> updatedTracks)
+        {
+            List<AircraftTrack> tracksToRemove = new List<AircraftTrack>();
+
+            foreach(var existing in tracks.Values)
+            {
+                if(!IsTrackIdInList(existing.TrackId, updatedTracks))
+                {
+                    tracksToRemove.Add(existing);
+                }
+            }
+
+            foreach(var trackToRemove in tracksToRemove)
+            {
+                tracks.Remove(trackToRemove.TrackId);
+                RaiseTrackRemoved(trackToRemove);
+            }
+        }
+
+        private bool IsTrackIdInList(int trackIdToFind, List<AircraftTrack> tracks)
+        {
+            Boolean found = false;
+
+            foreach(var acTrack in tracks)
+            {
+                if(acTrack.TrackId == trackIdToFind)
+                {
+                    found = true;
+                    break;
+                }
+            }
+
+            return found;
+        }
+
+
+        private void RaiseTrackAdded(AircraftTrack track)
+        {
+            TrackAdded?.Invoke(this, new TrackEventArgs(track));
+        }
+
+        private void RaiseTrackRemoved(AircraftTrack track)
+        {
+            TrackRemoved?.Invoke(this, new TrackEventArgs(track));
+        }
+
+        private void RaiseUpdateSuccessChanged()
+        {
+            UpdateSuccessChanged?.Invoke(this, new UpdateStateEventArgs(UpdateSuccess));
         }
     }
 }

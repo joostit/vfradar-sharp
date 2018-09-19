@@ -46,47 +46,47 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Utils\AssertUtils.cs" />
-    <Compile Include="Data\JsonStimuli.cs" />
-    <Compile Include="Data\TestStimulus.cs" />
-    <Compile Include="Data\TestStringLoader.cs" />
-    <Compile Include="JSonDataParserTests.cs" />
-    <Compile Include="JsonUnitTestContext.cs" />
-    <Compile Include="PollReaderMock.cs" />
+    <Compile Include="JsonParsing\JsonStimuli.cs" />
+    <Compile Include="JsonParsing\JsonStimulus.cs" />
+    <Compile Include="Utils\TestStringLoader.cs" />
+    <Compile Include="JSonParserTests.cs" />
+    <Compile Include="JsonParsing\JsonUnitTestContext.cs" />
+    <Compile Include="JsonParsing\PollConnectorMock.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Utils\EventAssert.cs" />
   </ItemGroup>
   <ItemGroup>
-    <Content Include="Data\EmptyJsonArray.json">
+    <Content Include="JsonParsing\Data\EmptyJsonArray.json">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
-    <Content Include="Data\SingleTrackAirborne.json">
+    <Content Include="JsonParsing\Data\SingleTrackAirborne.json">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
-    <Content Include="Data\SingleTrackGround.json">
+    <Content Include="JsonParsing\Data\SingleTrackGround.json">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
-    <Content Include="Data\SingleTrackUnknown.json">
+    <Content Include="JsonParsing\Data\SingleTrackUnknown.json">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
-    <Content Include="Data\SingleTrackNoState.json">
+    <Content Include="JsonParsing\Data\SingleTrackNoState.json">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
-    <Content Include="Data\SingleTrackNoReg.json">
+    <Content Include="JsonParsing\Data\SingleTrackNoReg.json">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
-    <Content Include="Data\SingleTrackNoTrackId.json">
+    <Content Include="JsonParsing\Data\SingleTrackNoTrackId.json">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
-    <Content Include="Data\SingleTrackUnknownJsonKey.json">
+    <Content Include="JsonParsing\Data\SingleTrackUnknownJsonKey.json">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
-    <Content Include="Data\InvalidJsonMarkup.json">
+    <Content Include="JsonParsing\Data\InvalidJsonMarkup.json">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
-    <Content Include="Data\NoJsonArray.json">
+    <Content Include="JsonParsing\Data\NoJsonArray.json">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
-    <Content Include="Data\MultipleTracks.json">
+    <Content Include="JsonParsing\Data\MultipleTracks.json">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <None Include="packages.config" />

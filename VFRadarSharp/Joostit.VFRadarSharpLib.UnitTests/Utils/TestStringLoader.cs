@@ -1,15 +1,16 @@
-﻿using System;
+﻿using Joostit.VFRadarSharpLib.UnitTests.JsonParsing;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Joostit.VFRadarSharpLib.UnitTests.Data
+namespace Joostit.VFRadarSharpLib.UnitTests.Utils
 {
     public class TestStringLoader
     {
 
-        public static string Load(TestStimulus testData)
+        public static string Load(JsonStimulus testData)
         {
             return System.IO.File.ReadAllText(testData.InputFile);
         }

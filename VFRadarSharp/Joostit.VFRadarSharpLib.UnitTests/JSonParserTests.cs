@@ -1,8 +1,7 @@
-﻿using Joostit.VFRadarSharpLib.UnitTests.Data;
+﻿using Joostit.VFRadarSharpLib.UnitTests.JsonParsing;
 using Joostit.VFRadarSharpLib.UnitTests.Utils;
-using JoostIT.Tracking.VFRadarSharpLib;
-using JoostIT.VFRadarSharpLib;
 using JoostIT.VFRadarSharpLib.Connection;
+using JoostIT.VFRadarSharpLib.Tracking;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using System;
 using System.Collections.Generic;
@@ -13,14 +12,14 @@ using System.Threading.Tasks;
 namespace Joostit.VFRadarSharpLib.UnitTests
 {
     [TestClass]
-    public class JSonDataParserTests
+    public class JSonParserTests
     {
 
         [TestMethod]
-        [DeploymentItem(JsonStimuli.SingleTrackAirborneStateFile, "Data")]
+        [DeploymentItem(JsonStimuli.SingleTrackAirborneStateFile, JsonStimuli.DataFolder)]
         public void ValidateThatNewUpdateEventIsRaisedAfterRead()
         {
-            TestStimulus stimulus = JsonStimuli.SingleTrackAirborneState;
+            JsonStimulus stimulus = JsonStimuli.SingleTrackAirborneState;
             JsonUnitTestContext context = ArrangeMockedJsonConnection(stimulus);
 
             EventAssert<TrackUpdateEventArgs> newUpdateAsserter = new EventAssert<TrackUpdateEventArgs>((s, e) =>
@@ -36,10 +35,10 @@ namespace Joostit.VFRadarSharpLib.UnitTests
         }
 
         [TestMethod]
-        [DeploymentItem(JsonStimuli.InvalidJsonMarkupFile, "Data")]
+        [DeploymentItem(JsonStimuli.InvalidJsonMarkupFile, JsonStimuli.DataFolder)]
         public void ValidateThatNewUpdateEventIsRaisedAfterFailedRead()
         {
-            TestStimulus stimulus = JsonStimuli.InvalidJsonMarkup;
+            JsonStimulus stimulus = JsonStimuli.InvalidJsonMarkup;
             JsonUnitTestContext context = ArrangeMockedJsonConnection(stimulus);
 
             EventAssert<TrackUpdateEventArgs> newUpdateAsserter = new EventAssert<TrackUpdateEventArgs>((s, e) =>
@@ -56,10 +55,10 @@ namespace Joostit.VFRadarSharpLib.UnitTests
 
 
         [TestMethod]
-        [DeploymentItem(JsonStimuli.EmptyJsonArrayFile, "Data")]
+        [DeploymentItem(JsonStimuli.EmptyJsonArrayFile, JsonStimuli.DataFolder)]
         public void EmptyJsonArrayResultsInZeroTracks()
         {
-            TestStimulus stimulus = JsonStimuli.EmptyJsonArray;
+            JsonStimulus stimulus = JsonStimuli.EmptyJsonArray;
             JsonUnitTestContext context = ArrangeMockedJsonConnection(stimulus);
 
             List<AircraftTrack> tracks = context.JSonParser.Read();
@@ -69,10 +68,10 @@ namespace Joostit.VFRadarSharpLib.UnitTests
 
 
         [TestMethod]
-        [DeploymentItem(JsonStimuli.SingleTrackAirborneStateFile, "Data")]
+        [DeploymentItem(JsonStimuli.SingleTrackAirborneStateFile, JsonStimuli.DataFolder)]
         public void SingleTrackCreatesSingleTrackInList()
         {
-            TestStimulus stimulus = JsonStimuli.SingleTrackAirborneState;
+            JsonStimulus stimulus = JsonStimuli.SingleTrackAirborneState;
             JsonUnitTestContext context = ArrangeMockedJsonConnection(stimulus);
 
             List<AircraftTrack> tracks = context.JSonParser.Read();
@@ -83,10 +82,10 @@ namespace Joostit.VFRadarSharpLib.UnitTests
 
 
         [TestMethod]
-        [DeploymentItem(JsonStimuli.SingleTrackUnknownJSonKeyFile, "Data")]
+        [DeploymentItem(JsonStimuli.SingleTrackUnknownJSonKeyFile, JsonStimuli.DataFolder)]
         public void SingleTrackWithUnknownJsonKeyCreatesSingleValidTrackInList()
         {
-            TestStimulus stimulus = JsonStimuli.SingleTrackUnknownJSonKey;
+            JsonStimulus stimulus = JsonStimuli.SingleTrackUnknownJSonKey;
             JsonUnitTestContext context = ArrangeMockedJsonConnection(stimulus);
 
             List<AircraftTrack> tracks = context.JSonParser.Read();
@@ -97,10 +96,10 @@ namespace Joostit.VFRadarSharpLib.UnitTests
 
 
         [TestMethod]
-        [DeploymentItem(JsonStimuli.SingleTrackAirborneStateFile, "Data")]
+        [DeploymentItem(JsonStimuli.SingleTrackAirborneStateFile, JsonStimuli.DataFolder)]
         public void SingleTrackRegistration()
         {
-            TestStimulus stimulus = JsonStimuli.SingleTrackAirborneState;
+            JsonStimulus stimulus = JsonStimuli.SingleTrackAirborneState;
             JsonUnitTestContext context = ArrangeMockedJsonConnection(stimulus);
 
             List<AircraftTrack> tracks = context.JSonParser.Read();
@@ -113,10 +112,10 @@ namespace Joostit.VFRadarSharpLib.UnitTests
 
 
         [TestMethod]
-        [DeploymentItem(JsonStimuli.SingleTrackNoRegFile, "Data")]
+        [DeploymentItem(JsonStimuli.SingleTrackNoRegFile, JsonStimuli.DataFolder)]
         public void SingleTrackNoRegistration()
         {
-            TestStimulus stimulus = JsonStimuli.SingleTrackNoReg;
+            JsonStimulus stimulus = JsonStimuli.SingleTrackNoReg;
             JsonUnitTestContext context = ArrangeMockedJsonConnection(stimulus);
 
             List<AircraftTrack> tracks = context.JSonParser.Read();
@@ -128,10 +127,10 @@ namespace Joostit.VFRadarSharpLib.UnitTests
 
 
         [TestMethod]
-        [DeploymentItem(JsonStimuli.SingleTrackAirborneStateFile, "Data")]
+        [DeploymentItem(JsonStimuli.SingleTrackAirborneStateFile, JsonStimuli.DataFolder)]
         public void SingleTrackTrackId()
         {
-            TestStimulus stimulus = JsonStimuli.SingleTrackAirborneState;
+            JsonStimulus stimulus = JsonStimuli.SingleTrackAirborneState;
             JsonUnitTestContext context = ArrangeMockedJsonConnection(stimulus);
 
             List<AircraftTrack> tracks = context.JSonParser.Read();
@@ -142,10 +141,10 @@ namespace Joostit.VFRadarSharpLib.UnitTests
 
 
         [TestMethod]
-        [DeploymentItem(JsonStimuli.SingleTrackAirborneStateFile, "Data")]
+        [DeploymentItem(JsonStimuli.SingleTrackAirborneStateFile, JsonStimuli.DataFolder)]
         public void SingleTrackAirborneState()
         {
-            TestStimulus stimulus = JsonStimuli.SingleTrackAirborneState;
+            JsonStimulus stimulus = JsonStimuli.SingleTrackAirborneState;
             JsonUnitTestContext context = ArrangeMockedJsonConnection(stimulus);
 
             List<AircraftTrack> tracks = context.JSonParser.Read();
@@ -156,10 +155,10 @@ namespace Joostit.VFRadarSharpLib.UnitTests
 
 
         [TestMethod]
-        [DeploymentItem(JsonStimuli.SingleTrackGroundStateFile, "Data")]
+        [DeploymentItem(JsonStimuli.SingleTrackGroundStateFile, JsonStimuli.DataFolder)]
         public void SingleTrackGroundState()
         {
-            TestStimulus stimulus = JsonStimuli.SingleTrackGroundState;
+            JsonStimulus stimulus = JsonStimuli.SingleTrackGroundState;
             JsonUnitTestContext context = ArrangeMockedJsonConnection(stimulus);
 
             List<AircraftTrack> tracks = context.JSonParser.Read();
@@ -170,10 +169,10 @@ namespace Joostit.VFRadarSharpLib.UnitTests
 
 
         [TestMethod]
-        [DeploymentItem(JsonStimuli.SingleTrackUnknownStateFile, "Data")]
+        [DeploymentItem(JsonStimuli.SingleTrackUnknownStateFile, JsonStimuli.DataFolder)]
         public void SingleTrackUnknownState()
         {
-            TestStimulus stimulus = JsonStimuli.SingleTrackUnknownState;
+            JsonStimulus stimulus = JsonStimuli.SingleTrackUnknownState;
             JsonUnitTestContext context = ArrangeMockedJsonConnection(stimulus);
 
             List<AircraftTrack> tracks = context.JSonParser.Read();
@@ -184,10 +183,10 @@ namespace Joostit.VFRadarSharpLib.UnitTests
 
 
         [TestMethod]
-        [DeploymentItem(JsonStimuli.SingleTrackNoStateFile, "Data")]
+        [DeploymentItem(JsonStimuli.SingleTrackNoStateFile, JsonStimuli.DataFolder)]
         public void SingleTrackNoState()
         {
-            TestStimulus stimulus = JsonStimuli.SingleTrackNoState;
+            JsonStimulus stimulus = JsonStimuli.SingleTrackNoState;
             JsonUnitTestContext context = ArrangeMockedJsonConnection(stimulus);
 
             List<AircraftTrack> tracks = context.JSonParser.Read();
@@ -198,10 +197,10 @@ namespace Joostit.VFRadarSharpLib.UnitTests
 
 
         [TestMethod]
-        [DeploymentItem(JsonStimuli.MultipleTracksFile, "Data")]
+        [DeploymentItem(JsonStimuli.MultipleTracksFile, JsonStimuli.DataFolder)]
         public void ThreeJsonObjectsCreateThreeTracks()
         {
-            TestStimulus stimulus = JsonStimuli.MultipleTracks;
+            JsonStimulus stimulus = JsonStimuli.MultipleTracks;
             JsonUnitTestContext context = ArrangeMockedJsonConnection(stimulus);
 
             List<AircraftTrack> tracks = context.JSonParser.Read();
@@ -216,10 +215,10 @@ namespace Joostit.VFRadarSharpLib.UnitTests
 
 
         [TestMethod]
-        [DeploymentItem(JsonStimuli.InvalidJsonMarkupFile, "Data")]
+        [DeploymentItem(JsonStimuli.InvalidJsonMarkupFile, JsonStimuli.DataFolder)]
         public void InvalidJsonMarkupResultsInNullListWithoutException()
         {
-            TestStimulus stimulus = JsonStimuli.InvalidJsonMarkup;
+            JsonStimulus stimulus = JsonStimuli.InvalidJsonMarkup;
             JsonUnitTestContext context = ArrangeMockedJsonConnection(stimulus);
 
             AssertUtils.AssertNoThrow(() =>
@@ -231,10 +230,10 @@ namespace Joostit.VFRadarSharpLib.UnitTests
 
 
         [TestMethod]
-        [DeploymentItem(JsonStimuli.NoJsonArrayFile, "Data")]
+        [DeploymentItem(JsonStimuli.NoJsonArrayFile, JsonStimuli.DataFolder)]
         public void NoJsonArrayFileResultsInEmptyList()
         {
-            TestStimulus stimulus = JsonStimuli.NoJsonArray;
+            JsonStimulus stimulus = JsonStimuli.NoJsonArray;
             JsonUnitTestContext context = ArrangeMockedJsonConnection(stimulus);
 
             AssertUtils.AssertNoThrow(() =>
@@ -247,10 +246,10 @@ namespace Joostit.VFRadarSharpLib.UnitTests
 
 
         [TestMethod]
-        [DeploymentItem(JsonStimuli.SingleTrackNoTrackIdFile, "Data")]
+        [DeploymentItem(JsonStimuli.SingleTrackNoTrackIdFile, JsonStimuli.DataFolder)]
         public void SingleTrackNoTrackId()
         {
-            TestStimulus stimulus = JsonStimuli.SingleTrackNoTrackId;
+            JsonStimulus stimulus = JsonStimuli.SingleTrackNoTrackId;
             JsonUnitTestContext context = ArrangeMockedJsonConnection(stimulus);
 
             List<AircraftTrack> tracks = context.JSonParser.Read();
@@ -276,7 +275,7 @@ namespace Joostit.VFRadarSharpLib.UnitTests
         }
 
 
-        private JsonUnitTestContext ArrangeMockedJsonConnection(TestStimulus stimulus)
+        private JsonUnitTestContext ArrangeMockedJsonConnection(JsonStimulus stimulus)
         {
             JsonUnitTestContext context = new JsonUnitTestContext();
             context.ReaderMock.StringToRead = TestStringLoader.Load(stimulus);

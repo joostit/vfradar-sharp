@@ -4,20 +4,20 @@ using System.Linq;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
-using JoostIT.Tracking.VFRadarSharpLib;
 using Newtonsoft.Json.Linq;
 using Newtonsoft.Json;
+using JoostIT.VFRadarSharpLib.Tracking;
 
 namespace JoostIT.VFRadarSharpLib.Connection
 {
-    public class JsonDataParser : IDataParser, ITrackUpdateProvider
+    public class JsonParser : IDataParser, ITrackUpdateProvider
     {
 
         private readonly IPollConnector reader;
 
         public event TrackUpdateEventHandler NewUpdate;
 
-        public JsonDataParser(IPollConnector reader)
+        public JsonParser(IPollConnector reader)
         {
             this.reader = reader;
         }
@@ -57,9 +57,8 @@ namespace JoostIT.VFRadarSharpLib.Connection
                     }
                 }
             }
-            catch (JsonReaderException ex)
+            catch (JsonReaderException)
             {
-                // ToDo: Process exception here
                 tracks = null;
             }
 

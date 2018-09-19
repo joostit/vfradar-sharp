@@ -50,13 +50,15 @@
     <Compile Include="Tracking\AirborneStates.cs" />
     <Compile Include="Tracking\AircraftTrack.cs" />
     <Compile Include="Connection\IPollConnector.cs" />
-    <Compile Include="Connection\JsonDataParser.cs" />
+    <Compile Include="Connection\JsonParser.cs" />
     <Compile Include="Connection\IDataParser.cs" />
     <Compile Include="Connection\HttpPollConnector.cs" />
     <Compile Include="ErrorEventArgs.cs" />
     <Compile Include="ITrackList.cs" />
     <Compile Include="IVFRadarCore.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Tracking\TrackEventArgs.cs" />
+    <Compile Include="Tracking\UpdateStateEventArgs.cs" />
     <Compile Include="TrackManager.cs" />
     <Compile Include="VFRadarCore.cs" />
   </ItemGroup>

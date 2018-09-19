@@ -1,14 +1,14 @@
-﻿using JoostIT.Tracking.VFRadarSharpLib;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using JoostIT.VFRadarSharpLib.Tracking;
 
-namespace Joostit.VFRadarSharpLib.UnitTests.Data
+namespace Joostit.VFRadarSharpLib.UnitTests.JsonParsing
 {
-    public class TestStimulus
+    public class JsonStimulus
     {
         public String InputFile { get; set; }
         public List<AircraftTrack> ExpectedResults { get; set; }
@@ -27,25 +27,25 @@ namespace Joostit.VFRadarSharpLib.UnitTests.Data
             }
         }
 
-        public TestStimulus()
+        public JsonStimulus()
         {
             this.InputFile = null;
             this.ExpectedResults = new List<AircraftTrack>();
         }
 
-        public TestStimulus(String file)
+        public JsonStimulus(String file)
         {
             this.InputFile = file;
             this.ExpectedResults = new List<AircraftTrack>();
         }
 
-        public TestStimulus(String file, List<AircraftTrack> result)
+        public JsonStimulus(String file, List<AircraftTrack> result)
         {
             this.InputFile = file;
             this.ExpectedResults = result;
         }
 
-        public TestStimulus(String file, AircraftTrack singleTrack)
+        public JsonStimulus(String file, AircraftTrack singleTrack)
         {
             this.InputFile = file;
             this.ExpectedResults = new List<AircraftTrack>();

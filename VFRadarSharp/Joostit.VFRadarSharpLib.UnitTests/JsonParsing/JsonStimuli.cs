@@ -1,11 +1,11 @@
-﻿using JoostIT.Tracking.VFRadarSharpLib;
+﻿using JoostIT.VFRadarSharpLib.Tracking;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Joostit.VFRadarSharpLib.UnitTests.Data
+namespace Joostit.VFRadarSharpLib.UnitTests.JsonParsing
 {
 
     /// <summary>
@@ -14,11 +14,13 @@ namespace Joostit.VFRadarSharpLib.UnitTests.Data
     /// </summary>
     public static class JsonStimuli
     {
-        public const string EmptyJsonArrayFile = @"Data\EmptyJsonArray.json";
-        public static readonly TestStimulus EmptyJsonArray = new TestStimulus(EmptyJsonArrayFile);
+        public const string DataFolder = @"JsonParsing\Data\";
 
-        public const string SingleTrackAirborneStateFile = @"Data\SingleTrackAirborne.json";
-        public static readonly TestStimulus SingleTrackAirborneState = new TestStimulus(SingleTrackAirborneStateFile)
+        public const string EmptyJsonArrayFile = DataFolder + @"EmptyJsonArray.json";
+        public static readonly JsonStimulus EmptyJsonArray = new JsonStimulus(EmptyJsonArrayFile);
+
+        public const string SingleTrackAirborneStateFile = DataFolder + @"SingleTrackAirborne.json";
+        public static readonly JsonStimulus SingleTrackAirborneState = new JsonStimulus(SingleTrackAirborneStateFile)
         {
             ExpectedResult = new AircraftTrack()
             {
@@ -28,8 +30,8 @@ namespace Joostit.VFRadarSharpLib.UnitTests.Data
             }
         };
 
-        public const string SingleTrackUnknownJSonKeyFile = @"Data\SingleTrackUnknownJsonKey.json";
-        public static readonly TestStimulus SingleTrackUnknownJSonKey = new TestStimulus(SingleTrackUnknownJSonKeyFile)
+        public const string SingleTrackUnknownJSonKeyFile = DataFolder + @"SingleTrackUnknownJsonKey.json";
+        public static readonly JsonStimulus SingleTrackUnknownJSonKey = new JsonStimulus(SingleTrackUnknownJSonKeyFile)
         {
             ExpectedResult = new AircraftTrack()
             {
@@ -40,8 +42,8 @@ namespace Joostit.VFRadarSharpLib.UnitTests.Data
         };
 
 
-        public const string SingleTrackNoRegFile = @"Data\SingleTrackNoReg.json";
-        public static readonly TestStimulus SingleTrackNoReg = new TestStimulus(SingleTrackNoRegFile)
+        public const string SingleTrackNoRegFile = DataFolder + @"SingleTrackNoReg.json";
+        public static readonly JsonStimulus SingleTrackNoReg = new JsonStimulus(SingleTrackNoRegFile)
         {
             ExpectedResult = new AircraftTrack()
             {
@@ -50,8 +52,8 @@ namespace Joostit.VFRadarSharpLib.UnitTests.Data
             }
         };
 
-        public const string SingleTrackGroundStateFile = @"Data\SingleTrackGround.json";
-        public static readonly TestStimulus SingleTrackGroundState = new TestStimulus(SingleTrackGroundStateFile)
+        public const string SingleTrackGroundStateFile = DataFolder + @"SingleTrackGround.json";
+        public static readonly JsonStimulus SingleTrackGroundState = new JsonStimulus(SingleTrackGroundStateFile)
         {
             ExpectedResult = new AircraftTrack()
             {
@@ -61,8 +63,8 @@ namespace Joostit.VFRadarSharpLib.UnitTests.Data
             }
         };
 
-        public const string SingleTrackUnknownStateFile = @"Data\SingleTrackUnknown.json";
-        public static readonly TestStimulus SingleTrackUnknownState = new TestStimulus(SingleTrackUnknownStateFile)
+        public const string SingleTrackUnknownStateFile = DataFolder + @"SingleTrackUnknown.json";
+        public static readonly JsonStimulus SingleTrackUnknownState = new JsonStimulus(SingleTrackUnknownStateFile)
         {
             ExpectedResult = new AircraftTrack()
             {
@@ -72,8 +74,8 @@ namespace Joostit.VFRadarSharpLib.UnitTests.Data
             }
         };
 
-        public const string SingleTrackNoStateFile = @"Data\SingleTrackNoState.json";
-        public static readonly TestStimulus SingleTrackNoState = new TestStimulus(SingleTrackNoStateFile)
+        public const string SingleTrackNoStateFile = DataFolder + @"SingleTrackNoState.json";
+        public static readonly JsonStimulus SingleTrackNoState = new JsonStimulus(SingleTrackNoStateFile)
         {
             ExpectedResult = new AircraftTrack()
             {
@@ -86,17 +88,17 @@ namespace Joostit.VFRadarSharpLib.UnitTests.Data
 
        
         // This test results in no tracks being read, since a trackId is mandatory
-        public const string SingleTrackNoTrackIdFile = @"Data\SingleTrackNoTrackId.json";
-        public static readonly TestStimulus SingleTrackNoTrackId = new TestStimulus(SingleTrackNoTrackIdFile);
+        public const string SingleTrackNoTrackIdFile = DataFolder + @"SingleTrackNoTrackId.json";
+        public static readonly JsonStimulus SingleTrackNoTrackId = new JsonStimulus(SingleTrackNoTrackIdFile);
 
-        public const string InvalidJsonMarkupFile = @"Data\InvalidJsonMarkup.json";
-        public static readonly TestStimulus InvalidJsonMarkup = new TestStimulus(InvalidJsonMarkupFile);
+        public const string InvalidJsonMarkupFile = DataFolder + @"InvalidJsonMarkup.json";
+        public static readonly JsonStimulus InvalidJsonMarkup = new JsonStimulus(InvalidJsonMarkupFile);
 
-        public const string NoJsonArrayFile = @"Data\NoJsonArray.json";
-        public static readonly TestStimulus NoJsonArray = new TestStimulus(NoJsonArrayFile);
+        public const string NoJsonArrayFile = DataFolder + @"NoJsonArray.json";
+        public static readonly JsonStimulus NoJsonArray = new JsonStimulus(NoJsonArrayFile);
 
-        public const string MultipleTracksFile = @"Data\MultipleTracks.json";
-        public static readonly TestStimulus MultipleTracks = new TestStimulus(MultipleTracksFile)
+        public const string MultipleTracksFile = DataFolder + @"MultipleTracks.json";
+        public static readonly JsonStimulus MultipleTracks = new JsonStimulus(MultipleTracksFile)
         {
             ExpectedResults = new List<AircraftTrack>()
             {

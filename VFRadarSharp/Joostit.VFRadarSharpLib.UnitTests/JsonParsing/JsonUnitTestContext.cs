@@ -6,17 +6,17 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Joostit.VFRadarSharpLib.UnitTests
+namespace Joostit.VFRadarSharpLib.UnitTests.JsonParsing
 {
     public class JsonUnitTestContext
     {
-        public PollReaderMock ReaderMock { get; private set; }
-        public JsonDataParser JSonParser { get; private set; }
+        public PollConnectorMock ReaderMock { get; private set; }
+        public JsonParser JSonParser { get; private set; }
 
         public JsonUnitTestContext()
         {
-            ReaderMock = new PollReaderMock();
-            JSonParser = new JsonDataParser(ReaderMock);
+            ReaderMock = new PollConnectorMock();
+            JSonParser = new JsonParser(ReaderMock);
         }
     }
 }

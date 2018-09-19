@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace Joostit.VFRadarSharpLib.UnitTests
 {
-    public class PollReaderMock : IPollConnector
+    public class PollConnectorMock : IPollConnector
     {
 
         public string StringToRead { get; set; }
