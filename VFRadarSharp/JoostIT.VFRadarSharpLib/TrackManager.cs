@@ -27,7 +27,7 @@ namespace JoostIT.VFRadarSharpLib
             }
             set
             {
-                if(_updateSuccess != value)
+                if (_updateSuccess != value)
                 {
                     _updateSuccess = value;
                     RaiseUpdateSuccessChanged();
@@ -40,6 +40,17 @@ namespace JoostIT.VFRadarSharpLib
             get
             {
                 return tracks.Values.Count;
+            }
+        }
+
+
+        public AircraftTrack this[int trackId]
+        {
+            get
+            {
+                AircraftTrack track;
+                tracks.TryGetValue(trackId, out track);
+                return track;
             }
         }
 

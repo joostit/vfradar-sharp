@@ -35,7 +35,7 @@ namespace JoostIT.VFRadarSharpLib.Connection
         public TrackUpdateEventArgs(bool isSuccessful, List<AircraftTrack> tracks)
         {
             IsSuccesfull = isSuccessful;
-            this.Tracks = new List<AircraftTrack>();
+            this.Tracks = tracks;
         }
     }
 }

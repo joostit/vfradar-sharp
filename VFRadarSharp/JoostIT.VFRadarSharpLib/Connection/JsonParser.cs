@@ -90,7 +90,10 @@ namespace JoostIT.VFRadarSharpLib.Connection
             if (stateToken != null)
             {
                 String stateString = stateToken.Value<string>();
-                track.State = (AirborneStates)Enum.Parse(typeof(AirborneStates), stateString);
+
+                AirborneStates state = AirborneStates.Unknown;
+                Enum.TryParse<AirborneStates>(stateString, out state);
+                track.State = state;
             }
 
             return track;

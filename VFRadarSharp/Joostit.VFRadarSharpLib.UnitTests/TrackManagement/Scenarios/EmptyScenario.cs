@@ -10,7 +10,7 @@ namespace Joostit.VFRadarSharpLib.UnitTests.TrackManagement.Scenarios
     {
         protected override void FillScenario()
         {
-            
+            // Don't fill the snecario since it's empty
         }
     }
 }

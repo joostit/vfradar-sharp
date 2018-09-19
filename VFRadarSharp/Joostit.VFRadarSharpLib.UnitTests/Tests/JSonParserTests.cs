@@ -22,35 +22,36 @@ namespace Joostit.VFRadarSharpLib.UnitTests.Tests
             JsonStimulus stimulus = JsonStimuli.SingleTrackAirborneState;
             JsonUnitTestContext context = ArrangeMockedJsonConnection(stimulus);
 
-            EventAssert<TrackUpdateEventArgs> newUpdateAsserter = new EventAssert<TrackUpdateEventArgs>((s, e) =>
+            EventAssert<TrackUpdateEventArgs> newUpdateEventAssert = new EventAssert<TrackUpdateEventArgs>();
+            newUpdateEventAssert.Attach(context.JSonParser, nameof(context.JSonParser.NewUpdate), 1, (s, e, n) =>
             {
                 Assert.AreEqual<bool>(true, e.IsSuccesfull, "The NewUpdate event should indicate a succesfull update");
                 Assert.AreEqual<int>(stimulus.ExpectedResults.Count, e.Tracks.Count, "Expected to have one track in the NewUpdate event");
             });
-            context.JSonParser.NewUpdate += newUpdateAsserter.HandleEvent;
 
             List<AircraftTrack> tracks = context.JSonParser.Read();
 
-            newUpdateAsserter.AssertRaiseCount(1, "Expected the NewUpdate event to be raised exactly one time");
+            newUpdateEventAssert.AssertRaiseCount("Expected the NewUpdate event to be raised exactly one time");
         }
+
 
         [TestMethod]
         [DeploymentItem(JsonStimuli.InvalidJsonMarkupFile, JsonStimuli.DataFolder)]
-        public void ValidateThatNewUpdateEventIsRaisedAfterFailedRead()
+        public void ValidateThatUnsuccessfulUpdateEventIsRaisedAfterFailedRead()
         {
             JsonStimulus stimulus = JsonStimuli.InvalidJsonMarkup;
             JsonUnitTestContext context = ArrangeMockedJsonConnection(stimulus);
 
-            EventAssert<TrackUpdateEventArgs> newUpdateAsserter = new EventAssert<TrackUpdateEventArgs>((s, e) =>
+            EventAssert<TrackUpdateEventArgs> newUpdateAsserter = new EventAssert<TrackUpdateEventArgs>();
+            newUpdateAsserter.Attach(context.JSonParser, nameof(context.JSonParser.NewUpdate), 1, (s, e, n) =>
             {
                 Assert.AreEqual<bool>(false, e.IsSuccesfull, "The NewUpdate event should indicate a failed update");
                 Assert.IsNull(e.Tracks, "The Tracks list is expected to be null after a failed read operation");
             });
-            context.JSonParser.NewUpdate += newUpdateAsserter.HandleEvent;
 
             List<AircraftTrack> tracks = context.JSonParser.Read();
 
-            newUpdateAsserter.AssertRaiseCount(1, "Expected the NewUpdate event to be raised exactly one time");
+            newUpdateAsserter.AssertRaiseCount("Expected the NewUpdate event to be raised exactly one time");
         }
 
 
@@ -183,6 +184,20 @@ namespace Joostit.VFRadarSharpLib.UnitTests.Tests
 
 
         [TestMethod]
+        [DeploymentItem(JsonStimuli.SingleTrackInvalidStateFile, JsonStimuli.DataFolder)]
+        public void SingleTrackInvalidState()
+        {
+            JsonStimulus stimulus = JsonStimuli.SingleTrackInvalidState;
+            JsonUnitTestContext context = ArrangeMockedJsonConnection(stimulus);
+
+            List<AircraftTrack> tracks = context.JSonParser.Read();
+
+            ValidateExactlyOneTrackInList(tracks);
+            Assert.AreEqual<AirborneStates>(stimulus.ExpectedResult.State, tracks[0].State, "The AircraftTrack State in the AircraftTrack object should be unknown if there's an invalid value in the Json");
+        }
+
+
+        [TestMethod]
         [DeploymentItem(JsonStimuli.SingleTrackNoStateFile, JsonStimuli.DataFolder)]
         public void SingleTrackNoState()
         {
@@ -192,7 +207,7 @@ namespace Joostit.VFRadarSharpLib.UnitTests.Tests
             List<AircraftTrack> tracks = context.JSonParser.Read();
 
             ValidateExactlyOneTrackInList(tracks);
-            Assert.AreEqual<AirborneStates>(stimulus.ExpectedResult.State, tracks[0].State, "The AircraftTrack State in the AircraftTrack object does not match that in the JSON Array");
+            Assert.AreEqual<AirborneStates>(stimulus.ExpectedResult.State, tracks[0].State, "The AircraftTrack State in the AircraftTrack object should be Unknown when no State is mentioned in Json");
         }
 
 

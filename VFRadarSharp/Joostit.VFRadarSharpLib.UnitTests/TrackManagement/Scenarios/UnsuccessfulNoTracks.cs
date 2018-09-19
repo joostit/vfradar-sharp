@@ -8,14 +8,14 @@ using System.Threading.Tasks;
 
 namespace Joostit.VFRadarSharpLib.UnitTests.TrackManagement.Scenarios
 {
-    public class SuccessfullNoTracks : TrackUpdateScenario
+    public class UnsuccessfulNoTracks : TrackUpdateScenario
     {
         protected override void FillScenario()
         {
             AddStep(new TrackUpdateStimulus()
             {
-                Description = "Empty update",
-                IsSuccess = true,
+                Description = "Unsuccessful empty update",
+                IsSuccess = false,
                 Tracks = new List<AircraftTrack>(),
             });
         }

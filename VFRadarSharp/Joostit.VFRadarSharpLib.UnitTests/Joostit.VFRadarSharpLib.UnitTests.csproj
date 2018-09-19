@@ -49,31 +49,34 @@
     <Compile Include="Mocks\TrackUpdateStimulus.cs" />
     <Compile Include="Tests\TrackManagerTests.cs" />
     <Compile Include="TrackManagement\Scenarios\EmptyScenario.cs" />
-    <Compile Include="TrackManagement\Scenarios\SuccesfullNoTracks.cs" />
-    <Compile Include="TrackManagement\Scenarios\SuccessfullNoTracks_SingleTrack.cs" />
+    <Compile Include="TrackManagement\Scenarios\UnsuccessfulNoTracks.cs" />
+    <Compile Include="TrackManagement\Scenarios\SuccessfulNoTracks.cs" />
+    <Compile Include="TrackManagement\Scenarios\SingleTrack.cs" />
     <Compile Include="TrackManagement\TrackManagementTestContext.cs" />
     <Compile Include="TrackManagement\TrackUpdateScenario.cs" />
     <Compile Include="Utils\AssertUtils.cs" />
     <Compile Include="JsonParsing\JsonStimuli.cs" />
     <Compile Include="JsonParsing\JsonStimulus.cs" />
+    <Compile Include="Utils\DelegateUtils.cs" />
+    <Compile Include="Utils\EventAssertContainer.cs" />
+    <Compile Include="Utils\EventAssert.cs" />
     <Compile Include="Utils\TestStringLoader.cs" />
     <Compile Include="Tests\JSonParserTests.cs" />
     <Compile Include="JsonParsing\JsonUnitTestContext.cs" />
     <Compile Include="Mocks\PollConnectorMock.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="Utils\EventAssert.cs" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="JsonParsing\Data\EmptyJsonArray.json">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
-    <Content Include="JsonParsing\Data\SingleTrackAirborne.json">
+    <Content Include="JsonParsing\Data\SingleTrackAirborneState.json">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
-    <Content Include="JsonParsing\Data\SingleTrackGround.json">
+    <Content Include="JsonParsing\Data\SingleTrackGroundState.json">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
-    <Content Include="JsonParsing\Data\SingleTrackUnknown.json">
+    <Content Include="JsonParsing\Data\SingleTrackUnknownState.json">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Include="JsonParsing\Data\SingleTrackNoState.json">
@@ -95,6 +98,9 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Include="JsonParsing\Data\MultipleTracks.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="JsonParsing\Data\SingleTrackInvalidState.json">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <None Include="packages.config" />

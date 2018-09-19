@@ -19,7 +19,7 @@ namespace Joostit.VFRadarSharpLib.UnitTests.JsonParsing
         public const string EmptyJsonArrayFile = DataFolder + @"EmptyJsonArray.json";
         public static readonly JsonStimulus EmptyJsonArray = new JsonStimulus(EmptyJsonArrayFile);
 
-        public const string SingleTrackAirborneStateFile = DataFolder + @"SingleTrackAirborne.json";
+        public const string SingleTrackAirborneStateFile = DataFolder + @"SingleTrackAirborneState.json";
         public static readonly JsonStimulus SingleTrackAirborneState = new JsonStimulus(SingleTrackAirborneStateFile)
         {
             ExpectedResult = new AircraftTrack()
@@ -52,7 +52,7 @@ namespace Joostit.VFRadarSharpLib.UnitTests.JsonParsing
             }
         };
 
-        public const string SingleTrackGroundStateFile = DataFolder + @"SingleTrackGround.json";
+        public const string SingleTrackGroundStateFile = DataFolder + @"SingleTrackGroundState.json";
         public static readonly JsonStimulus SingleTrackGroundState = new JsonStimulus(SingleTrackGroundStateFile)
         {
             ExpectedResult = new AircraftTrack()
@@ -63,8 +63,19 @@ namespace Joostit.VFRadarSharpLib.UnitTests.JsonParsing
             }
         };
 
-        public const string SingleTrackUnknownStateFile = DataFolder + @"SingleTrackUnknown.json";
+        public const string SingleTrackUnknownStateFile = DataFolder + @"SingleTrackUnknownState.json";
         public static readonly JsonStimulus SingleTrackUnknownState = new JsonStimulus(SingleTrackUnknownStateFile)
+        {
+            ExpectedResult = new AircraftTrack()
+            {
+                TrackId = 46242,
+                Registration = "D-KFJD",
+                State = AirborneStates.Unknown
+            }
+        };
+
+        public const string SingleTrackInvalidStateFile = DataFolder + @"SingleTrackInvalidState.json";
+        public static readonly JsonStimulus SingleTrackInvalidState = new JsonStimulus(SingleTrackInvalidStateFile)
         {
             ExpectedResult = new AircraftTrack()
             {

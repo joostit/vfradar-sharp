@@ -8,18 +8,15 @@ using System.Threading.Tasks;
 
 namespace Joostit.VFRadarSharpLib.UnitTests.TrackManagement.Scenarios
 {
-    public class SuccessfullNoTracks_SingleTrack : TrackUpdateScenario
+    public class SingleTrack : TrackUpdateScenario
     {
+
+        public const int TrackId = 123;
+        public const string Registration = "PH-ABC";
+        public const AirborneStates State = AirborneStates.Airborne;
+
         protected override void FillScenario()
         {
-            AddStep(new TrackUpdateStimulus()
-            {
-                Description = "Empty update",
-                IsSuccess = true,
-                Tracks = new List<AircraftTrack>(),
-            });
-
-
             AddStep(new TrackUpdateStimulus()
             {
                 Description = "Single track",
@@ -28,9 +25,9 @@ namespace Joostit.VFRadarSharpLib.UnitTests.TrackManagement.Scenarios
                 {
                     new AircraftTrack()
                     {
-                        TrackId = 123,
-                        Registration = "PH-ABC",
-                        State = AirborneStates.Airborne,
+                        TrackId = TrackId,
+                        Registration = Registration,
+                        State = State,
                     }
                 },
             });
