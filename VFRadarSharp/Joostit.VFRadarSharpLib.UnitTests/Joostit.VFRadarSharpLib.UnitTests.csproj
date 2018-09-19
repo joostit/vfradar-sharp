@@ -45,6 +45,7 @@
     <Reference Include="System.Core" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Utils\AssertUtils.cs" />
     <Compile Include="Data\JsonStimuli.cs" />
     <Compile Include="Data\TestStimulus.cs" />
     <Compile Include="Data\TestStringLoader.cs" />
@@ -52,6 +53,7 @@
     <Compile Include="JsonUnitTestContext.cs" />
     <Compile Include="PollReaderMock.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Utils\EventAssert.cs" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Data\EmptyJsonArray.json">

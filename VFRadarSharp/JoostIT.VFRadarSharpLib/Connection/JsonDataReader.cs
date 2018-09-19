@@ -10,11 +10,12 @@ using Newtonsoft.Json;
 
 namespace JoostIT.VFRadarSharpLib.Connection
 {
-    public class JsonDataReader : IDataParser
+    public class JsonDataReader : IDataParser, ITrackUpdateProvider
     {
         private Timer updateTimer;
         private readonly IPollConnector reader;
         private readonly int updateIntervalMs = 1000;
+        public event TrackUpdateEventHandler NewUpdate;
 
         public JsonDataReader(IPollConnector reader)
         {
@@ -41,10 +42,16 @@ namespace JoostIT.VFRadarSharpLib.Connection
         }
 
 
-        public List<AircraftTrack> DoSingleRead()
+        public List<AircraftTrack> DoSingleRead(bool raiseNewUpdateEvent = true)
         {
             String jsonString = GetJsonStringFromReader();
             List<AircraftTrack> tracks = ParseJsonToTrackList(jsonString);
+
+            if (raiseNewUpdateEvent)
+            {
+                RaiseNewUpdateEvent(tracks);
+            }
+
             return tracks;
         }
 
@@ -110,6 +117,11 @@ namespace JoostIT.VFRadarSharpLib.Connection
             return track;
         }
 
+
+        private void RaiseNewUpdateEvent(List<AircraftTrack> newTracks)
+        {
+            NewUpdate?.Invoke(this, new TrackUpdateEventArgs(newTracks));
+        }
 
     }
 }

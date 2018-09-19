@@ -44,7 +44,9 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Connection\ITrackUpdateProvider.cs" />
     <Compile Include="Connection\JsonKeys.cs" />
+    <Compile Include="Connection\TrackUpdateEventArgs.cs" />
     <Compile Include="Tracking\AirborneStates.cs" />
     <Compile Include="Tracking\AircraftTrack.cs" />
     <Compile Include="Connection\IPollConnector.cs" />

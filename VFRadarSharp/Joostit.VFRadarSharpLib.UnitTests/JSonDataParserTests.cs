@@ -1,6 +1,8 @@
 ﻿using Joostit.VFRadarSharpLib.UnitTests.Data;
+using Joostit.VFRadarSharpLib.UnitTests.Utils;
 using JoostIT.Tracking.VFRadarSharpLib;
 using JoostIT.VFRadarSharpLib;
+using JoostIT.VFRadarSharpLib.Connection;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using System;
 using System.Collections.Generic;
@@ -15,6 +17,26 @@ namespace Joostit.VFRadarSharpLib.UnitTests
     {
 
         [TestMethod]
+        [DeploymentItem(JsonStimuli.SingleTrackAirborneStateFile, "Data")]
+        public void ValidateThatNewUpdateEventIsRaisedAfterRead()
+        {
+            TestStimulus stimulus = JsonStimuli.SingleTrackAirborneState;
+            JsonUnitTestContext context = ArrangeMockedJsonConnection(stimulus);
+
+            EventAssert<TrackUpdateEventArgs> newUpdateAsserter = new EventAssert<TrackUpdateEventArgs>((s, e) =>
+            {
+                Assert.AreEqual<int>(stimulus.ExpectedResults.Count, e.Tracks.Count, "Expected to have one track in the NewUpdate event");
+            });
+            context.JSonParser.NewUpdate += newUpdateAsserter.HandleEvent;
+
+            List<AircraftTrack> tracks = context.JSonParser.DoSingleRead();
+
+            newUpdateAsserter.AssertRaiseCount(1, "Expected the NewUpdate event to be raised exactly one time");
+
+        }
+
+
+        [TestMethod]
         [DeploymentItem(JsonStimuli.EmptyJsonArrayFile, "Data")]
         public void EmptyJsonArrayResultsInZeroTracks()
         {
@@ -23,7 +45,6 @@ namespace Joostit.VFRadarSharpLib.UnitTests
 
             List<AircraftTrack> tracks = context.JSonParser.DoSingleRead();
 
-            Assert.AreEqual<int>(1, context.ReaderMock.ReadCount, "Expected exactly one read operation to the pollConnector");
             Assert.AreEqual<int>(stimulus.ExpectedResults.Count, tracks.Count, "There should be no track objects read from the empty JSON array");
         }
 
@@ -37,7 +58,7 @@ namespace Joostit.VFRadarSharpLib.UnitTests
 
             List<AircraftTrack> tracks = context.JSonParser.DoSingleRead();
 
-            Assert.AreEqual<int>(stimulus.ExpectedResults.Count, context.ReaderMock.ReadCount, "Expected exactly one read operation to the pollConnector");
+            Assert.AreEqual<int>(1, context.ReaderMock.ReadCount, "Expected exactly one read operation to the pollConnector");
             ValidateExactlyOneTrackInList(tracks);
         }
 
@@ -182,7 +203,7 @@ namespace Joostit.VFRadarSharpLib.UnitTests
             TestStimulus stimulus = JsonStimuli.InvalidJsonMarkup;
             JsonUnitTestContext context = ArrangeMockedJsonConnection(stimulus);
 
-            AssertNoThrow(() =>
+            AssertUtils.AssertNoThrow(() =>
             {
                 List<AircraftTrack> tracks = context.JSonParser.DoSingleRead();
                 Assert.AreEqual<int>(stimulus.ExpectedResults.Count, tracks.Count, "Expected zero AircraftTrack objects after reading invalid JSON markup");
@@ -197,7 +218,7 @@ namespace Joostit.VFRadarSharpLib.UnitTests
             TestStimulus stimulus = JsonStimuli.NoJsonArray;
             JsonUnitTestContext context = ArrangeMockedJsonConnection(stimulus);
 
-            AssertNoThrow(() =>
+            AssertUtils.AssertNoThrow(() =>
             {
                 List<AircraftTrack> tracks = context.JSonParser.DoSingleRead();
                 Assert.AreEqual<int>(stimulus.ExpectedResults.Count, tracks.Count, "Expected zero AircraftTrack objects after reading invalid JSON markup");
@@ -242,20 +263,6 @@ namespace Joostit.VFRadarSharpLib.UnitTests
             context.ReaderMock.StringToRead = TestStringLoader.Load(stimulus);
             return context;
         }
-
-
-        private void AssertNoThrow(Action action, string message)
-        {
-            try
-            {
-                action();
-            }
-            catch (Exception exc)
-            {
-                Assert.Fail(message + " \nException: " + exc.ToString());
-            }
-        }
-
 
     }
 }
