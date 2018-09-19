@@ -1,4 +1,5 @@
 ﻿using JoostIT.Tracking.VFRadarSharpLib;
+using JoostIT.VFRadarSharpLib.Connection;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -9,22 +10,16 @@ namespace JoostIT.VFRadarSharpLib
 {
     public class TrackManager : ITrackList
     {
-
-        private readonly IVFRadarCoreDataProvider connection;
-
         private readonly List<AircraftTrack> tracks = new List<AircraftTrack>();
 
-
-        public TrackManager(IVFRadarCoreDataProvider connection)
+        public TrackManager(ITrackUpdateProvider updateProvider)
         {
-            this.connection = connection;
+            updateProvider.NewUpdate += UpdateProvider_NewUpdate;
         }
 
-
-        internal void ProcessFullUpdate(List<AircraftTrack> allTracks)
+        private void UpdateProvider_NewUpdate(object sender, TrackUpdateEventArgs args)
         {
-
+            
         }
-
     }
 }

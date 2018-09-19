@@ -3,15 +3,29 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
 
 namespace JoostIT.VFRadarSharpLib
 {
     public class VFRadarCore : IVFRadarCore
     {
-
+        private Timer updateTimer;
         private TrackManager trackManager;
-        private JsonDataReader connection;
+        private JsonDataParser connection;
+
+        public int UpdateIntervalMs
+        {
+            get;
+            private set;
+        }
+        
+        public string Url
+        {
+            get;
+            private set;
+        }
+
 
         public ITrackList Tracks
         {
@@ -22,22 +36,36 @@ namespace JoostIT.VFRadarSharpLib
         }
 
 
-
-        public VFRadarCore(String url)
+        public VFRadarCore(String url, int updateIntervalMs)
         {
-            HttpPollConnector reader = new HttpPollConnector(url);
-            connection = new JsonDataReader(reader);
-            // ToDo: Hook up events (errors, data, connection state, etc)
+            this.Url = url;
+            this.UpdateIntervalMs = updateIntervalMs;
+            initializeReader();
         }
 
+
+        private void initializeReader()
+        {
+            HttpPollConnector reader = new HttpPollConnector(Url);
+            connection = new JsonDataParser(reader);
+        }
+
+        private void UpdateTimerTicker(Object _)
+        {
+
+        }
+
+
+        public void Stop()
+        {
+            updateTimer.Change(Timeout.Infinite, Timeout.Infinite);
+            updateTimer.Dispose();
+        }
 
         public void Start()
         {
-
+            updateTimer = new Timer(UpdateTimerTicker, null, UpdateIntervalMs, UpdateIntervalMs);
         }
-
-
-
 
 
     }

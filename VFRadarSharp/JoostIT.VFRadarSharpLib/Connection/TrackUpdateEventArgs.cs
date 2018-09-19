@@ -12,12 +12,24 @@ namespace JoostIT.VFRadarSharpLib.Connection
 
     public class TrackUpdateEventArgs : EventArgs
     {
+        public Boolean IsSuccesfull
+        {
+            get;
+            private set;
+        }
 
         public List<AircraftTrack> Tracks { get; private set; }
 
         public TrackUpdateEventArgs(List<AircraftTrack> tracks)
         {
+            IsSuccesfull = (tracks != null);
             this.Tracks = tracks;
+        }
+
+        public TrackUpdateEventArgs()
+        {
+            IsSuccesfull = false;
+            this.Tracks = new List<AircraftTrack>();
         }
 
     }

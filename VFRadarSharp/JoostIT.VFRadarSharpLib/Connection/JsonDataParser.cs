@@ -10,39 +10,19 @@ using Newtonsoft.Json;
 
 namespace JoostIT.VFRadarSharpLib.Connection
 {
-    public class JsonDataReader : IDataParser, ITrackUpdateProvider
+    public class JsonDataParser : IDataParser, ITrackUpdateProvider
     {
-        private Timer updateTimer;
+
         private readonly IPollConnector reader;
-        private readonly int updateIntervalMs = 1000;
+
         public event TrackUpdateEventHandler NewUpdate;
 
-        public JsonDataReader(IPollConnector reader)
+        public JsonDataParser(IPollConnector reader)
         {
             this.reader = reader;
         }
 
-
-        public void StartReading()
-        {
-            updateTimer = new Timer(UpdateTimerTicker, null, updateIntervalMs, updateIntervalMs);
-        }
-
-
-        private void UpdateTimerTicker(Object _)
-        {
-
-        }
-
-
-        public void Stop()
-        {
-            updateTimer.Change(Timeout.Infinite, Timeout.Infinite);
-            updateTimer.Dispose();
-        }
-
-
-        public List<AircraftTrack> DoSingleRead(bool raiseNewUpdateEvent = true)
+        public List<AircraftTrack> Read(bool raiseNewUpdateEvent = true)
         {
             String jsonString = GetJsonStringFromReader();
             List<AircraftTrack> tracks = ParseJsonToTrackList(jsonString);
@@ -80,7 +60,7 @@ namespace JoostIT.VFRadarSharpLib.Connection
             catch (JsonReaderException ex)
             {
                 // ToDo: Process exception here
-                tracks.Clear();
+                tracks = null;
             }
 
             return tracks;

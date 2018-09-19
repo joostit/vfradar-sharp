@@ -9,7 +9,6 @@ namespace JoostIT.VFRadarSharpLib
 {
     public interface IDataParser
     {
-        void StartReading();
-        List<AircraftTrack> DoSingleRead(bool raiseNewUpdateEvent = true);
+        List<AircraftTrack> Read(bool raiseNewUpdateEvent = true);
     }
 }
