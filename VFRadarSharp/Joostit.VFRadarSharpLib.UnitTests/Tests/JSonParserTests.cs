@@ -1,6 +1,6 @@
 ﻿using Joostit.VFRadarSharpLib.UnitTests.JsonParsing;
 using Joostit.VFRadarSharpLib.UnitTests.Utils;
-using JoostIT.VFRadarSharpLib.Connection;
+using JoostIT.VFRadarSharpLib.Interfaces;
 using JoostIT.VFRadarSharpLib.Tracking;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using System;

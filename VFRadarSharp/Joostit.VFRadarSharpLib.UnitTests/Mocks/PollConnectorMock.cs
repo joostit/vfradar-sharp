@@ -1,6 +1,6 @@
 ﻿using Joostit.VFRadarSharpLib.UnitTests.JsonParsing;
 using Joostit.VFRadarSharpLib.UnitTests.Utils;
-using JoostIT.VFRadarSharpLib.Connection;
+using JoostIT.VFRadarSharpLib.Interfaces;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 
 namespace Joostit.VFRadarSharpLib.UnitTests.Mocks
 {
-    public class PollConnectorMock : IPollConnector
+    public class PollConnectorMock : IStringDataProvider
     {
 
         public string NextStringToRead { get; set; }

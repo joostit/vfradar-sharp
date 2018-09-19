@@ -1,6 +1,6 @@
 ﻿using Joostit.VFRadarSharpLib.UnitTests.Mocks;
 using JoostIT.VFRadarSharpLib;
-using JoostIT.VFRadarSharpLib.Connection;
+using JoostIT.VFRadarSharpLib.JsonParsing;
 using System;
 using System.Collections.Generic;
 using System.Linq;

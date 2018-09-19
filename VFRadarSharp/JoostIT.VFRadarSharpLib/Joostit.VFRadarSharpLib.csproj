@@ -44,15 +44,15 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Connection\ITrackUpdateProvider.cs" />
-    <Compile Include="Connection\JsonKeys.cs" />
-    <Compile Include="Connection\TrackUpdateEventArgs.cs" />
+    <Compile Include="Interfaces\ITrackUpdateProvider.cs" />
+    <Compile Include="JsonParsing\JsonKeys.cs" />
+    <Compile Include="Interfaces\TrackUpdateEventArgs.cs" />
     <Compile Include="Tracking\AirborneStates.cs" />
     <Compile Include="Tracking\AircraftTrack.cs" />
-    <Compile Include="Connection\IPollConnector.cs" />
-    <Compile Include="Connection\JsonParser.cs" />
-    <Compile Include="Connection\IDataParser.cs" />
-    <Compile Include="Connection\HttpPollConnector.cs" />
+    <Compile Include="Interfaces\IStringDataProvider.cs" />
+    <Compile Include="JsonParsing\JsonParser.cs" />
+    <Compile Include="Interfaces\IDataParser.cs" />
+    <Compile Include="HttpConnector\HttpPollConnector.cs" />
     <Compile Include="ErrorEventArgs.cs" />
     <Compile Include="ITrackList.cs" />
     <Compile Include="IVFRadarCore.cs" />

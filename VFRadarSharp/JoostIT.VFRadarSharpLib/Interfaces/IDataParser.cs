@@ -5,7 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace JoostIT.VFRadarSharpLib
+namespace JoostIT.VFRadarSharpLib.Interfaces
 {
     public interface IDataParser
     {

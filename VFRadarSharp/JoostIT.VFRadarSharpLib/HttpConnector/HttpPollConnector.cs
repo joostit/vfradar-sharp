@@ -1,12 +1,13 @@
-﻿using System;
+﻿using JoostIT.VFRadarSharpLib.Interfaces;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace JoostIT.VFRadarSharpLib.Connection
+namespace JoostIT.VFRadarSharpLib.HttpConnector
 {
-    public class HttpPollConnector : IPollConnector
+    public class HttpPollConnector : IStringDataProvider
     {
 
         private readonly System.Net.WebClient webClient = new System.Net.WebClient();

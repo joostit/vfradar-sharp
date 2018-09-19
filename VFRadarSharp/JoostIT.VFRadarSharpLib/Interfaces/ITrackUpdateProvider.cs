@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace JoostIT.VFRadarSharpLib.Connection
+namespace JoostIT.VFRadarSharpLib.Interfaces
 {
     public interface ITrackUpdateProvider
     {

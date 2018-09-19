@@ -1,4 +1,5 @@
-﻿using JoostIT.VFRadarSharpLib.Connection;
+﻿using JoostIT.VFRadarSharpLib.HttpConnector;
+using JoostIT.VFRadarSharpLib.JsonParsing;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -12,7 +13,8 @@ namespace JoostIT.VFRadarSharpLib
     {
         private Timer updateTimer;
         private TrackManager trackManager;
-        private JsonParser connection;
+        private JsonParser jsonParser;
+        private HttpPollConnector httpReader;
 
         public int UpdateIntervalMs
         {
@@ -40,14 +42,15 @@ namespace JoostIT.VFRadarSharpLib
         {
             this.Url = url;
             this.UpdateIntervalMs = updateIntervalMs;
-            InitializeReader();
+            Initialize();
         }
 
 
-        private void InitializeReader()
+        private void Initialize()
         {
-            HttpPollConnector reader = new HttpPollConnector(Url);
-            connection = new JsonParser(reader);
+            httpReader = new HttpPollConnector(Url);
+            jsonParser = new JsonParser(httpReader);
+            trackManager = new TrackManager(jsonParser);
         }
 
         private void UpdateTimerTicker(Object _)

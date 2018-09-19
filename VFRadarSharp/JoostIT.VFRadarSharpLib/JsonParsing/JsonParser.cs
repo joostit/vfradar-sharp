@@ -7,17 +7,18 @@ using System.Threading.Tasks;
 using Newtonsoft.Json.Linq;
 using Newtonsoft.Json;
 using JoostIT.VFRadarSharpLib.Tracking;
+using JoostIT.VFRadarSharpLib.Interfaces;
 
-namespace JoostIT.VFRadarSharpLib.Connection
+namespace JoostIT.VFRadarSharpLib.JsonParsing
 {
     public class JsonParser : IDataParser, ITrackUpdateProvider
     {
 
-        private readonly IPollConnector reader;
+        private readonly IStringDataProvider reader;
 
         public event TrackUpdateEventHandler NewUpdate;
 
-        public JsonParser(IPollConnector reader)
+        public JsonParser(IStringDataProvider reader)
         {
             this.reader = reader;
         }

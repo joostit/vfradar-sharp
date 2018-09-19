@@ -1,4 +1,5 @@
-﻿using JoostIT.VFRadarSharpLib.Connection;
+﻿
+using JoostIT.VFRadarSharpLib.Interfaces;
 using JoostIT.VFRadarSharpLib.Tracking;
 using System;
 using System.Collections.Generic;
