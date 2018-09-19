@@ -10,7 +10,7 @@ namespace Joostit.VFRadarSharpLib.UnitTests.JsonParsing
 {
     public class JsonStimulus
     {
-        public String InputFile { get; set; }
+        public String InputFile { get; private set; }
         public List<AircraftTrack> ExpectedResults { get; set; }
 
         public AircraftTrack ExpectedResult

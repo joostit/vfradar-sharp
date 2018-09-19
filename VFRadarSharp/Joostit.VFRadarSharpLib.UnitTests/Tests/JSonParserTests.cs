@@ -9,7 +9,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Joostit.VFRadarSharpLib.UnitTests
+namespace Joostit.VFRadarSharpLib.UnitTests.Tests
 {
     [TestClass]
     public class JSonParserTests
@@ -278,7 +278,7 @@ namespace Joostit.VFRadarSharpLib.UnitTests
         private JsonUnitTestContext ArrangeMockedJsonConnection(JsonStimulus stimulus)
         {
             JsonUnitTestContext context = new JsonUnitTestContext();
-            context.ReaderMock.StringToRead = TestStringLoader.Load(stimulus);
+            context.ReaderMock.LoadStimulus(stimulus);
             return context;
         }
 

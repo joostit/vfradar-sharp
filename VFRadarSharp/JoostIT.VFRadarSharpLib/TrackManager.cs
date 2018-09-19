@@ -12,12 +12,11 @@ namespace JoostIT.VFRadarSharpLib
     {
         private readonly Dictionary<int, AircraftTrack> tracks = new Dictionary<int, AircraftTrack>();
         private Boolean? _updateSuccess = null;
-
         public Boolean UpdateSuccess
         {
             get
             {
-                if (_updateSuccess != null)
+                if (_updateSuccess == null)
                 {
                     return false;
                 }
@@ -36,6 +35,13 @@ namespace JoostIT.VFRadarSharpLib
             }
         }
 
+        public int Count
+        {
+            get
+            {
+                return tracks.Values.Count;
+            }
+        }
 
         public event TrackEventHandler TrackAdded;
         public event TrackEventHandler TrackRemoved;
