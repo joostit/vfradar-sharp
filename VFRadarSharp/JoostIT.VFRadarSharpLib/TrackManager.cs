@@ -10,7 +10,17 @@ namespace JoostIT.VFRadarSharpLib
 {
     public class TrackManager : ITrackList
     {
-        private readonly Dictionary<int, AircraftTrack> tracks = new Dictionary<int, AircraftTrack>();
+        private Object dictionaryLock = new object();
+
+        private readonly Dictionary<int, AircraftTrack> tracksById = new Dictionary<int, AircraftTrack>();
+        private readonly Dictionary<string, AircraftTrack> tracksByReg = new Dictionary<string, AircraftTrack>();
+
+
+        public event TrackEventHandler TrackAdded;
+        public event TrackEventHandler TrackRemoved;
+        public event TrackEventHandler TrackUpdated;
+        public event UpdateStateEventHandler UpdateSuccessChanged;
+
         private Boolean? _updateSuccess = null;
         public Boolean UpdateSuccess
         {
@@ -39,7 +49,27 @@ namespace JoostIT.VFRadarSharpLib
         {
             get
             {
-                return tracks.Values.Count;
+                return tracksById.Values.Count;
+            }
+        }
+
+        public int RegistrationsCount
+        {
+            get
+            {
+                return tracksByReg.Values.Count;
+            }
+        }
+
+        public AircraftTrack this[string registration]
+        {
+            get
+            {
+                lock (dictionaryLock)
+                {
+                    tracksByReg.TryGetValue(registration, out AircraftTrack track);
+                    return track;
+                }
             }
         }
 
@@ -48,15 +78,14 @@ namespace JoostIT.VFRadarSharpLib
         {
             get
             {
-                tracks.TryGetValue(trackId, out AircraftTrack track);
-                return track;
+                lock (dictionaryLock)
+                {
+                    tracksById.TryGetValue(trackId, out AircraftTrack track);
+                    return track;
+                }
             }
         }
 
-        public event TrackEventHandler TrackAdded;
-        public event TrackEventHandler TrackRemoved;
-        public event TrackEventHandler TrackUpdated;
-        public event UpdateStateEventHandler UpdateSuccessChanged;
 
         public TrackManager(ITrackUpdateProvider updateProvider)
         {
@@ -84,15 +113,18 @@ namespace JoostIT.VFRadarSharpLib
         {
             foreach(var updatedTrack in updatedTracks)
             {
-                tracks.TryGetValue(updatedTrack.TrackId, out AircraftTrack existingTrack);
+                lock (dictionaryLock)
+                {
+                    tracksById.TryGetValue(updatedTrack.TrackId, out AircraftTrack existingTrack);
 
-                if (existingTrack != null)
-                {
-                    UpdateExistingTrack(existingTrack, updatedTrack);
-                }
-                else
-                {
-                    AddNewTrack(updatedTrack);
+                    if (existingTrack != null)
+                    {
+                        UpdateExistingTrack(existingTrack, updatedTrack);
+                    }
+                    else
+                    {
+                        AddNewTrack(updatedTrack);
+                    }
                 }
             }
         }
@@ -106,17 +138,78 @@ namespace JoostIT.VFRadarSharpLib
                 State = updatedTrack.State,
                 Registration = updatedTrack.Registration,
             };
-            tracks.Add(newTrack.TrackId, newTrack);
+            AddTrackToDictionaries(updatedTrack);
 
             RaiseTrackAdded(newTrack);
         }
 
 
+        private void AddTrackToDictionaries(AircraftTrack newTrack)
+        {
+            lock (dictionaryLock)
+            {
+                tracksById.Add(newTrack.TrackId, newTrack);
+                if (newTrack.HasRegistration)
+                {
+                    if (!tracksByReg.ContainsKey(newTrack.Registration))
+                    {
+                        tracksByReg.Add(newTrack.Registration, newTrack);
+                    }
+                }
+            }
+        }
+
+        private void RemoveTrackFromDictionaries(AircraftTrack toRemove)
+        {
+            lock (dictionaryLock)
+            {
+
+                tracksById.Remove(toRemove.TrackId);
+
+                if(toRemove.HasRegistration && tracksByReg.ContainsKey(toRemove.Registration))
+                {
+                    tracksByReg.Remove(toRemove.Registration);
+                }
+            }
+        }
+
+
+        private void UpdateRegistrationInDictionaries(AircraftTrack updated, String oldRegistration)
+        {
+            lock (dictionaryLock)
+            {
+                // First remove any previous registration entry
+                if (!String.IsNullOrWhiteSpace(oldRegistration))
+                {
+                    if (tracksByReg.ContainsKey(oldRegistration))
+                    {
+                        tracksByReg.Remove(oldRegistration);
+                    }
+                }
+
+                // Add the new registration if applicable
+                if (updated.HasRegistration)
+                {
+                    if (!tracksByReg.ContainsKey(updated.Registration))
+                    {
+                        tracksByReg.Add(updated.Registration, updated);
+                    }
+                }
+            }
+        }
+
+
         private void UpdateExistingTrack(AircraftTrack existingTrack, AircraftTrack updatedTrack)
         {
+            String oldReg = existingTrack.Registration;
             Boolean trackUpdated = existingTrack.Update(updatedTrack);
             if (trackUpdated)
             {
+                if(!String.Equals(oldReg, existingTrack.Registration))
+                {
+                    UpdateRegistrationInDictionaries(existingTrack, oldReg);
+                }
+
                 RaiseTrackUpdated(existingTrack);
             }
         }
@@ -124,19 +217,21 @@ namespace JoostIT.VFRadarSharpLib
         private void RemoveOldTracks(List<AircraftTrack> updatedTracks)
         {
             List<AircraftTrack> tracksToRemove = new List<AircraftTrack>();
-
-            foreach(var existing in tracks.Values)
+            lock (dictionaryLock)
             {
-                if(!IsTrackIdInList(existing.TrackId, updatedTracks))
+                foreach (var existing in tracksById.Values)
                 {
-                    tracksToRemove.Add(existing);
+                    if (!IsTrackIdInList(existing.TrackId, updatedTracks))
+                    {
+                        tracksToRemove.Add(existing);
+                    }
                 }
-            }
 
-            foreach(var trackToRemove in tracksToRemove)
-            {
-                tracks.Remove(trackToRemove.TrackId);
-                RaiseTrackRemoved(trackToRemove);
+                foreach (var trackToRemove in tracksToRemove)
+                {
+                    RemoveTrackFromDictionaries(trackToRemove);
+                    RaiseTrackRemoved(trackToRemove);
+                }
             }
         }
 

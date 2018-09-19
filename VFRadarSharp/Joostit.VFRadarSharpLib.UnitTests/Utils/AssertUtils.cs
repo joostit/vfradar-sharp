@@ -9,7 +9,7 @@ namespace Joostit.VFRadarSharpLib.UnitTests.Utils
 {
     public static class AssertUtils
     {
-        public static void AssertNoThrow(Action action, string message)
+        public static void AssertNoThrow(string message, Action action)
         {
             try
             {

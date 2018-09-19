@@ -8,6 +8,7 @@ using System.Threading.Tasks;
 
 namespace Joostit.VFRadarSharpLib.UnitTests.TrackManagement.Scenarios
 {
+    
     public class SingleTrack_WithRegistrationUpdate : TrackUpdateScenario
     {
 

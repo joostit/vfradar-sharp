@@ -236,11 +236,11 @@ namespace Joostit.VFRadarSharpLib.UnitTests.Tests
             JsonStimulus stimulus = JsonStimuli.InvalidJsonMarkup;
             JsonUnitTestContext context = ArrangeMockedJsonConnection(stimulus);
 
-            AssertUtils.AssertNoThrow(() =>
+            AssertUtils.AssertNoThrow("Didn't expect an Exception when trying to read invalid JSON Markup.", () =>
             {
                 List<AircraftTrack> tracks = context.JSonParser.Read();
                 Assert.IsNull(tracks, "Expected the Read method to return null after reading invalid JSON markup");
-            }, "Didn't expect an Exception when trying to read invalid JSON Markup.");
+            });
         }
 
 
@@ -251,11 +251,11 @@ namespace Joostit.VFRadarSharpLib.UnitTests.Tests
             JsonStimulus stimulus = JsonStimuli.NoJsonArray;
             JsonUnitTestContext context = ArrangeMockedJsonConnection(stimulus);
 
-            AssertUtils.AssertNoThrow(() =>
+            AssertUtils.AssertNoThrow("Didn't expect an Exception when reading data which isn't a JSON array, but an object instead.", () =>
             {
                 List<AircraftTrack> tracks = context.JSonParser.Read();
                 Assert.IsNull(tracks, "Expected the Read method to return null after reading invalid JSON markup");
-            }, "Didn't expect an Exception when reading data which isn't a JSON array, but an object instead.");
+            });
 
         }
 
