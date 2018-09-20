@@ -8,7 +8,9 @@ namespace JoostIT.VFRadarSharpLib.Tracking
 {
     public class AircraftTrack
     {
-        public int TrackId { get; set; }
+        public const int NO_TRACKID = int.MinValue;
+
+        public int TrackId { get; set; } = NO_TRACKID;
 
         public String Registration { get; set; }
 
@@ -23,30 +25,44 @@ namespace JoostIT.VFRadarSharpLib.Tracking
         public AirborneStates State { get; set; } = AirborneStates.Unknown;
 
 
-        internal bool Update(AircraftTrack update)
+        internal TrackProperties Update(AircraftTrack update)
         {
-            bool changed = false;
+            TrackProperties changedProperties = TrackProperties.None;
+
             if(TrackId != update.TrackId)
             {
                 TrackId = update.TrackId;
-                changed = true;
+                changedProperties |= TrackProperties.TrackId;
             }
 
             if (Registration != update.Registration)
             {
                 Registration = update.Registration;
-                changed = true;
+                changedProperties |= TrackProperties.Registration;
             }
 
             if (State != update.State)
             {
                 State = update.State;
-                changed = true;
+                changedProperties |= TrackProperties.State;
             }
 
 
-            return changed;
+            return changedProperties;
         }
+
+
+        public TrackProperties GetProperties()
+        {
+            TrackProperties properties = TrackProperties.None;
+
+            if (TrackId != NO_TRACKID) { properties |= TrackProperties.TrackId; }
+            if (State != AirborneStates.Unknown) { properties |= TrackProperties.State; }
+            if (HasRegistration) { properties |= TrackProperties.Registration; }
+
+            return properties;
+        }
+
 
         public string ToFriendlyString()
         {

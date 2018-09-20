@@ -11,12 +11,13 @@ namespace JoostIT.VFRadarSharpLib.Tracking
 
     public class TrackEventArgs : EventArgs
     {
-
+        public TrackProperties Properties { get; private set; }
         public AircraftTrack Track { get; private set; }
 
-        public TrackEventArgs(AircraftTrack track)
+        public TrackEventArgs(AircraftTrack track, TrackProperties properties)
         {
             this.Track = track;
+            this.Properties = properties;
         }
 
     }

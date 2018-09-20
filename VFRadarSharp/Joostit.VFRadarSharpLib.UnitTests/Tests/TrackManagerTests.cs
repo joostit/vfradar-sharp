@@ -135,7 +135,76 @@ namespace Joostit.VFRadarSharpLib.UnitTests.Tests
             Assert.AreEqual<string>(context.LastStimulus.SingleTrack.Registration, newlyAdded.Registration, "The Registration in the Tracked aircraft does not match that in the update");
             Assert.AreEqual<AirborneStates>(context.LastStimulus.SingleTrack.State, newlyAdded.State, "The State in the Tracked aircraft does not match that in the update");
 
-            EventAsserter.AssertRaiseCount("Unextected event count after giving the same update twice");
+            EventAsserter.AssertRaiseCount("Unexpected event count after giving the same update twice");
+        }
+
+        [TestMethod]
+        public void TestTrackPropertiesForAddingSingleTrack()
+        {
+            TrackManagementTestContext context = Arrange(new SingleTrack());
+            EventAssert<TrackEventArgs> EventAsserter = new EventAssert<TrackEventArgs>();
+            EventAsserter.Attach(context.Manager, nameof(context.Manager.TrackAdded), 1, (s, e, n) =>
+            {
+                AssertUtils.AssertHasFlag(e.Properties, TrackProperties.Registration, "The trackproperties should have Registration set");
+                AssertUtils.AssertHasFlag(e.Properties, TrackProperties.TrackId, "The trackproperties should have TrackId set");
+                AssertUtils.AssertHasFlag(e.Properties, TrackProperties.State, "The trackproperties should have State set");
+            });
+
+            context.DoNextStimulus();
+            
+            EventAsserter.AssertRaiseCount("Unexpected event count");
+        }
+
+        [TestMethod]
+        public void TestTrackPropertiesForUpdatingState()
+        {
+            TrackManagementTestContext context = Arrange(new SingleTrack_WithStateUpdate());
+            EventAssert<TrackEventArgs> EventAsserter = new EventAssert<TrackEventArgs>();
+            EventAsserter.Attach(context.Manager, nameof(context.Manager.TrackAdded), 1, (s, e, n) =>
+            {
+                AssertUtils.AssertHasFlag(e.Properties, TrackProperties.Registration, "The trackproperties should have Registration set");
+                AssertUtils.AssertHasFlag(e.Properties, TrackProperties.TrackId, "The trackproperties should have TrackId set");
+                AssertUtils.AssertNotHasFlag(e.Properties, TrackProperties.State, "The trackproperties shouldn't have State set");
+            });
+
+            EventAsserter.Attach(context.Manager, nameof(context.Manager.TrackUpdated), 1, (s, e, n) =>
+            {
+                AssertUtils.AssertNotHasFlag(e.Properties, TrackProperties.Registration, "The updated trackproperties shouldn't have Registration set");
+                AssertUtils.AssertNotHasFlag(e.Properties, TrackProperties.TrackId, "The updated trackproperties shouldn't have TrackId set");
+                AssertUtils.AssertHasFlag(e.Properties, TrackProperties.State, "The updated trackproperties should have State set");
+            });
+
+            // First add the track
+            context.DoNextStimulus();
+
+            // Then update its state
+            context.DoNextStimulus();
+
+            EventAsserter.AssertRaiseCount("Unexpected event count after giving the same update twice");
+        }
+
+        [TestMethod]
+        public void TestTrackPropertiesForUpdatingRegistration()
+        {
+            TrackManagementTestContext context = Arrange(new SingleTrack_WithRegistrationUpdate());
+            EventAssert<TrackEventArgs> EventAsserter = new EventAssert<TrackEventArgs>();
+            EventAsserter.Attach(context.Manager, nameof(context.Manager.TrackAdded), 1, (s, e, n) =>
+            {
+                AssertUtils.AssertNotHasFlag(e.Properties, TrackProperties.Registration, "The trackproperties shouldn't have Registration set");
+            });
+
+            EventAsserter.Attach(context.Manager, nameof(context.Manager.TrackUpdated), 1, (s, e, n) =>
+            {
+                AssertUtils.AssertHasFlag(e.Properties, TrackProperties.Registration, "The updated trackproperties should have Registration set");
+            });
+
+            // First add the track
+            context.DoNextStimulus();
+
+            // Then update its state
+            context.DoNextStimulus();
+
+            EventAsserter.AssertRaiseCount("Unexpected event count after giving the same update twice");
         }
 
         [TestMethod]
@@ -167,7 +236,7 @@ namespace Joostit.VFRadarSharpLib.UnitTests.Tests
             Assert.IsNotNull(newlyAdded, "Expected to get the updated track by it s trackID");
             Assert.AreEqual<AirborneStates>(context.LastStimulus.SingleTrack.State, newlyAdded.State, "The State in the Tracked aircraft does not match that in the update");
 
-            EventAsserter.AssertRaiseCount("Unextected event count");
+            EventAsserter.AssertRaiseCount("Unexpected event count");
         }
 
         [TestMethod]
@@ -193,6 +262,29 @@ namespace Joostit.VFRadarSharpLib.UnitTests.Tests
             context.DoNextStimulus();
 
             Assert.AreEqual<int>(0, context.Manager.Count, "Expected zero Tracks ");
+
+            EventAsserter.AssertRaiseCount("Unexpected event count after adding a track, and then removing it");
+        }
+
+        [TestMethod]
+        public void TestTrackPropertiesForRemovedEvent()
+        {
+            TrackManagementTestContext context = Arrange(new SingleTrackAddedAndRemoved());
+
+            EventAssert<TrackEventArgs> EventAsserter = new EventAssert<TrackEventArgs>();
+
+            EventAsserter.Attach(context.Manager, nameof(context.Manager.TrackRemoved), 1, (s, e, n) =>
+            {
+                AssertUtils.AssertHasFlag(e.Properties, TrackProperties.Registration, "The trackproperties should have Registration set");
+                AssertUtils.AssertHasFlag(e.Properties, TrackProperties.TrackId, "The trackproperties should have TrackId set");
+                AssertUtils.AssertHasFlag(e.Properties, TrackProperties.State, "The trackproperties should have State set");
+            });
+
+            // Adding of the first Track is tested by another unit test, so it's omitted here
+            context.DoNextStimulus();
+
+            // Remove the track
+            context.DoNextStimulus();
 
             EventAsserter.AssertRaiseCount("Unexpected event count after adding a track, and then removing it");
         }
@@ -237,12 +329,14 @@ namespace Joostit.VFRadarSharpLib.UnitTests.Tests
             {
                 Assert.IsNotNull(e.Track, "Expected to get the newly added track by its trackID");
                 Assert.AreEqual<String>(context.LastStimulus.SingleTrack.Registration, e.Track.Registration, "Unexpected track registration after adding");
+                AssertUtils.AssertNotHasFlag(e.Properties, TrackProperties.Registration, "The track shouldn't have a registration at first");
             });
 
             EventAsserter.Attach(context.Manager, nameof(context.Manager.TrackUpdated), 1, (s, e, n) =>
             {
                 Assert.IsNotNull(e.Track, "Expected to get the newly added track by its trackID");
                 Assert.AreEqual<string>(context.LastStimulus.SingleTrack.Registration, e.Track.Registration, "Unexpected track registration after changing");
+                AssertUtils.AssertHasFlag(e.Properties, TrackProperties.Registration, "Expected the updated properties to include its registration");
             });
 
             // Adding of the first Track is tested by another unit test, so it's omitted here
@@ -316,6 +410,8 @@ namespace Joostit.VFRadarSharpLib.UnitTests.Tests
                 Assert.AreEqual<int>(context.LastStimulus.SingleTrack.TrackId, e.Track.TrackId, "The TrackID in the Tracked aircraft does not match that in the update");
                 Assert.AreEqual<string>(context.LastStimulus.SingleTrack.Registration, e.Track.Registration, "The Registration in the Tracked aircraft does not match that in the update");
                 Assert.AreEqual<AirborneStates>(context.LastStimulus.SingleTrack.State, e.Track.State, "The State in the Tracked aircraft does not match that in the update");
+
+                AssertUtils.AssertHasFlag(e.Properties, TrackProperties.All, "Expected all properties to be updated from for this newly added aircraft");
             });
             EventAsserter.Attach(context.Manager, nameof(context.Manager.TrackUpdated), 0);
             EventAsserter.Attach(context.Manager, nameof(context.Manager.TrackRemoved), 0);
@@ -325,7 +421,7 @@ namespace Joostit.VFRadarSharpLib.UnitTests.Tests
         }
 
         [TestMethod]
-        public void SingleNewTrackUpdateShouldRaiseEvent()
+        public void SingleNewTrackUpdateShouldBeAddedByTrackId()
         {
             TrackManagementTestContext context = Arrange(new SingleTrack());
 

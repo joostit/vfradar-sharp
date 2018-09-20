@@ -16,7 +16,6 @@ namespace JoostIT.VFRadarSharpLib
         private readonly Dictionary<int, AircraftTrack> tracksById = new Dictionary<int, AircraftTrack>();
         private readonly Dictionary<string, AircraftTrack> tracksByReg = new Dictionary<string, AircraftTrack>();
 
-
         public event TrackEventHandler TrackAdded;
         public event TrackEventHandler TrackRemoved;
         public event TrackEventHandler TrackUpdated;
@@ -201,15 +200,15 @@ namespace JoostIT.VFRadarSharpLib
         private void UpdateExistingTrack(AircraftTrack existingTrack, AircraftTrack updatedTrack)
         {
             String oldReg = existingTrack.Registration;
-            Boolean trackUpdated = existingTrack.Update(updatedTrack);
-            if (trackUpdated)
+            TrackProperties updatedProperties = existingTrack.Update(updatedTrack);
+            if (updatedProperties != TrackProperties.None)
             {
-                if(!String.Equals(oldReg, existingTrack.Registration))
+                if(updatedProperties.HasFlag(TrackProperties.Registration))
                 {
                     UpdateRegistrationInDictionaries(existingTrack, oldReg);
                 }
 
-                RaiseTrackUpdated(existingTrack);
+                RaiseTrackUpdated(existingTrack, updatedProperties);
             }
         }
 
@@ -250,20 +249,19 @@ namespace JoostIT.VFRadarSharpLib
             return found;
         }
 
-
         private void RaiseTrackAdded(AircraftTrack track)
         {
-            TrackAdded?.Invoke(this, new TrackEventArgs(track));
+            TrackAdded?.Invoke(this, new TrackEventArgs(track, track.GetProperties()));
         }
 
         private void RaiseTrackRemoved(AircraftTrack track)
         {
-            TrackRemoved?.Invoke(this, new TrackEventArgs(track));
+            TrackRemoved?.Invoke(this, new TrackEventArgs(track, track.GetProperties()));
         }
 
-        private void RaiseTrackUpdated(AircraftTrack track)
+        private void RaiseTrackUpdated(AircraftTrack track, TrackProperties properties)
         {
-            TrackUpdated?.Invoke(this, new TrackEventArgs(track));
+            TrackUpdated?.Invoke(this, new TrackEventArgs(track, properties));
         }
 
         private void RaiseUpdateSuccessChanged()

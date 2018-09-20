@@ -58,6 +58,7 @@
     <Compile Include="IVFRadarCore.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Tracking\TrackEventArgs.cs" />
+    <Compile Include="Tracking\TrackProperties.cs" />
     <Compile Include="Tracking\UpdateStateEventArgs.cs" />
     <Compile Include="TrackManager.cs" />
     <Compile Include="VFRadarCore.cs" />

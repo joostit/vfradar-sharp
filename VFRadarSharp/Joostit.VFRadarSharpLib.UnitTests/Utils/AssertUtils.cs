@@ -25,5 +25,19 @@ namespace Joostit.VFRadarSharpLib.UnitTests.Utils
                 Assert.Fail(message + " \nException: " + exc.ToString());
             }
         }
+
+
+        public static void AssertHasFlag(Enum value, Enum flag, String message)
+        {
+            Assert.IsTrue(value.HasFlag(flag), message + " \nFlag: " + flag.ToString());
+        }
+
+        public static void AssertNotHasFlag(Enum value, Enum flag, String message)
+        {
+            Assert.IsFalse(value.HasFlag(flag), message + " \nFlag: " + flag.ToString());
+        }
     }
+
+
+
 }
