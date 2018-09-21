@@ -6,7 +6,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace JoostIT.VFRadarSharpSystemTester
+namespace Joostit.VFRadarSharpLib.SystemTester
 {
     class Program
     {

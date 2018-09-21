@@ -8,7 +8,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace Joostit.VFRadarSharp.CoreSimulator
+namespace Joostit.VFRadarSharpLib.CoreSimulator
 {
     public partial class MainForm : Form
     {

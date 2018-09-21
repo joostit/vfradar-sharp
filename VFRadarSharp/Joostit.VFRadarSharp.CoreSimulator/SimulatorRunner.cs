@@ -5,7 +5,7 @@ using System.Net;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Joostit.VFRadarSharp.CoreSimulator
+namespace Joostit.VFRadarSharpLib.CoreSimulator
 {
     public class SimulatorRunner
     {

@@ -6,8 +6,8 @@
     <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
     <ProjectGuid>{8885EB31-2211-4110-AE28-B3A0C32153ED}</ProjectGuid>
     <OutputType>WinExe</OutputType>
-    <RootNamespace>Joostit.VFRadarSharp.CoreSimulator</RootNamespace>
-    <AssemblyName>Joostit.VFRadarSharp.CoreSimulator</AssemblyName>
+    <RootNamespace>Joostit.VFRadarSharpLib.CoreSimulator</RootNamespace>
+    <AssemblyName>CoreSimulator</AssemblyName>
     <TargetFrameworkVersion>v4.5.2</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
     <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
@@ -74,6 +74,7 @@
     <Compile Include="Properties\Resources.Designer.cs">
       <AutoGen>True</AutoGen>
       <DependentUpon>Resources.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
     </Compile>
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>

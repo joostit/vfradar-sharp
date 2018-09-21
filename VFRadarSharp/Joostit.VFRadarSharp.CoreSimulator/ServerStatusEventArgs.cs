@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Joostit.VFRadarSharp.CoreSimulator
+namespace Joostit.VFRadarSharpLib.CoreSimulator
 {
     public delegate void ServerStatusEventHandler(object o, ServerStatusEventArgs args);
 

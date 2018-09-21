@@ -6,7 +6,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Joostit.VFRadarSharp.CoreSimulator
+namespace Joostit.VFRadarSharpLib.CoreSimulator
 {
     public class SimDataLoader
     {

@@ -6,11 +6,11 @@ using System.Runtime.InteropServices;
 // set of attributes. Change these attribute values to modify the information
 // associated with an assembly.
 [assembly: AssemblyTitle("VFRadarSharpSystemTester")]
-[assembly: AssemblyDescription("")]
+[assembly: AssemblyDescription("Simple High level system tester executable for VFRadarSharpLib")]
 [assembly: AssemblyConfiguration("")]
-[assembly: AssemblyCompany("")]
+[assembly: AssemblyCompany("JoostIT")]
 [assembly: AssemblyProduct("VFRadarSharpSystemTester")]
-[assembly: AssemblyCopyright("Copyright ©  2018")]
+[assembly: AssemblyCopyright("Copyright JoostIT ©  2018")]
 [assembly: AssemblyTrademark("")]
 [assembly: AssemblyCulture("")]
 

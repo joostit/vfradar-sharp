@@ -5,12 +5,12 @@ using System.Runtime.InteropServices;
 // General Information about an assembly is controlled through the following
 // set of attributes. Change these attribute values to modify the information
 // associated with an assembly.
-[assembly: AssemblyTitle("Joostit.VFRadarSharp.CoreSimulator")]
-[assembly: AssemblyDescription("")]
+[assembly: AssemblyTitle("CoreSimulator")]
+[assembly: AssemblyDescription("Very basic VFRadarCore simulator for offline testing of VFRadarSharpLib implementations")]
 [assembly: AssemblyConfiguration("")]
-[assembly: AssemblyCompany("")]
+[assembly: AssemblyCompany("JoostIT")]
 [assembly: AssemblyProduct("Joostit.VFRadarSharp.CoreSimulator")]
-[assembly: AssemblyCopyright("Copyright ©  2018")]
+[assembly: AssemblyCopyright("Copyright JoostIT ©  2018")]
 [assembly: AssemblyTrademark("")]
 [assembly: AssemblyCulture("")]
 

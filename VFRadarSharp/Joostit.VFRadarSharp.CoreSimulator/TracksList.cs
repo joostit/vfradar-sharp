@@ -8,7 +8,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Xml.Serialization;
 
-namespace Joostit.VFRadarSharp.CoreSimulator
+namespace Joostit.VFRadarSharpLib.CoreSimulator
 {
     [XmlRoot]
     public class TracksList : XmlSettingsBase<TracksList>

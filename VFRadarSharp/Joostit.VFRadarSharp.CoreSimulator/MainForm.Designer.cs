@@ -1,4 +1,4 @@
-﻿namespace Joostit.VFRadarSharp.CoreSimulator
+﻿namespace Joostit.VFRadarSharpLib.CoreSimulator
 {
     partial class MainForm
     {

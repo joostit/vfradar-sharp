@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 
 
-namespace Joostit.VFRadarSharp.CoreSimulator
+namespace Joostit.VFRadarSharpLib.CoreSimulator
 {
     /// <summary>
     /// Webserver from https://codehosting.net/blog/BlogEngine/post/Simple-C-Web-Server

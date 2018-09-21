@@ -6,7 +6,7 @@
     <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
     <ProjectGuid>{67CF75E0-8C70-4847-9BEF-4577B57C993F}</ProjectGuid>
     <OutputType>Exe</OutputType>
-    <RootNamespace>JoostIT.VFRadarSharpSystemTester</RootNamespace>
+    <RootNamespace>Joostit.VFRadarSharpLib.SystemTester</RootNamespace>
     <AssemblyName>VFRadarSharpSystemTester</AssemblyName>
     <TargetFrameworkVersion>v4.5.2</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
