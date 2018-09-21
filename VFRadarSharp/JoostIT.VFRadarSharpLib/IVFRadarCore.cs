@@ -8,5 +8,6 @@ namespace JoostIT.VFRadarSharpLib
 {
     public interface IVFRadarCore
     {
+        ITrackList Tracks { get; }
     }
 }
