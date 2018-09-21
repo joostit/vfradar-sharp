@@ -11,11 +11,21 @@ using JoostIT.VFRadarSharpLib.Interfaces;
 
 namespace JoostIT.VFRadarSharpLib.JsonParsing
 {
+
+    /// <summary>
+    /// Utility which parses JSON Strings into a Track List update
+    /// </summary>
     public class JsonParser : ITrackUpdateProvider
     {
-
+        /// <summary>
+        /// Gets raised when there's a new track update available
+        /// </summary>
         public event TrackUpdateEventHandler NewUpdate;
 
+        /// <summary>
+        /// Constructor
+        /// </summary>
+        /// <param name="dataProvider">The data source providing the JSON strings</param>
         public JsonParser(IStringDataProvider dataProvider)
         {
             dataProvider.NewData += DataProvider_NewData;

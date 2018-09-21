@@ -7,17 +7,33 @@ using System.Xml.Serialization;
 
 namespace JoostIT.VFRadarSharpLib.Tracking
 {
+    /// <summary>
+    /// Represents a tracked aircraft (called a 'track')
+    /// </summary>
     [XmlRoot]
     public class AircraftTrack
     {
+
+        /// <summary>
+        /// Defines an invalid (or no) TrackID
+        /// </summary>
         public const int NO_TRACKID = int.MinValue;
 
+        /// <summary>
+        /// Gets or sets the unique trackID for this track, assigned by VFRadar-Core
+        /// </summary>
         [XmlAttribute]
         public int TrackId { get; set; } = NO_TRACKID;
 
+        /// <summary>
+        /// Gets or sets the registration for this aircraft
+        /// </summary>
         [XmlElement]
         public String Registration { get; set; }
 
+        /// <summary>
+        /// Gets if this aircraft has a Registration set
+        /// </summary>
         [XmlIgnore]
         public Boolean HasRegistration
         {
@@ -27,6 +43,9 @@ namespace JoostIT.VFRadarSharpLib.Tracking
             }
         }
 
+        /// <summary>
+        /// Gets or sets the tracked aircraft's state
+        /// </summary>
         [XmlElement]
         public AirborneStates State { get; set; } = AirborneStates.Unknown;
 
@@ -57,7 +76,10 @@ namespace JoostIT.VFRadarSharpLib.Tracking
             return changedProperties;
         }
 
-
+        /// <summary>
+        /// Gets flags for each property this track has
+        /// </summary>
+        /// <returns></returns>
         public TrackProperties GetProperties()
         {
             TrackProperties properties = TrackProperties.None;
@@ -69,10 +91,21 @@ namespace JoostIT.VFRadarSharpLib.Tracking
             return properties;
         }
 
-
+        /// <summary>
+        /// Returns a String representation of this object
+        /// </summary>
+        /// <returns></returns>
         public override string ToString()
         {
-            return this.GetType().Name + "_#" + TrackId;
+            if(TrackId == NO_TRACKID)
+            {
+                return this.GetType().Name;
+            }
+            else
+            {
+                return this.GetType().Name + "_#" + TrackId;
+            }
+            
         }
     }
 }

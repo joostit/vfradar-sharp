@@ -9,9 +9,16 @@ using System.Threading.Tasks;
 
 namespace JoostIT.VFRadarSharpLib
 {
+    /// <summary>
+    /// Implements the connection to VFRadar-Core over JSON/http
+    /// </summary>
     public class VFRadarCore : IVFRadarCore, IDisposable
     {
+        /// <summary>
+        /// Defines an invalid update interval
+        /// </summary>
         public const int INVALID_INTERVAL = -1;
+
         private Boolean disposed = false;
         private Timer updateTimer;
         private TrackManager trackManager;
@@ -20,9 +27,17 @@ namespace JoostIT.VFRadarSharpLib
         private volatile bool isReading = false;
         private volatile bool hasStarted = false;
 
+        private int? _updateIntervalMs;
+        private string _url;
+
+        /// <summary>
+        /// Gets raised when an error occures
+        /// </summary>
         public event ErrorEventHandler ErrorOccured;
 
-        private int? _updateIntervalMs;
+        /// <summary>
+        /// Gets or sets the update interval is milliseconds. Must be set before calling the Start() method
+        /// </summary>
         public int UpdateIntervalMs
         {
             get
@@ -49,7 +64,9 @@ namespace JoostIT.VFRadarSharpLib
             }
         }
 
-        private string _url;
+        /// <summary>
+        /// Gets or sets the VFRadar-Core URL. Must be set before calling the Start() method
+        /// </summary>
         public string Url
         {
             get
@@ -71,10 +88,11 @@ namespace JoostIT.VFRadarSharpLib
                     throw new InvalidOperationException("The URL cannot be changed while running");
                 }
             }
-
         }
 
-
+        /// <summary>
+        /// Gets the list of tracked aircraft
+        /// </summary>
         public ITrackList Tracks
         {
             get
@@ -83,7 +101,9 @@ namespace JoostIT.VFRadarSharpLib
             }
         }
 
-
+        /// <summary>
+        /// Constructor
+        /// </summary>
         public VFRadarCore()
         {
             Initialize();
@@ -110,7 +130,9 @@ namespace JoostIT.VFRadarSharpLib
             }
         }
 
-
+        /// <summary>
+        /// Stops updating from VFRadar-Core
+        /// </summary>
         public void Stop()
         {
             if (hasStarted)
@@ -120,6 +142,9 @@ namespace JoostIT.VFRadarSharpLib
             }
         }
 
+        /// <summary>
+        /// Starts getting updates from VFRadar-Core. The 'UpdateIntervalMs' and 'Url' properties hould be set before calling this method.
+        /// </summary>
         public void Start()
         {
             if (disposed) { throw new ObjectDisposedException("VFRadarCore"); }
@@ -146,13 +171,15 @@ namespace JoostIT.VFRadarSharpLib
             trackManager = new TrackManager(jsonParser);
         }
 
-
-
         private void RaiseErrorOccured(Exception exc)
         {
             ErrorOccured?.Invoke(this, new ErrorEventArgs(exc));
         }
 
+        /// <summary>
+        /// Disposes all resources
+        /// </summary>
+        /// <param name="disposing"></param>
         protected virtual void Dispose(bool disposing)
         {
             if (!disposed)
@@ -169,6 +196,9 @@ namespace JoostIT.VFRadarSharpLib
             disposed = true;
         }
 
+        /// <summary>
+        /// Disposes all resources
+        /// </summary>
         public void Dispose()
         {
             Dispose(true);

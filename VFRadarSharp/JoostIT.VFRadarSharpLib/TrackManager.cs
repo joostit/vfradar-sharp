@@ -9,19 +9,40 @@ using System.Threading.Tasks;
 
 namespace JoostIT.VFRadarSharpLib
 {
+    /// <summary>
+    /// Manages Aircraft tracks, their updates, and accessing them
+    /// </summary>
     public class TrackManager : ITrackList, IDisposable
     {
         private Object dictionaryLock = new object();
         private Boolean disposed = false;
         private readonly Dictionary<int, AircraftTrack> tracksById = new Dictionary<int, AircraftTrack>();
         private readonly Dictionary<string, AircraftTrack> tracksByReg = new Dictionary<string, AircraftTrack>();
-
-        public event TrackEventHandler TrackAdded;
-        public event TrackEventHandler TrackRemoved;
-        public event TrackEventHandler TrackUpdated;
-        public event UpdateStateEventHandler UpdateSuccessChanged;
-
         private Boolean? _updateSuccess = null;
+
+        /// <summary>
+        /// Gets raised when a track has been added
+        /// </summary>
+        public event TrackEventHandler TrackAdded;
+
+        /// <summary>
+        /// Gets raised when a track has been removed
+        /// </summary>
+        public event TrackEventHandler TrackRemoved;
+
+        /// <summary>
+        /// Gets raised when a track has updated data
+        /// </summary>
+        public event TrackEventHandler TrackUpdated;
+
+        /// <summary>
+        /// Gets raised when the connection state changed
+        /// </summary>
+        public event UpdateStateEventHandler ConnectionStateChanged;
+
+        /// <summary>
+        /// Gets whether the last update was successfull
+        /// </summary>
         public Boolean UpdateSuccess
         {
             get
@@ -45,6 +66,9 @@ namespace JoostIT.VFRadarSharpLib
             }
         }
 
+        /// <summary>
+        /// Gets the total number of tracks
+        /// </summary>
         public int Count
         {
             get
@@ -53,6 +77,9 @@ namespace JoostIT.VFRadarSharpLib
             }
         }
 
+        /// <summary>
+        /// Gets the number of tracks with a valid aircraft registration
+        /// </summary>
         public int RegistrationsCount
         {
             get
@@ -61,6 +88,11 @@ namespace JoostIT.VFRadarSharpLib
             }
         }
 
+        /// <summary>
+        /// Gets a specific track by its registration
+        /// </summary>
+        /// <param name="registration"></param>
+        /// <returns></returns>
         public AircraftTrack this[string registration]
         {
             get
@@ -73,7 +105,11 @@ namespace JoostIT.VFRadarSharpLib
             }
         }
 
-
+        /// <summary>
+        /// Gets a track by its TrackID
+        /// </summary>
+        /// <param name="trackId"></param>
+        /// <returns></returns>
         public AircraftTrack this[int trackId]
         {
             get
@@ -86,7 +122,10 @@ namespace JoostIT.VFRadarSharpLib
             }
         }
 
-
+        /// <summary>
+        /// Constructor
+        /// </summary>
+        /// <param name="updateProvider">The data source for getting updates</param>
         public TrackManager(ITrackUpdateProvider updateProvider)
         {
             updateProvider.NewUpdate += UpdateProvider_NewUpdate;
@@ -266,7 +305,7 @@ namespace JoostIT.VFRadarSharpLib
 
         private void RaiseUpdateSuccessChanged()
         {
-            UpdateSuccessChanged?.Invoke(this, new UpdateStateEventArgs(UpdateSuccess));
+            ConnectionStateChanged?.Invoke(this, new UpdateStateEventArgs(UpdateSuccess));
         }
 
         /// <summary>
@@ -281,7 +320,10 @@ namespace JoostIT.VFRadarSharpLib
             }
         }
 
-
+        /// <summary>
+        /// Disposes this object
+        /// </summary>
+        /// <param name="disposing"></param>
         protected virtual void Dispose(bool disposing)
         {
             if (!disposed)
@@ -297,13 +339,16 @@ namespace JoostIT.VFRadarSharpLib
                     TrackAdded = null;
                     TrackRemoved = null;
                     TrackUpdated = null;
-                    UpdateSuccessChanged = null;
+                    ConnectionStateChanged = null;
                 }
             }
             //dispose unmanaged resources
             disposed = true;
         }
 
+        /// <summary>
+        /// Disposes this object
+        /// </summary>
         public void Dispose()
         {
             Dispose(true);

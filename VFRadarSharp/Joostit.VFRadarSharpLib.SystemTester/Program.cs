@@ -30,7 +30,7 @@ namespace Joostit.VFRadarSharpLib.SystemTester
             vfRadar.Tracks.TrackAdded += (s, e) => Console.WriteLine("Track Added  : " + printTrackInfo(e));
             vfRadar.Tracks.TrackRemoved += (s, e) => Console.WriteLine("Track removed: " + printTrackInfo(e));
             vfRadar.Tracks.TrackUpdated += (s, e) => Console.WriteLine("Track updated: " + printTrackInfo(e));
-            vfRadar.Tracks.UpdateSuccessChanged += (s, e) => Console.WriteLine("*** Connection State Changed: " + e.IsSuccess.ToString());
+            vfRadar.Tracks.ConnectionStateChanged += (s, e) => Console.WriteLine("*** Connection State Changed: " + e.IsSuccess.ToString());
             vfRadar.ErrorOccured += (s, e) => Console.WriteLine("*** ERROR OCCURED: " + e.Exception.ToString());
 
             // Start listening for updates

@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace JoostIT.VFRadarSharpLib.HttpConnector
 {
-    public class HttpPollConnector : IStringDataProvider, IDisposable
+    internal class HttpPollConnector : IStringDataProvider, IDisposable
     {
         private bool disposed = false;
         private Object downloadLock = new Object();

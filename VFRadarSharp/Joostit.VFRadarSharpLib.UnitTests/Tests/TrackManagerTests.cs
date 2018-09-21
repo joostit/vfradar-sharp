@@ -36,7 +36,7 @@ namespace Joostit.VFRadarSharpLib.UnitTests.Tests
         {
             TrackManagementTestContext context = Arrange(new SuccessfulNoTracks());
             EventAssert<UpdateStateEventArgs> successEventAsserter = new EventAssert<UpdateStateEventArgs>();
-            successEventAsserter.Attach(context.Manager, nameof(context.Manager.UpdateSuccessChanged), 1, (s, e, n) =>
+            successEventAsserter.Attach(context.Manager, nameof(context.Manager.ConnectionStateChanged), 1, (s, e, n) =>
             {
                 Assert.AreEqual<bool>(true, e.IsSuccess, "Expected succeess to be true in the EventArgs");
             });
@@ -51,7 +51,7 @@ namespace Joostit.VFRadarSharpLib.UnitTests.Tests
         {
             TrackManagementTestContext context = Arrange(new SuccessfulNoTracks());
             EventAssert<UpdateStateEventArgs> successEventAsserter = new EventAssert<UpdateStateEventArgs>();
-            successEventAsserter.Attach(context.Manager, nameof(context.Manager.UpdateSuccessChanged), 1, (s, e, n) =>
+            successEventAsserter.Attach(context.Manager, nameof(context.Manager.ConnectionStateChanged), 1, (s, e, n) =>
             {
                 Assert.AreEqual<bool>(true, e.IsSuccess, "Expected succeess to be true in the EventArgs");
             });
@@ -65,7 +65,7 @@ namespace Joostit.VFRadarSharpLib.UnitTests.Tests
         {
             TrackManagementTestContext context = Arrange(new UnsuccessfulNoTracks());
             EventAssert<UpdateStateEventArgs> successEventAsserter = new EventAssert<UpdateStateEventArgs>();
-            successEventAsserter.Attach(context.Manager, nameof(context.Manager.UpdateSuccessChanged), 1, (s, e, n) =>
+            successEventAsserter.Attach(context.Manager, nameof(context.Manager.ConnectionStateChanged), 1, (s, e, n) =>
             {
                 Assert.AreEqual<bool>(false, e.IsSuccess, "Expected succeess to be false in the EventArgs");
             });
@@ -80,7 +80,7 @@ namespace Joostit.VFRadarSharpLib.UnitTests.Tests
         {
             TrackManagementTestContext context = Arrange(new UnsuccessfulNoTracks());
             EventAssert<UpdateStateEventArgs> successEventAsserter = new EventAssert<UpdateStateEventArgs>();
-            successEventAsserter.Attach(context.Manager, nameof(context.Manager.UpdateSuccessChanged), 1, (s, e, n) =>
+            successEventAsserter.Attach(context.Manager, nameof(context.Manager.ConnectionStateChanged), 1, (s, e, n) =>
             {
                 Assert.AreEqual<bool>(false, e.IsSuccess, "Expected succeess to be false in the EventArgs");
             });
@@ -295,7 +295,7 @@ namespace Joostit.VFRadarSharpLib.UnitTests.Tests
             TrackManagementTestContext context = Arrange(new MultiTracks_ThenUpdateFailure());
 
             EventAssert<UpdateStateEventArgs> successEventAsserter = new EventAssert<UpdateStateEventArgs>();
-            successEventAsserter.Attach(context.Manager, nameof(context.Manager.UpdateSuccessChanged), 2);
+            successEventAsserter.Attach(context.Manager, nameof(context.Manager.ConnectionStateChanged), 2);
 
             EventAssert<TrackEventArgs> tracksEventAsserter = new EventAssert<TrackEventArgs>();
             tracksEventAsserter.Attach(context.Manager, nameof(context.Manager.TrackAdded), 5);
