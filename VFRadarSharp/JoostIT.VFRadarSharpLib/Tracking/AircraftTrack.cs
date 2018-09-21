@@ -3,17 +3,22 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Xml.Serialization;
 
 namespace JoostIT.VFRadarSharpLib.Tracking
 {
+    [XmlRoot]
     public class AircraftTrack
     {
         public const int NO_TRACKID = int.MinValue;
 
+        [XmlAttribute]
         public int TrackId { get; set; } = NO_TRACKID;
 
+        [XmlElement]
         public String Registration { get; set; }
 
+        [XmlIgnore]
         public Boolean HasRegistration
         {
             get
@@ -22,6 +27,7 @@ namespace JoostIT.VFRadarSharpLib.Tracking
             }
         }
 
+        [XmlElement]
         public AirborneStates State { get; set; } = AirborneStates.Unknown;
 
 
