@@ -27,7 +27,7 @@ namespace JoostIT.VFRadarSharpLib
         {
             get
             {
-                if(_updateIntervalMs == null)
+                if (_updateIntervalMs == null)
                 {
                     return INVALID_INTERVAL;
                 }
@@ -88,7 +88,7 @@ namespace JoostIT.VFRadarSharpLib
         {
             Initialize();
         }
-        
+
 
         private void UpdateTimerTicker(Object _)
         {
@@ -174,6 +174,6 @@ namespace JoostIT.VFRadarSharpLib
             Dispose(true);
             GC.SuppressFinalize(this);
         }
-        
+
     }
 }

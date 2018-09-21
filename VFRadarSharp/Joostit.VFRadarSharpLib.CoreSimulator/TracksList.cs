@@ -40,7 +40,7 @@ namespace Joostit.VFRadarSharpLib.CoreSimulator
         {
             JArray jsonData = new JArray();
 
-            foreach(var track in Tracks)
+            foreach (var track in Tracks)
             {
                 jsonData.Add(createJsonObject(track));
             }

@@ -28,7 +28,8 @@ namespace Joostit.VFRadarSharpLib.CoreSimulator
                 string prefix = String.Format("http://localhost:{0}/", serverport);
                 server = new WebServer(webServerCallback, prefix);
                 server.Run();
-            }catch (Exception exc)
+            }
+            catch (Exception exc)
             {
                 raiseNewStatus(false, "Cannot start the simulator server: " + exc.Message);
             }
@@ -51,7 +52,8 @@ namespace Joostit.VFRadarSharpLib.CoreSimulator
             {
                 dataLoader.LoadTracksListFromFile();
                 raiseNewStatus(true, "");
-            }catch (Exception exc)
+            }
+            catch (Exception exc)
             {
                 raiseNewStatus(false, exc.Message);
             }

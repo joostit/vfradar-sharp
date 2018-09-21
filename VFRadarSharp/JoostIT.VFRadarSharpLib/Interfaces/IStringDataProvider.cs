@@ -8,8 +8,6 @@ namespace JoostIT.VFRadarSharpLib.Interfaces
 {
     public interface IStringDataProvider
     {
-
         event StringDataUpdateEventHandler NewData;
-
     }
 }

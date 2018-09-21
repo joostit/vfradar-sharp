@@ -41,7 +41,7 @@ namespace Joostit.VFRadarSharpLib.UnitTests.TrackManagement.Scenarios
                 IsSuccess = true,
                 Tracks = new List<AircraftTrack>()
                 {
-                    
+
                 },
             });
         }

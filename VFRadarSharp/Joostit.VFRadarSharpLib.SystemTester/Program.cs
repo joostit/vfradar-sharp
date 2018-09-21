@@ -42,9 +42,6 @@ namespace Joostit.VFRadarSharpLib.SystemTester
             vfRadar.Stop();
             vfRadar.Dispose();
         }
-        
-
-
 
 
         private static string printTrackInfo(TrackEventArgs e)
@@ -105,13 +102,13 @@ namespace Joostit.VFRadarSharpLib.SystemTester
             String retVal = txt;
             int toAdd = size - txt.Length;
 
-            if(toAdd > 0)
+            if (toAdd > 0)
             {
                 retVal += new string(' ', toAdd);
             }
             return retVal;
         }
 
-        
+
     }
 }

@@ -35,7 +35,7 @@ namespace JoostIT.VFRadarSharpLib.Tracking
         {
             TrackProperties changedProperties = TrackProperties.None;
 
-            if(TrackId != update.TrackId)
+            if (TrackId != update.TrackId)
             {
                 TrackId = update.TrackId;
                 changedProperties |= TrackProperties.TrackId;

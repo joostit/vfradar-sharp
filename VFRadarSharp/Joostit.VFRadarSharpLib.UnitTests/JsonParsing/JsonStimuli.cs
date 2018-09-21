@@ -113,7 +113,7 @@ namespace Joostit.VFRadarSharpLib.UnitTests.JsonParsing
         };
 
 
-       
+
         // This test results in no tracks being read, since a trackId is mandatory
         public const string SingleTrackNoTrackIdFile = DataFolder + @"SingleTrackNoTrackId.json";
         public static readonly JsonStimulus SingleTrackNoTrackId = new JsonStimulus(SingleTrackNoTrackIdFile);

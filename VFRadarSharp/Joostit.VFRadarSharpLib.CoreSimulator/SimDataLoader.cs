@@ -11,7 +11,7 @@ namespace Joostit.VFRadarSharpLib.CoreSimulator
     public class SimDataLoader
     {
         private String dataFilePath = "dataFilePath";
-        
+
         public TracksList Tracks { get; private set; } = new TracksList();
 
         internal void Initialize(String dataFilePath)
@@ -26,13 +26,13 @@ namespace Joostit.VFRadarSharpLib.CoreSimulator
             Tracks = TracksList.Load(dataFilePath);
         }
 
-        
+
         private void validateDataFile(string dataFilePath)
         {
             if (!File.Exists(dataFilePath))
             {
                 TracksList newList = FillTracksListWithSimulatedData();
-         
+
                 newList.SaveToFile(dataFilePath);
             }
         }

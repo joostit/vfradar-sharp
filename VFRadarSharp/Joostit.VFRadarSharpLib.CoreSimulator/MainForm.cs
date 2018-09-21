@@ -15,9 +15,9 @@ namespace Joostit.VFRadarSharpLib.CoreSimulator
 
         private String successStatusText = "Running...";
 
-        private string infoText = @"Running VFRadar-Core simulator on port {0}. " + Environment.NewLine + 
-            "Simulation data can be changed in '{1}' and will be" + Environment.NewLine + 
-            "reloaded every {2}ms."; 
+        private string infoText = @"Running VFRadar-Core simulator on port {0}. " + Environment.NewLine +
+            "Simulation data can be changed in '{1}' and will be" + Environment.NewLine +
+            "reloaded every {2}ms.";
 
 
         private string simDataFileName = "simulatedTracks.xml";
@@ -41,7 +41,8 @@ namespace Joostit.VFRadarSharpLib.CoreSimulator
                 simRunner.NewStatus += SimRunner_NewStatus;
                 simRunner.Start(serverPort, simDataFileName);
                 infoTextLabel.Text = String.Format(infoText, serverPort, simDataFileName, SimulatorRunner.DataReloadIntervalMs);
-            }catch(Exception exc)
+            }
+            catch (Exception exc)
             {
                 statusTextBox.Text = exc.ToString();
             }
@@ -65,7 +66,7 @@ namespace Joostit.VFRadarSharpLib.CoreSimulator
             }
             else
             {
-                if(statusTextBox.Text != args.ErrorMessage)
+                if (statusTextBox.Text != args.ErrorMessage)
                 {
                     statusTextBox.Text = args.ErrorMessage;
                 }

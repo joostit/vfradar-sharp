@@ -25,7 +25,7 @@ namespace Joostit.VFRadarSharpLib.UnitTests.Utils
             this.EventName = eventName;
             this.assertRoutine = assertRoutine;
             var eventInfo = source.GetType().GetEvent(EventName);
-            var methodInfo =this.GetType().GetMethod(nameof(Handle), BindingFlags.NonPublic | BindingFlags.Instance);
+            var methodInfo = this.GetType().GetMethod(nameof(Handle), BindingFlags.NonPublic | BindingFlags.Instance);
 
             Delegate handler = Delegate.CreateDelegate(eventInfo.EventHandlerType, this, methodInfo);
             eventInfo.AddEventHandler(source, handler);

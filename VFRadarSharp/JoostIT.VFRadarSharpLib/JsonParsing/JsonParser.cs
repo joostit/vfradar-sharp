@@ -34,7 +34,7 @@ namespace JoostIT.VFRadarSharpLib.JsonParsing
                 RaiseUnsuccessfulNewUpdateEvent();
             }
         }
-        
+
 
         private List<AircraftTrack> ParseJsonToTrackList(String jsonString)
         {

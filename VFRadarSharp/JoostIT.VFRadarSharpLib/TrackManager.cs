@@ -110,7 +110,7 @@ namespace JoostIT.VFRadarSharpLib
 
         private void AddOrUpdateTracks(List<AircraftTrack> updatedTracks)
         {
-            foreach(var updatedTrack in updatedTracks)
+            foreach (var updatedTrack in updatedTracks)
             {
                 lock (dictionaryLock)
                 {
@@ -164,7 +164,7 @@ namespace JoostIT.VFRadarSharpLib
             {
                 tracksById.Remove(toRemove.TrackId);
 
-                if(toRemove.HasRegistration && tracksByReg.ContainsKey(toRemove.Registration))
+                if (toRemove.HasRegistration && tracksByReg.ContainsKey(toRemove.Registration))
                 {
                     tracksByReg.Remove(toRemove.Registration);
                 }
@@ -203,7 +203,7 @@ namespace JoostIT.VFRadarSharpLib
             TrackProperties updatedProperties = existingTrack.Update(updatedTrack);
             if (updatedProperties != TrackProperties.None)
             {
-                if(updatedProperties.HasFlag(TrackProperties.Registration))
+                if (updatedProperties.HasFlag(TrackProperties.Registration))
                 {
                     UpdateRegistrationInDictionaries(existingTrack, oldReg);
                 }
@@ -237,9 +237,9 @@ namespace JoostIT.VFRadarSharpLib
         {
             Boolean found = false;
 
-            foreach(var acTrack in tracks)
+            foreach (var acTrack in tracks)
             {
-                if(acTrack.TrackId == trackIdToFind)
+                if (acTrack.TrackId == trackIdToFind)
                 {
                     found = true;
                     break;

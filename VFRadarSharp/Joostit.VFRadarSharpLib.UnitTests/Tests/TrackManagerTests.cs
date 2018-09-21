@@ -121,7 +121,7 @@ namespace Joostit.VFRadarSharpLib.UnitTests.Tests
 
             // Adding of the first Track is tested by another unit test, so it's omitted here
             context.DoNextStimulus();
-            
+
             // Here the second update is given.
             context.DoNextStimulus();
 
@@ -151,7 +151,7 @@ namespace Joostit.VFRadarSharpLib.UnitTests.Tests
             });
 
             context.DoNextStimulus();
-            
+
             EventAsserter.AssertRaiseCount("Unexpected event count");
         }
 
@@ -228,7 +228,7 @@ namespace Joostit.VFRadarSharpLib.UnitTests.Tests
 
             // Adding of the first Track is tested by another unit test, so it's omitted here
             context.DoNextStimulus();
-            
+
             // Update the state
             context.DoNextStimulus();
 
@@ -250,7 +250,7 @@ namespace Joostit.VFRadarSharpLib.UnitTests.Tests
             EventAsserter.Attach(context.Manager, nameof(context.Manager.TrackUpdated), 0);
 
             EventAsserter.Attach(context.Manager, nameof(context.Manager.TrackRemoved), 1, (s, e, n) =>
-            { 
+            {
                 Assert.IsNotNull(e.Track, "Expected to get the added track from the event args");
                 Assert.AreEqual<int>(SingleTrackAddedAndRemoved.RemovedTrackId, e.Track.TrackId, "Unexpected trackId in the removed Track object");
             });

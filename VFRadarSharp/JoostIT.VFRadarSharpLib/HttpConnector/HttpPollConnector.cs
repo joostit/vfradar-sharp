@@ -78,6 +78,6 @@ namespace JoostIT.VFRadarSharpLib.HttpConnector
             Dispose(true);
             GC.SuppressFinalize(this);
         }
-        
+
     }
 }

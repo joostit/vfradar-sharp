@@ -24,7 +24,7 @@ namespace JoostIT.VFRadarSharpLib.Interfaces
             : this(data, (data != null))
         {
         }
-        
+
         public StringDataUpdateEventArgs(String data, bool isSuccessful)
         {
             Data = data;
