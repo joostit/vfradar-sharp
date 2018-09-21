@@ -9,10 +9,10 @@ using System.Threading.Tasks;
 
 namespace JoostIT.VFRadarSharpLib
 {
-    public class VFRadarCore : IVFRadarCore
+    public class VFRadarCore : IVFRadarCore, IDisposable
     {
         public const int INVALID_INTERVAL = -1;
-
+        private Boolean disposed = false;
         private Timer updateTimer;
         private TrackManager trackManager;
         private JsonParser jsonParser;
@@ -116,31 +116,18 @@ namespace JoostIT.VFRadarSharpLib
             if (hasStarted)
             {
                 updateTimer.Change(Timeout.Infinite, Timeout.Infinite);
-                updateTimer.Dispose();
-
-                httpReader = null;
-                jsonParser = null;
-                trackManager = null;
-
                 hasStarted = false;
             }
         }
 
         public void Start()
         {
-            if (hasStarted)
-            {
-                throw new InvalidOperationException("The VFRadarCore system cannot be started twice");
-            }
+            if (disposed) { throw new ObjectDisposedException("VFRadarCore"); }
+            if (hasStarted) { throw new InvalidOperationException("The VFRadarCore system cannot be started twice"); }
+            if (!ParametersValid()) { throw new InvalidOperationException("Invalid values for the UpdateInterval or URL properties"); }
 
-            if (!ParametersValid())
-            {
-                throw new InvalidOperationException("Invalid values for the UpdateInterval or URL properties");
-            }
-            
             hasStarted = true;
             updateTimer = new Timer(UpdateTimerTicker, null, UpdateIntervalMs, UpdateIntervalMs);
-           
         }
 
         private bool ParametersValid()
@@ -166,5 +153,27 @@ namespace JoostIT.VFRadarSharpLib
             ErrorOccured?.Invoke(this, new ErrorEventArgs(exc));
         }
 
+        protected virtual void Dispose(bool disposing)
+        {
+            if (!disposed)
+            {
+                if (disposing)
+                {
+                    Stop();
+                    updateTimer.Dispose();
+                    httpReader.Dispose();
+                    trackManager.Dispose();
+                }
+            }
+            //dispose unmanaged resources
+            disposed = true;
+        }
+
+        public void Dispose()
+        {
+            Dispose(true);
+            GC.SuppressFinalize(this);
+        }
+        
     }
 }

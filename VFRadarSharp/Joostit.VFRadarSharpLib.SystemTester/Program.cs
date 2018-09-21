@@ -40,6 +40,7 @@ namespace Joostit.VFRadarSharpLib.SystemTester
             Console.ReadKey();
 
             vfRadar.Stop();
+            vfRadar.Dispose();
         }
         
 

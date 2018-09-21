@@ -9,10 +9,10 @@ using System.Threading.Tasks;
 
 namespace JoostIT.VFRadarSharpLib
 {
-    public class TrackManager : ITrackList
+    public class TrackManager : ITrackList, IDisposable
     {
         private Object dictionaryLock = new object();
-
+        private Boolean disposed = false;
         private readonly Dictionary<int, AircraftTrack> tracksById = new Dictionary<int, AircraftTrack>();
         private readonly Dictionary<string, AircraftTrack> tracksByReg = new Dictionary<string, AircraftTrack>();
 
@@ -280,5 +280,35 @@ namespace JoostIT.VFRadarSharpLib
                 return new List<AircraftTrack>(tracksById.Values);
             }
         }
+
+
+        protected virtual void Dispose(bool disposing)
+        {
+            if (!disposed)
+            {
+                if (disposing)
+                {
+                    lock (dictionaryLock)
+                    {
+                        tracksById.Clear();
+                        tracksByReg.Clear();
+                    }
+
+                    TrackAdded = null;
+                    TrackRemoved = null;
+                    TrackUpdated = null;
+                    UpdateSuccessChanged = null;
+                }
+            }
+            //dispose unmanaged resources
+            disposed = true;
+        }
+
+        public void Dispose()
+        {
+            Dispose(true);
+            GC.SuppressFinalize(this);
+        }
+
     }
 }

@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 namespace JoostIT.VFRadarSharpLib.Interfaces
 {
 
-    public delegate void StringDataUpdateEventHandler(object sender, StringDataUpdateEventArgs args);
+    public delegate void StringDataUpdateEventHandler(object sender, StringDataUpdateEventArgs e);
 
     public class StringDataUpdateEventArgs : EventArgs
     {

@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace JoostIT.VFRadarSharpLib
 {
-    public delegate void ErrorEventHandler(object sender, ErrorEventArgs args);
+    public delegate void ErrorEventHandler(object sender, ErrorEventArgs e);
 
     public class ErrorEventArgs : EventArgs
     {

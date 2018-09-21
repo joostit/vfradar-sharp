@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 namespace JoostIT.VFRadarSharpLib.Interfaces
 {
 
-    public delegate void TrackUpdateEventHandler(object sender, TrackUpdateEventArgs args);
+    public delegate void TrackUpdateEventHandler(object sender, TrackUpdateEventArgs e);
 
     public class TrackUpdateEventArgs : EventArgs
     {

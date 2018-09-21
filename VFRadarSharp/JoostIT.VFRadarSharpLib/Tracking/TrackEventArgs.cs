@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 namespace JoostIT.VFRadarSharpLib.Tracking
 {
 
-    public delegate void TrackEventHandler(object sender, TrackEventArgs args);
+    public delegate void TrackEventHandler(object sender, TrackEventArgs e);
 
     public class TrackEventArgs : EventArgs
     {

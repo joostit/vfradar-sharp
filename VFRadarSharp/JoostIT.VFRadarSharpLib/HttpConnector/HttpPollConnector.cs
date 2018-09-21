@@ -8,9 +8,9 @@ using System.Threading.Tasks;
 
 namespace JoostIT.VFRadarSharpLib.HttpConnector
 {
-    public class HttpPollConnector : IStringDataProvider
+    public class HttpPollConnector : IStringDataProvider, IDisposable
     {
-
+        private bool disposed = false;
         private Object downloadLock = new Object();
         private readonly WebClient webClient = new WebClient();
         public String Url { get; set; }
@@ -24,6 +24,11 @@ namespace JoostIT.VFRadarSharpLib.HttpConnector
 
         public void Poll()
         {
+            if (disposed)
+            {
+                throw new ObjectDisposedException("HttpPollConnector");
+            }
+
             if (!isDownloading)
             {
                 isDownloading = true;
@@ -54,5 +59,25 @@ namespace JoostIT.VFRadarSharpLib.HttpConnector
         {
             NewData?.Invoke(this, new StringDataUpdateEventArgs(data));
         }
+
+        protected virtual void Dispose(bool disposing)
+        {
+            if (!disposed)
+            {
+                if (disposing)
+                {
+                    webClient.Dispose();
+                }
+            }
+            //dispose unmanaged resources
+            disposed = true;
+        }
+
+        public void Dispose()
+        {
+            Dispose(true);
+            GC.SuppressFinalize(this);
+        }
+        
     }
 }

@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 namespace JoostIT.VFRadarSharpLib.Tracking
 {
 
-    public delegate void UpdateStateEventHandler(object sender, UpdateStateEventArgs args);
+    public delegate void UpdateStateEventHandler(object sender, UpdateStateEventArgs e);
 
     public class UpdateStateEventArgs : EventArgs
     {
