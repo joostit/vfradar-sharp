@@ -29,7 +29,7 @@ namespace JoostIT.VFRadarSharpLib.Tracking
         /// Gets or sets the registration for this aircraft
         /// </summary>
         [XmlElement]
-        public String Registration { get; set; }
+        public AircraftRegistration Registration { get; set; }
 
         /// <summary>
         /// Gets if this aircraft has a Registration set
@@ -39,7 +39,7 @@ namespace JoostIT.VFRadarSharpLib.Tracking
         {
             get
             {
-                return !String.IsNullOrWhiteSpace(Registration);
+                return !(Registration == null);
             }
         }
 
@@ -126,9 +126,14 @@ namespace JoostIT.VFRadarSharpLib.Tracking
             AircraftTrack newObject = new AircraftTrack()
             {
                 TrackId = this.TrackId,
-                Registration = this.Registration,
                 State = this.State,
             };
+
+            if(this.Registration != null)
+            {
+                newObject.Registration = this.Registration.CreateClone();
+            }
+
             return newObject;
         }
 

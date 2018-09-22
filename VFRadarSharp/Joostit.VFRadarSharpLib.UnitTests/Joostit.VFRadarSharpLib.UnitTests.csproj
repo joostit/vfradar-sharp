@@ -47,6 +47,7 @@
   <ItemGroup>
     <Compile Include="Mocks\TrackUpdateProviderMock.cs" />
     <Compile Include="Mocks\TrackUpdateStimulus.cs" />
+    <Compile Include="Tests\AircraftRegistrationTest.cs" />
     <Compile Include="Tests\AircraftTrackTests.cs" />
     <Compile Include="Tests\TrackManagerTests.cs" />
     <Compile Include="TrackManagement\Scenarios\EmptyScenario.cs" />

@@ -3,20 +3,45 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Xml.Serialization;
 
 namespace JoostIT.VFRadarSharpLib.Tracking
 {
     /// <summary>
     /// Implements an equatable registration code where character case and the Dash are not taken into account
     /// </summary>
-    public class AircraftRegistration : IEquatable<AircraftRegistration>
+    public class AircraftRegistration : IEquatable<AircraftRegistration>, ICloneable
     {
-        /// <summary>
-        /// Gets the Registration value
-        /// </summary>
-        public string Registration { get; private set; }
-
+        private string _registration = null;
         private int hashCode;
+
+
+        /// <summary>
+        /// Gets the Registration value.
+        /// </summary>
+        [XmlText]
+        public string Registration
+        {
+            get
+            {
+                return _registration;
+            }
+            set
+            {
+                if(value != _registration)
+                {
+                    if (String.IsNullOrWhiteSpace(value))
+                    {
+                        throw new InvalidOperationException("Cannot set the Registration to null or an empty string");
+                    }
+
+                    _registration = value;
+                    updateHashCode();
+                }
+            }
+        }
+
+       
 
         /// <summary>
         /// Creates a new registration object
@@ -30,10 +55,24 @@ namespace JoostIT.VFRadarSharpLib.Tracking
             }
 
             Registration = registration;
-            String equatableString = registration.Trim().Replace("-", "").ToUpper();
-            hashCode = equatableString.GetHashCode();
         }
 
+
+        /// <summary>
+        /// Creates a new registration object with no value
+        /// </summary>
+        public AircraftRegistration()
+        {
+            Registration = "";
+            updateHashCode();
+        }
+
+
+        private void updateHashCode()
+        {
+            String equatableString = Registration.Trim().Replace("-", "").ToUpper();
+            hashCode = equatableString.GetHashCode();
+        }
 
         /// <summary>
         /// Returns the equatable hashcode for this registration 
@@ -65,9 +104,7 @@ namespace JoostIT.VFRadarSharpLib.Tracking
         /// <returns></returns>
         public override bool Equals(object obj)
         {
-            if (obj == null) { return false; }
-
-            return (this.GetHashCode() == obj.GetHashCode());
+            return Equals((AircraftRegistration) obj);
         }
 
         /// <summary>
@@ -76,7 +113,14 @@ namespace JoostIT.VFRadarSharpLib.Tracking
         /// <param name="registration"></param>
         public static implicit operator string(AircraftRegistration registration)
         {
-            return registration.Registration;
+            if (registration == null)
+            {
+                return null;
+            }
+            else
+            {
+                return registration.Registration;
+            }
         }
 
         /// <summary>
@@ -85,7 +129,47 @@ namespace JoostIT.VFRadarSharpLib.Tracking
         /// <param name="registration"></param>
         public static implicit operator AircraftRegistration(string registration)
         {
-            return new AircraftRegistration(registration);
+            if (registration == null)
+            {
+                return null;
+            }
+            else
+            {
+                return new AircraftRegistration(registration);
+            }
+        }
+
+
+        /// <summary>
+        /// Returns if two AircraftRegistration object represent the same value
+        /// </summary>
+        /// <param name="reg1"></param>
+        /// <param name="reg2"></param>
+        /// <returns></returns>
+        public static bool operator ==(AircraftRegistration reg1, AircraftRegistration reg2)
+        {
+            if(Object.ReferenceEquals(reg1, reg2))
+            {
+                return true;
+            }
+
+            if(Object.ReferenceEquals(reg1, null))
+            {
+                return false;
+            }
+
+            return reg1.Equals(reg2);
+        }
+
+        /// <summary>
+        /// Returns if two AircraftRegistration object do not represent the same value
+        /// </summary>
+        /// <param name="reg1"></param>
+        /// <param name="reg2"></param>
+        /// <returns></returns>
+        public static bool operator !=(AircraftRegistration reg1, AircraftRegistration reg2)
+        {
+            return !(reg1 == reg2);
         }
 
 
@@ -103,6 +187,16 @@ namespace JoostIT.VFRadarSharpLib.Tracking
             {
                 return base.ToString();
             }
+        }
+
+        public AircraftRegistration CreateClone()
+        {
+            return new AircraftRegistration(Registration);
+        }
+
+        public object Clone()
+        {
+            return CreateClone();
         }
     }
 }

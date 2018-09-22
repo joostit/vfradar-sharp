@@ -57,5 +57,20 @@ namespace Joostit.VFRadarSharpLib.UnitTests.Tests
             Assert.IsFalse(Object.ReferenceEquals(track, clone), "The original track and its clone shouldn't have the same reference");
         }
 
+        [TestMethod]
+        public void TestClonePropertiesNotSameReference()
+        {
+            AircraftTrack track = new AircraftTrack()
+            {
+                TrackId = 1,
+                Registration = "PH-REG",
+                State = AirborneStates.Airborne,
+            };
+
+            AircraftTrack clone = track.CreateClone();
+
+            Assert.IsFalse(Object.ReferenceEquals(track.Registration, clone.Registration), "The original track Registration property and its clone's registration property shouldn't have the same reference");
+        }
+
     }
 }

@@ -55,7 +55,7 @@ namespace Joostit.VFRadarSharpLib.CoreSimulator
             jsonTrack[JsonKeys.TrackId] = track.TrackId;
             if (track.HasRegistration)
             {
-                jsonTrack[JsonKeys.Registration] = track.Registration;
+                jsonTrack[JsonKeys.Registration] = track.Registration.Registration;
             }
             jsonTrack[JsonKeys.AirborneState] = track.State.ToString();
 
