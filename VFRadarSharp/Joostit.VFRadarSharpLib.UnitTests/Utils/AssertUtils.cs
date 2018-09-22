@@ -26,6 +26,28 @@ namespace Joostit.VFRadarSharpLib.UnitTests.Utils
             }
         }
 
+        public static void AssertThrow(Type exceptionType, string message, Action action)
+        {
+            try
+            {
+                action();
+                Assert.Fail(message + " \nExpected " + exceptionType.Name);
+            }
+            catch (AssertFailedException)
+            {
+                // Make sure assertion exceptions are thrown to make the unit tests work
+                throw;
+            }
+            catch (Exception expectedException) when (expectedException.GetType() == exceptionType)
+            {
+                // If this exception gets thrown, this is success
+            }
+            catch(Exception otherException)
+            {
+                Assert.Fail(message + " \nExpected " + exceptionType.Name + ", but got " + otherException.GetType().Name + " instead");
+            }
+        }
+
 
         public static void AssertHasFlag(Enum value, Enum flag, String message)
         {
