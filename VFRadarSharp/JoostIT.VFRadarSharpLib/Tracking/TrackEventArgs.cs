@@ -47,6 +47,7 @@ namespace JoostIT.VFRadarSharpLib.Tracking
         /// Constructor
         /// </summary>
         /// <param name="track"></param>
+        /// <param name="oldTrack"></param>
         /// <param name="properties"></param>
         public TrackEventArgs(AircraftTrack track, AircraftTrack oldTrack, TrackProperties properties)
         {

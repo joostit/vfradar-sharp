@@ -55,6 +55,13 @@ namespace JoostIT.VFRadarSharpLib
         AircraftTrack this[string registration] { get; }
 
         /// <summary>
+        /// Gets a specific track by its registration
+        /// </summary>
+        /// <param name="registration"></param>
+        /// <returns></returns>
+        AircraftTrack this[AircraftRegistration registration] { get; }
+
+        /// <summary>
         /// Gets a track by its TrackID
         /// </summary>
         /// <param name="trackId"></param>

@@ -485,6 +485,20 @@ namespace Joostit.VFRadarSharpLib.UnitTests.Tests
             Assert.AreEqual<AirborneStates>(context.LastStimulus.SingleTrack.State, newlyAdded.State, "The State in the Tracked aircraft does not match that in the update");
         }
 
+        [TestMethod]
+        public void TrackShouldBeRetrievableByLowerCaseAndNoDashRegistration()
+        {
+            TrackManagementTestContext context = Arrange(new SingleTrack());
+
+            context.DoNextStimulus();
+
+            AircraftTrack newlyAdded = context.Manager[SingleTrack.Registration_LowerCase];
+            Assert.IsNotNull(newlyAdded, "Expected to get the newly added track by its lower case registration");
+
+            newlyAdded = context.Manager[SingleTrack.Registration_NoDash];
+            Assert.IsNotNull(newlyAdded, "Expected to get the newly added track by its registration without the dash");
+        }
+
         private TrackManagementTestContext Arrange()
         {
             return Arrange(new EmptyScenario());

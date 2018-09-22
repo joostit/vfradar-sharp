@@ -12,7 +12,9 @@ namespace Joostit.VFRadarSharpLib.UnitTests.TrackManagement.Scenarios
     {
 
         private const int TrackId = 123;
-        private const string Registration = "PH-ABC";
+        public const string Registration = "PH-ABC";
+        public const string Registration_LowerCase = "ph-abc";
+        public const string Registration_NoDash = "PHABC";
         private const AirborneStates State = AirborneStates.Airborne;
 
         protected override void FillScenario()

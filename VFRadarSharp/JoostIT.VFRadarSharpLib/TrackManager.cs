@@ -17,7 +17,7 @@ namespace JoostIT.VFRadarSharpLib
         private Object dictionaryLock = new object();
         private Boolean disposed = false;
         private readonly Dictionary<int, AircraftTrack> tracksById = new Dictionary<int, AircraftTrack>();
-        private readonly Dictionary<string, AircraftTrack> tracksByReg = new Dictionary<string, AircraftTrack>();
+        private readonly Dictionary<AircraftRegistration, AircraftTrack> tracksByReg = new Dictionary<AircraftRegistration, AircraftTrack>();
         private Boolean? _updateSuccess = null;
 
         /// <summary>
@@ -94,6 +94,23 @@ namespace JoostIT.VFRadarSharpLib
         /// <param name="registration"></param>
         /// <returns></returns>
         public AircraftTrack this[string registration]
+        {
+            get
+            {
+                lock (dictionaryLock)
+                {
+                    tracksByReg.TryGetValue(registration, out AircraftTrack track);
+                    return track;
+                }
+            }
+        }
+
+        /// <summary>
+        /// Gets a specific track by its registration
+        /// </summary>
+        /// <param name="registration"></param>
+        /// <returns></returns>
+        public AircraftTrack this[AircraftRegistration registration]
         {
             get
             {

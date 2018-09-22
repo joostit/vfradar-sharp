@@ -59,12 +59,13 @@ namespace JoostIT.VFRadarSharpLib.Tracking
 
 
         /// <summary>
-        /// Creates a new registration object with no value
+        /// Creates a new registration object with no value. 
+        /// This constructor should never be used without setting the Registration Property directly
+        /// and is only available for deserialization purposes.
         /// </summary>
+        [Obsolete("This constructor overload should never be used directly from code")]
         public AircraftRegistration()
         {
-            Registration = "";
-            updateHashCode();
         }
 
 
@@ -189,11 +190,19 @@ namespace JoostIT.VFRadarSharpLib.Tracking
             }
         }
 
+        /// <summary>
+        /// Creates a deep clone of this object
+        /// </summary>
+        /// <returns></returns>
         public AircraftRegistration CreateClone()
         {
             return new AircraftRegistration(Registration);
         }
 
+        /// <summary>
+        /// Creates a deep clone of this object
+        /// </summary>
+        /// <returns></returns>
         public object Clone()
         {
             return CreateClone();
