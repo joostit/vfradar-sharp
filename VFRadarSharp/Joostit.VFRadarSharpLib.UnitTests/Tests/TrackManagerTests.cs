@@ -239,6 +239,53 @@ namespace Joostit.VFRadarSharpLib.UnitTests.Tests
             EventAsserter.AssertRaiseCount("Unexpected event count");
         }
 
+
+
+        [TestMethod]
+        public void TestPreviousTrackStateIsValidWhenAddingAndUpdatingAndRemovingTrack()
+        {
+            TrackManagementTestContext context = Arrange(new SingleTrack_WithUpdateThenRemoved());
+            EventAssert<TrackEventArgs> EventAsserter = new EventAssert<TrackEventArgs>();
+           
+            EventAsserter.Attach(context.Manager, nameof(context.Manager.TrackAdded), 1, (s, e, n) =>
+            {
+                Assert.IsNotNull(e.Track, "Expected to get the added track from the event args");
+                Assert.IsNull(e.TrackBeforeUpdate, "There shouldn't be a previous track state in the case of a newly added track");
+                Assert.AreEqual<AirborneStates>(SingleTrack_WithUpdateThenRemoved.FirstState, e.Track.State, "Unexpected Track state after adding");
+                Assert.AreEqual<string>(SingleTrack_WithUpdateThenRemoved.FirstRegistration, e.Track.Registration, "Unexpected track registration after adding");
+            });
+
+            EventAsserter.Attach(context.Manager, nameof(context.Manager.TrackUpdated), 1, (s, e, n) =>
+            {
+                Assert.IsNotNull(e.Track, "Expected to get the updated track from the event args");
+                Assert.IsNotNull(e.TrackBeforeUpdate, "Expected to have a valid Previous state track object after an update");
+                Assert.AreEqual<AirborneStates>(SingleTrack_WithUpdateThenRemoved.SecondState, e.Track.State, "Unexpected track state after changing");
+                Assert.AreEqual<AirborneStates>(SingleTrack_WithUpdateThenRemoved.FirstState, e.TrackBeforeUpdate.State, "Unexpected previous track state after changing");
+
+                Assert.AreEqual<string>(SingleTrack_WithUpdateThenRemoved.SecondRegistration, e.Track.Registration, "Unexpected track registration after changing");
+                Assert.AreEqual<string>(SingleTrack_WithUpdateThenRemoved.FirstRegistration, e.TrackBeforeUpdate.Registration, "Unexpected previous track registration after changing");
+            });
+
+            EventAsserter.Attach(context.Manager, nameof(context.Manager.TrackRemoved), 1, (s, e, n) =>
+            {
+                Assert.IsNotNull(e.Track, "Expected to get the removed track from the event args");
+                Assert.IsNull(e.TrackBeforeUpdate, "There shouldn't be a previous track state in the case of a removed track");
+            });
+
+            // Adding of the first Track is tested by another unit test, so it's omitted here
+            context.DoNextStimulus();
+
+            // Update the state
+            context.DoNextStimulus();
+
+            // Remove the track
+            context.DoNextStimulus();
+
+            EventAsserter.AssertRaiseCount("Unexpected event count");
+        }
+
+
+
         [TestMethod]
         public void TestSingleTrackAddedAndRemoved()
         {

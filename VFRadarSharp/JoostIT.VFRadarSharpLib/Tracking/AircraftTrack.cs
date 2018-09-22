@@ -11,7 +11,7 @@ namespace JoostIT.VFRadarSharpLib.Tracking
     /// Represents a tracked aircraft (called a 'track')
     /// </summary>
     [XmlRoot]
-    public class AircraftTrack
+    public class AircraftTrack: ICloneable
     {
 
         /// <summary>
@@ -107,5 +107,30 @@ namespace JoostIT.VFRadarSharpLib.Tracking
             }
             
         }
+
+        /// <summary>
+        /// Creates a deep cloned object
+        /// </summary>
+        /// <returns>The cloned new aircraftTrack as an Object</returns>
+        public object Clone()
+        {
+            return CreateClone();
+        }
+
+        /// <summary>
+        /// Creates a deep cloned AircraftTrack object
+        /// </summary>
+        /// <returns>The cloned new AircraftTrack</returns>
+        public AircraftTrack CreateClone()
+        {
+            AircraftTrack newObject = new AircraftTrack()
+            {
+                TrackId = this.TrackId,
+                Registration = this.Registration,
+                State = this.State,
+            };
+            return newObject;
+        }
+
     }
 }

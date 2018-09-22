@@ -238,16 +238,17 @@ namespace JoostIT.VFRadarSharpLib
 
         private void UpdateExistingTrack(AircraftTrack existingTrack, AircraftTrack updatedTrack)
         {
-            String oldReg = existingTrack.Registration;
+            AircraftTrack oldTrack = existingTrack.CreateClone();
+
             TrackProperties updatedProperties = existingTrack.Update(updatedTrack);
             if (updatedProperties != TrackProperties.None)
             {
                 if (updatedProperties.HasFlag(TrackProperties.Registration))
                 {
-                    UpdateRegistrationInDictionaries(existingTrack, oldReg);
+                    UpdateRegistrationInDictionaries(existingTrack, oldTrack.Registration);
                 }
 
-                RaiseTrackUpdated(existingTrack, updatedProperties);
+                RaiseTrackUpdated(existingTrack, oldTrack, updatedProperties);
             }
         }
 
@@ -298,9 +299,9 @@ namespace JoostIT.VFRadarSharpLib
             TrackRemoved?.Invoke(this, new TrackEventArgs(track, track.GetProperties()));
         }
 
-        private void RaiseTrackUpdated(AircraftTrack track, TrackProperties properties)
+        private void RaiseTrackUpdated(AircraftTrack track, AircraftTrack oldTrack, TrackProperties properties)
         {
-            TrackUpdated?.Invoke(this, new TrackEventArgs(track, properties));
+            TrackUpdated?.Invoke(this, new TrackEventArgs(track, oldTrack, properties));
         }
 
         private void RaiseUpdateSuccessChanged()
