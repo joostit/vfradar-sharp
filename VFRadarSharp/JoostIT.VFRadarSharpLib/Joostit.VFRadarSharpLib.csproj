@@ -51,6 +51,7 @@
     <Compile Include="JsonParsing\JsonKeys.cs" />
     <Compile Include="Interfaces\TrackUpdateEventArgs.cs" />
     <Compile Include="Tracking\AirborneStates.cs" />
+    <Compile Include="Tracking\AircraftRegistration.cs" />
     <Compile Include="Tracking\AircraftTrack.cs" />
     <Compile Include="Interfaces\IStringDataProvider.cs" />
     <Compile Include="JsonParsing\JsonParser.cs" />
