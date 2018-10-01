@@ -72,5 +72,21 @@ namespace Joostit.VFRadarSharpLib.UnitTests.Tests
             Assert.IsFalse(Object.ReferenceEquals(track.Registration, clone.Registration), "The original track Registration property and its clone's registration property shouldn't have the same reference");
         }
 
+        [TestMethod]
+        public void TestEqualsString()
+        {
+            AircraftTrack track = new AircraftTrack()
+            {
+                TrackId = 1,
+                Registration = "PH-REG1",
+                State = AirborneStates.Airborne,
+            };
+
+            Assert.IsTrue(track.Registration.Equals("PH-REG1"), "The Equals(String) method is expected to return True when provided with an equal string.");
+            Assert.IsTrue(track.Registration.Equals("PH-reg1"), "The Equals(String) method is expected to return True when provided with a registration of equal value");
+            Assert.IsTrue(track.Registration.Equals("PHREG1"), "The Equals(String) method is expected to return True when provided with a registration of equal value");
+            Assert.IsFalse(track.Registration.Equals("PH-ABC1"), "The equals(String) method is expected to return false when the registrations are not equal");
+        }
+
     }
 }

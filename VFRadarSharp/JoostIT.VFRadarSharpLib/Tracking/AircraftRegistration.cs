@@ -36,7 +36,7 @@ namespace JoostIT.VFRadarSharpLib.Tracking
                     }
 
                     _registration = value;
-                    updateHashCode();
+                    this.hashCode = calculateHashCode(Registration);
                 }
             }
         }
@@ -69,10 +69,10 @@ namespace JoostIT.VFRadarSharpLib.Tracking
         }
 
 
-        private void updateHashCode()
+        private int calculateHashCode(String input)
         {
-            String equatableString = Registration.Trim().Replace("-", "").ToUpper();
-            hashCode = equatableString.GetHashCode();
+            String equatableString = input.Trim().Replace("-", "").ToUpper();
+            return equatableString.GetHashCode();
         }
 
         /// <summary>
@@ -97,6 +97,18 @@ namespace JoostIT.VFRadarSharpLib.Tracking
             return (this.hashCode == other.GetHashCode());
         }
 
+        /// <summary>
+        /// Returns true if this registration equals the provided String
+        /// </summary>
+        /// <param name="otherRegistration"></param>
+        /// <returns></returns>
+        public bool Equals(String otherRegistration)
+        {
+            if (otherRegistration == null) { return false; }
+
+            return (this.hashCode == calculateHashCode(otherRegistration));
+        }
+
 
         /// <summary>
         /// returns true if this registration equals the other objects value
@@ -105,7 +117,7 @@ namespace JoostIT.VFRadarSharpLib.Tracking
         /// <returns></returns>
         public override bool Equals(object obj)
         {
-            return Equals((AircraftRegistration) obj);
+            return Equals(obj as AircraftRegistration);
         }
 
         /// <summary>
