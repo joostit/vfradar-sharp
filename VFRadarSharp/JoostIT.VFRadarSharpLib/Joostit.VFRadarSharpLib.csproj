@@ -9,8 +9,9 @@
     <AppDesignerFolder>Properties</AppDesignerFolder>
     <RootNamespace>JoostIT.VFRadarSharpLib</RootNamespace>
     <AssemblyName>VFRadarSharpLib</AssemblyName>
-    <TargetFrameworkVersion>v4.5.2</TargetFrameworkVersion>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
+    <TargetFrameworkProfile />
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <DebugSymbols>true</DebugSymbols>
@@ -57,7 +58,7 @@
     <Compile Include="JsonParsing\JsonParser.cs" />
     <Compile Include="HttpConnector\HttpPollConnector.cs" />
     <Compile Include="ErrorEventArgs.cs" />
-    <Compile Include="ITrackList.cs" />
+    <Compile Include="Interfaces\ITrackList.cs" />
     <Compile Include="IVFRadarCore.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Tracking\TrackEventArgs.cs" />
